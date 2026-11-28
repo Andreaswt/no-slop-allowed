@@ -85,8 +85,14 @@ One entry per decision: what we chose, why, and what we passed on. Newest at the
 - **Why:** one place to look; the people judging the hackathon see the evaluation in the trace.
 - **Passed on:** separate `take-NN.judge.json` files per take.
 
-### D16. Videos are vertical 9:16, generated vertically
+### D17. Videos are vertical 9:16, generated vertically
 - **Chosen:** every video is vertical (9:16) for TikTok and Reels. The landscape movie frame is first outpainted to 9:16 on fal (`bria/fibo-edit-1.5/expand`, $0.04, cached in `movies/<movie>/vertical/`), then the video is generated with `aspect_ratio=9:16`. Vertical is not an option flag; it is always on.
 - **Why:** in a side-by-side test (`outputs/vertical-compare/`) this was composed for a phone, with people filling the frame, at about half the total cost of reframing.
 - **Passed on:** reframing a finished landscape video with `minimax/h3-max/reframe-video` (keeps the exact video, but in wide shots the action is small with empty space above and below, and it costs a second render), asking the video model for 9:16 directly from the landscape frame (it recomposed the scene and changed the characters), and cropping with ffmpeg.
 - **Also:** keep command-line flags to a minimum.
+
+### D18. Judge implementation: Gemini watches the clip, Qwen on frames as fallback
+- **Chosen:** `pipeline/judge.py`. ffmpeg gate first (F1, F2), then one Gemini call answers every failure-mode check as pass/fail on the whole video plus the product reference. Models tried in order: `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, with retries capped so a busy model fails fast. If Gemini fails, the same checks go to Qwen on Groq with 24 frames (two time-ordered sheets) plus the audio transcript.
+- **Tested 2026-11-28:** `gemini-3.8-flash` was overloaded (503) and `gemini-2.5-flash` is closed to new keys; the three above accepted video. On the existing Nike clip Gemini agreed with a manual frame-by-frame check on 17 of 18 checks; it missed a style break (F8, info only). Judging took ~115 s per clip.
+- **Not yet tested:** the Qwen fallback, and a full `run_brief.py` run with the new judge.
+- **Passed on:** OpenAI Decisions API (pass/fail with probabilities and cheap, but images only, no video); the old 1 to 10 score judge as fallback (an average can hide a fatal flaw).

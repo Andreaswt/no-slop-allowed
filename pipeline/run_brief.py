@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["fal-client>=0.7", "python-dotenv>=1.0", "httpx>=0.27", "pillow>=10.3"]
+# dependencies = ["fal-client>=0.7", "python-dotenv>=1.0", "httpx>=0.27", "pillow>=10.3", "google-genai>=1.0"]
 # ///
 """Brief -> finished video. The harness: an LLM plans, a video model renders, a vision LLM judges and retries.
 
@@ -16,7 +16,8 @@ pinned as the clip's soundtrack.
 Steps: load brief -> product reference (user photo, else the site's og:image, else a generated product shot)
 -> plan (LLM writes 3 concepts across the movie scene catalogue, then a director pass picks and polishes one)
 -> render (MiniMax H3 reference-to-video, vertical 9:16 at 480P, opening on the movie frame outpainted to 9:16)
--> judge (vision LLM scores frames + transcript; below the bar it revises the prompt and re-renders)
+-> judge (pipeline/judge.py: ffmpeg gate, then Gemini pass/fail checks on the whole clip; a must-pass failure
+   re-renders, after a prompt rewrite if the failure is prompt-fixable; Qwen on frames as fallback)
 -> outputs/<brief>/<run-id>/final.mp4 + traces.json (also copied to outputs/<brief>/ as the latest run).
 
 Every run differs: a fresh random run seed drives the creative angles, scene order and video seed, and the
@@ -43,6 +44,7 @@ import llm  # noqa: E402
 from animate import MODELS, ROOT, animate  # noqa: E402
 from inspect_clip import duration as media_duration  # noqa: E402
 from inspect_clip import inspect  # noqa: E402
+from judge import judge_clip  # noqa: E402
 from product_image import product_image  # noqa: E402
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
@@ -439,6 +441,21 @@ def judge(insp: dict, product_ref: str, concept: dict, steps: list, take: str) -
     return v
 
 
+def judge_take(clip: Path, product_ref: str, concept: dict, brief: dict, steps: list, take: str) -> dict:
+    """QC (pipeline/judge.py): ffmpeg gate, then pass/fail checks by Gemini watching the clip; if Gemini fails,
+    the same checks by Qwen on 24 frames + transcript."""
+    try:
+        v = judge_clip(clip, product_ref, concept["prompt"], concept["duration"], brief["text"], backend="gemini")
+    except Exception as e:
+        log(f"Gemini judge failed ({e!r}); falling back to Qwen on frames")
+        v = judge_clip(clip, product_ref, concept["prompt"], concept["duration"], brief["text"], backend="qwen")
+    steps.append({"id": f"judge-{take}", "name": "judge", "model": v["model"],
+                  "inputs": {"take": take, "clip": str(clip), "product_ref": product_ref, "backend": v["judge"]},
+                  "prompt": v.pop("prompt"), "tool_calls": [],
+                  "outputs": {k: v[k] for k in v if k != "duration_ms"}, "duration_ms": v["duration_ms"]})
+    return v
+
+
 def revise(concept: dict, verdict: dict, steps: list) -> str:
     v = llm.chat_json("revise", PLANNER_SYSTEM,
                       f"This prompt was rendered and reviewed.\n\nPROMPT\n{concept['prompt']}\n\nREVIEW\n"
@@ -456,7 +473,7 @@ def main() -> None:
     p.add_argument("brief", help="brief .md file, or a folder with a brief .md plus photos/audio")
     p.add_argument("--image", action="append", default=[], help="product photo (repeatable)")
     p.add_argument("--audio", action="append", default=[], help="soundtrack / voiceover to use")
-    p.add_argument("--max-takes", type=int, default=2, help="renders allowed if the judge is unhappy (cost control)")
+    p.add_argument("--max-takes", type=int, default=4, help="renders allowed if the judge is unhappy (cost control)")
     p.add_argument("--seed", type=int, help="run seed for the random choices (default: fresh each run)")
     p.add_argument("--plan-only", action="store_true", help="stop after planning; spends no video credits")
     p.add_argument("--hd", action="store_true", help="render at 768P instead of 480P")
@@ -525,24 +542,25 @@ def main() -> None:
                           "outputs": {"video": f"{name}.mp4", "est_cost_usd": t["est_cost_usd"]},
                           "duration_ms": int(t["seconds"] * 1000)})
             log(f"{name} rendered in {t['seconds']}s (~${t['est_cost_usd']})")
-            insp = inspect(Path(t["video_path"]))
-            verdict = judge(insp, refs[0], concept, steps, name)
-            takes.append({"take": name, "path": t["video_path"], "overall": verdict["overall"], "verdict": verdict,
-                          "prompt": concept["prompt"]})
-            log(f"{name} judged {verdict['overall']}/10: {'; '.join(verdict.get('issues', [])[:2])}")
+            verdict = judge_take(Path(t["video_path"]), refs[0], concept, brief, steps, name)
+            takes.append({"take": name, "path": t["video_path"], "passed": verdict["passed"],
+                          "rank": verdict["rank"], "verdict": verdict, "prompt": concept["prompt"]})
+            log(f"{name} judged {'PASS' if verdict['passed'] else 'FAIL'} ({verdict['judge']}): "
+                f"{'; '.join(verdict.get('issues', [])[:2])}")
             save()
-            if verdict["overall"] >= PASS_SCORE or n == a.max_takes:
+            if verdict["passed"] or n == a.max_takes:
                 break
-            concept = {**concept, "prompt": revise(concept, verdict, steps)}
+            if verdict["fix_type"] == "prompt":  # seed-only failures re-render the same prompt with a new seed
+                concept = {**concept, "prompt": revise(concept, verdict, steps)}
             save()
 
-        best = max(takes, key=lambda t: t["overall"])
+        best = max(takes, key=lambda t: t["rank"])
         final = run_dir / "final.mp4"
         shutil.copy(best["path"], final)
         traces.update(output_video=str(final.relative_to(ROOT)), chosen_take=best["take"],
-                      takes=[{k: t[k] for k in ("take", "overall")} for t in takes])
+                      takes=[{k: t[k] for k in ("take", "passed", "rank")} for t in takes])
         traces["finished_at"] = now()
-        log(f"done: {final.relative_to(ROOT)} ({best['take']}, {best['overall']}/10, ~${traces['est_total_cost_usd']})")
+        log(f"done: {final.relative_to(ROOT)} ({best['take']}, {'passed' if best['passed'] else 'best of failed takes'}, ~${traces['est_total_cost_usd']})")
     except Exception as e:
         traces["error"] = repr(e)
         raise
