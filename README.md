@@ -1,3 +1,37 @@
+# Quick start
+
+**Presentation:** [view the presentation page](https://raw.githack.com/Andreaswt/no-slop-allowed/main/presentation/index.html) (source: [`presentation/index.html`](presentation/index.html))
+
+**1. Install** `uv` and `ffmpeg` (macOS: `brew install uv ffmpeg`).
+
+**2. Add your keys** in a `.env` file in the repo root:
+
+```bash
+FAL_API_KEY=your-fal-key
+GROQ_API_KEY=your-groq-key
+```
+
+**3. Run a brief:**
+
+```bash
+uv run pipeline/run_brief.py briefs/02-nike.md
+```
+
+The video lands in `outputs/02-nike/final.mp4`, with `traces.json` next to it. A run takes about 2 minutes and costs about $0.60 to $1.60 in fal credits.
+
+**Optional extras:**
+
+```bash
+uv run pipeline/run_brief.py briefs/02-nike.md --plan-only        # just print the concept (no video credits)
+uv run pipeline/run_brief.py briefs/02-nike.md --image shoe.jpg   # use your own product photo
+uv run pipeline/run_brief.py briefs/04-granola.md --audio vo.mp3  # use your own voiceover / soundtrack
+uv run pipeline/run_brief.py briefs/my-brief/                     # a folder with a brief .md plus photos/audio
+```
+
+Every run gives a different video. See `uv run pipeline/run_brief.py --help` for all options.
+
+---
+
 # No Slop Allowed
 
 **36 Labs × fal**

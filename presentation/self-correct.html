@@ -46,27 +46,30 @@
 
 
   /* ===== F: pipeline + timeline combined ===== */
-  .f-strip { position: relative; display: flex; align-items: center; padding-top: 34px; }
+  .f-strip { position: relative; display: flex; align-items: stretch; padding-top: 34px; }
   .f-loop { position: absolute; left: 0; top: 0; width: 100%; height: 32px; overflow: visible; pointer-events: none; }
   .f-loop path { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 5; transition: stroke .3s; }
   .f-loop.on path { stroke: var(--accent); animation: dash 1s linear infinite; }
   .f-loop text { fill: var(--muted); font-size: 11px; }
   .f-loop.on text { fill: var(--accent); }
-  .fnode { position: relative; display: flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px;
-           background: var(--panel); font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: all .25s; }
-  .fnode small { position: absolute; top: calc(100% + 5px); left: 50%; transform: translateX(-50%); font: 10px ui-monospace, Menlo, monospace; color: var(--muted); white-space: nowrap; }
-  .fnode.live { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,181,71,.14); }
+  .fnode { position: relative; width: 138px; display: flex; flex-direction: column; gap: 3px; padding: 11px 12px 12px; border: 1px solid var(--line);
+           border-radius: 12px; background: var(--panel); transition: all .25s; }
+  .fnode .ico { font-size: 20px; line-height: 1; }
+  .fnode .nm { font-weight: 700; font-size: 14.5px; margin-top: 4px; }
+  .fnode .tool { font: 10.5px ui-monospace, Menlo, monospace; color: var(--accent); }
+  .fnode .does { font-size: 11.5px; line-height: 1.3; color: var(--muted); margin-top: 3px; }
+  .fnode.live { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,181,71,.14); transform: translateY(-3px); }
   .fnode.watch { border-color: rgba(255,181,71,.5); }
-  .fnode.hit { border-color: var(--bad); background: rgba(255,93,82,.1); }
-  .fnode.ok { border-color: var(--good); background: rgba(95,224,138,.1); }
-  .fnode .badge { position: absolute; top: -8px; right: -8px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; font-size: 11px; font-weight: 800;
+  .fnode.hit { border-color: var(--bad); background: rgba(255,93,82,.08); }
+  .fnode.ok { border-color: var(--good); background: rgba(95,224,138,.08); }
+  .fnode .badge { position: absolute; top: -9px; right: -9px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; font-size: 11.5px; font-weight: 800;
                   display: grid; place-items: center; }
   .fnode.hit .badge { background: var(--bad); color: #fff; } .fnode.ok .badge { background: var(--good); color: #062; }
-  .fcon { width: 16px; height: 1px; background: var(--line); }
-  .f-status { height: 24px; margin-top: 30px; font-size: 15px; color: var(--muted); text-align: center; }
+  .fcon { width: 12px; height: 1px; background: var(--line); align-self: center; }
+  .f-status { height: 24px; margin-top: 16px; font-size: 15px; color: var(--muted); text-align: center; }
   .f-status b { color: var(--text); }
-  .f-stage { width: min(820px, 90vw); display: flex; flex-direction: column; gap: 12px; }
-  .f-stage .frame { width: 100%; aspect-ratio: 4/3; max-height: 54vh; transition: border-color .4s; }
+  .f-stage { width: min(600px, 90vw); display: flex; flex-direction: column; gap: 12px; }
+  .f-stage .frame { width: 100%; aspect-ratio: 4/3; max-height: 42vh; transition: border-color .4s; }
 
   /* ===== A: pipeline ===== */
   .pipe { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; width: min(1320px, 100%); position: relative; }
@@ -557,20 +560,20 @@ RUN.E = async () => {
 
 /* =========================== F · PIPELINE + TIMELINE =========================== */
 const FSTAGES = [
-  { k: "render",  ico: "🎞️", nm: "Render",     tool: "MiniMax H3" },
-  { k: "frames",  ico: "🖼️", nm: "Frames",     tool: "ffmpeg ×12" },
-  { k: "audio",   ico: "🎙️", nm: "Transcript", tool: "Whisper" },
-  { k: "product", ico: "🏷️", nm: "Product",    tool: "vs. photo" },
-  { k: "judge",   ico: "👁️", nm: "Judge",      tool: "Qwen · 5 scores" },
-  { k: "gate",    ico: "🚦", nm: "Gate",       tool: `≥ ${PASS}` },
-  { k: "revise",  ico: "✍️", nm: "Revise",     tool: "GPT-OSS" },
-];
+  { k: "render",  ico: "🎞️", nm: "Render",     tool: "MiniMax H3 · fal",  does: "turns the prompt + movie frame into a take" },
+  { k: "frames",  ico: "🖼️", nm: "Frames",     tool: "ffmpeg · 12 frames", does: "catches AI hands, melting, continuity" },
+  { k: "audio",   ico: "🎙️", nm: "Transcript", tool: "Whisper v3 turbo",  does: "catches wrong or missing lines" },
+  { k: "product", ico: "🏷️", nm: "Product",    tool: "vs. reference photo", does: "catches an off-brand or garbled product" },
+  { k: "judge",   ico: "👁️", nm: "Judge",      tool: "Qwen 3.8 vision",   does: "scores story, product, fidelity, fun, dialogue" },
+  { k: "gate",    ico: "🚦", nm: "Gate",       tool: `overall ≥ ${PASS}`, does: "ships it, or sends it back" },
+  { k: "revise",  ico: "✍️", nm: "Revise",     tool: "GPT-OSS 120B",      does: "rewrites the prompt from the critique" },
+]
 function buildF() {
   const strip = $("#fStrip");
   strip.querySelectorAll(".fnode,.fcon").forEach(n => n.remove());
   FSTAGES.forEach((st, i) => {
     if (i) strip.append(el("div", "fcon"));
-    const n = el("div", "fnode", `<span>${st.ico}</span>${st.nm}<small>${st.tool}</small>`); n.dataset.k = st.k; strip.append(n);
+    const n = el("div", "fnode", `<span class="ico">${st.ico}</span><span class="nm">${st.nm}</span><span class="tool">${st.tool}</span><span class="does">${st.does}</span>`); n.dataset.k = st.k; strip.append(n);
   });
   requestAnimationFrame(() => {
     const r0 = strip.getBoundingClientRect(), a = strip.querySelector('[data-k="revise"]').getBoundingClientRect(), b = strip.querySelector('[data-k="render"]').getBoundingClientRect();
