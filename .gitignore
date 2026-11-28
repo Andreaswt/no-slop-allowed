@@ -37,3 +37,7 @@ build/
 
 # Runs started from the web UI: local only
 outputs/web-*/
+# ...and the presentation's demo (so the page shows it on every machine)
+!presentation/media/demo-ep133.mp4
+!presentation/media/scene-home-alone-008.jpg
+!presentation/media/product-ep133-demo.png
