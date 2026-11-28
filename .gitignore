@@ -43,3 +43,5 @@ outputs/web-*/
 !presentation/media/vertical-minor.mp4
 !presentation/media/scene-home-alone-008.jpg
 !presentation/media/product-ep133-demo.png
+# all presentation media, so the page works on every machine
+!presentation/media/*
