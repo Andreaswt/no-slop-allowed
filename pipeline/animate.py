@@ -53,6 +53,9 @@ class Model:
     note: str = ""
 
 
+ENGLISH = " All dialogue is spoken in English, with American English voices; no other language anywhere."
+
+
 def _minimax_i2v(scene_url, product_urls, prompt, duration, res):
     return {"image_url": scene_url, "prompt": prompt, "duration": duration, "resolution": res,
             "prompt_expansion_mode": "balanced"}
@@ -62,7 +65,7 @@ def _minimax_ref(scene_url, product_urls, prompt, duration, res):
     # The scene is the exact first frame; the product photos are references "Image 1", "Image 2", ...
     refs = "Image 1" if len(product_urls) == 1 else "Images 1-%d" % len(product_urls)
     lead = (f"Feature the product/brand shown in {refs} exactly as it looks there. Keep the original set, "
-            "characters, costumes, lighting and vintage film grain of the opening frame. ")
+            "characters, costumes, lighting and vintage film grain of the opening frame." + ENGLISH + " ")
     return {"image_url": scene_url, "reference_image_urls": product_urls, "prompt": lead + prompt,
             "duration": duration, "resolution": res, "prompt_expansion_mode": "balanced"}
 
@@ -73,6 +76,7 @@ def _kling(scene_url, product_urls, prompt, duration, res):
 
 def _seedance(scene_url, product_urls, prompt, duration, res):
     lead = "Continue the exact scene of @Image1: same set, framing, characters, costumes, lighting and vintage film grain."
+    lead += ENGLISH
     if product_urls:
         tags = ", ".join(f"@Image{i + 2}" for i in range(len(product_urls)))
         lead += f" The product shown in {tags} is physically present in the scene and looks exactly like it."

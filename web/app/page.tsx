@@ -23,7 +23,15 @@ type Job = {
 
 const media = (p: string) => `/api/media?p=${encodeURIComponent(p)}`;
 const ICON = { image: "🖼️", audio: "🎙️", video: "🎬" } as const;
-const kindOf = (f: File) => (f.type.startsWith("image") ? "image" : f.type.startsWith("audio") ? "audio" : f.type.startsWith("video") ? "video" : null);
+const EXT: Record<string, "image" | "audio" | "video"> = {
+  png: "image", jpg: "image", jpeg: "image", webp: "image", gif: "image", heic: "image", avif: "image",
+  mp3: "audio", wav: "audio", m4a: "audio", aac: "audio", ogg: "audio", flac: "audio",
+  mp4: "video", mov: "video", webm: "video", m4v: "video", mkv: "video",
+};
+// MIME type first; fall back to the extension (files dragged from some apps arrive with an empty type).
+const kindOf = (f: File) =>
+  f.type.startsWith("image") ? "image" : f.type.startsWith("audio") ? "audio" : f.type.startsWith("video") ? "video"
+    : EXT[f.name.split(".").pop()?.toLowerCase() ?? ""] ?? null;
 const STEPS = [
   { ico: "🏷️", label: "Product" },
   { ico: "🧠", label: "Scene" },
@@ -98,9 +106,13 @@ function Composer({ onStart }: { onStart: (id: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
 
   const add = (list: FileList | null) => {
-    if (!list) return;
-    const ok = [...list].filter(kindOf);
+    if (!list || list.length === 0) return;
+    const all = [...list];
+    const ok = all.filter(kindOf);
+    const bad = all.filter((f) => !kindOf(f)).map((f) => f.name);
+    setError(bad.length ? `Skipped ${bad.join(", ")}: only photos, audio or video.` : "");
     setFiles((f) => [...f, ...ok]);
+    if (input.current) input.current.value = ""; // so picking the same file again still fires onChange
   };
 
   const submit = useCallback(async () => {
@@ -125,7 +137,10 @@ function Composer({ onStart }: { onStart: (id: string) => void }) {
           e.preventDefault();
           setDrag(true);
         }}
-        onDragLeave={() => setDrag(false)}
+        onDragEnter={(e) => e.preventDefault()}
+        onDragLeave={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) setDrag(false);
+        }}
         onDrop={(e) => {
           e.preventDefault();
           setDrag(false);

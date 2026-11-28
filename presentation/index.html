@@ -542,7 +542,7 @@ function toggleSound() { soundOn = !soundOn; applySound(); }
 $("#soundBtn").onclick = toggleSound;
 
 /* ---------- title ---------- */
-[GALLERY[0], GALLERY[2], GALLERY[1]].forEach(g => {
+[{ src: M + "demo-ep133-take2.mp4" }, GALLERY[2], GALLERY[0]].forEach(g => {
   const f = el("div", { className: "frame" }); f.append(vid(g.src)); $("#titleReel").append(f);
 });
 
