@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="assets/screenshots/brief-form.png" alt="Brief form: describe what to promote and drop in a photo, song or clip" width="49%">
+  <img src="assets/screenshots/final-cut.png" alt="Final cut: the kept take, critic checks, every take and the judge's notes" width="49%">
+</p>
+
 # Quick start
 
 **Presentation:** [view the presentation page](https://raw.githack.com/Andreaswt/no-slop-allowed/main/presentation/index.html) (source: [`presentation/index.html`](presentation/index.html))
