@@ -1,0 +1,47 @@
+# Decisions log
+
+One entry per decision: what we chose, why, and what we passed on. Newest at the bottom.
+
+## 2026-11-28
+
+### D1. Movie frame library is built once, in advance
+- **Chosen:** prepare the frames and descriptions today, before the hidden briefs drop. Each run only picks from the library.
+- **Why:** downloading during the 20-minute hidden-brief window is slow and could fail.
+- **Passed on:** downloading clips live for every brief.
+
+### D2. Product goes into the scene via the prompt
+- **Chosen:** the video model adds the product (the scene is the first frame, the product is a reference image; see `pipeline/animate.py`, model `h3-ref`).
+- **Why:** simplest path, and it already works end to end.
+- **Passed on:** editing the still image first, then animating it. Revisit if the product keeps coming out wrong.
+
+### D3. No orchestration framework
+- **Chosen:** plain Python scripts. No LangChain, LangGraph or LangSmith.
+- **Why:** the flow is a straight line with one retry loop. We must write our own `traces.json` anyway.
+- **Passed on:** LangGraph (worth it for heavily branching agent flows), LangSmith (duplicates our trace).
+
+### D4. Judge watches the whole video with Gemini
+- **Chosen:** send the full clip to a Gemini Flash model (free AI Studio key, `GEMINI_API_KEY` in `.env`).
+- **Why:** catches motion problems that still frames miss.
+- **Passed on:** still frames to an image LLM (cheaper, misses motion).
+- **Watch out for:** free-tier rate limits; Google may use free-tier inputs for training.
+
+### D5. Keys live only in each person's local `.env`
+- **Chosen:** `.env` is gitignored. Keys are shared privately, never committed. Code reads keys by name.
+
+### D6. Judge rubric: one pass/fail check per failure mode
+- **Chosen:** one pass/fail check per failure mode. Each failed check names the station the clip goes back to. Winning take = passes the most checks.
+- **Why:** per the `write-judge-prompt` skill, models score 1 to 5 inconsistently; named failures double as feedback.
+- **Passed on:** 1 to 5 scores with a pass rule.
+
+### D7. Eval skills installed at project level
+- **Chosen:** `ai-evals-course/evals-skills@write-judge-prompt` and `@validate-evaluator`, installed into `.claude/skills/` (lock file `skills-lock.json`).
+- **Why:** reputable source (1.8K GitHub stars), directly covers designing a judge and checking it against human labels.
+- **Passed on:** `bytedance` videoeval (paid third-party service), `superpowers@ai-video-generation` (install count looks inflated).
+
+### D8. Judge loop: one call, must-pass vs info checks, max 3 retries
+- **Chosen:** code checks first (free). Then one Gemini call checks every failure mode in `failure-modes.md` and returns JSON (pass/fail + reason per check). About 5 checks are **must-pass** and decide retries; the rest are **info only**, logged in `traces.json`.
+- **On a must-pass fail:** prompt-fixable failures → LLM rewrites the prompt as a positive instruction → regenerate; seed-fixable failures → same prompt, new seed.
+- **Max 3 retries** (up to 4 takes per brief). If none passes, keep the take that passed the most must-pass checks.
+- **Why:** checks everything cheaply in one call without every clip failing something. "Don't do X" prompts work poorly on video models, so feedback is rewritten positively.
+- **Passed on:** one judge call per check (too many calls on the free tier); all checks must-pass (almost nothing would ever pass).
+- **Budget (from current traces):** ~$0.75 and ~30 s per take with `h3-ref`, so worst case ~$3 and ~2 to 3 min of generation per brief, plus judge time.
