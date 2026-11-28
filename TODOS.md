@@ -1,3 +1,5 @@
+IDEA: old scenes from old nostalgic movies where we place the product or whatever the prompt talk about, into a fake generated scene.
+
 1. prepare screenshots we use to generate videos:
 
 - LLM: lists 20 old nostalgic movies in public domain
@@ -13,4 +15,6 @@
 
 3. Harness for evaluation
 
-- ???
+- Research how to evaluate good vs bad videos
+- Idea 1: render videos in really low quality, and give maybe 10 variants to an "evaluator" llm so it can judge and improve
+- Idea 2: any other ideas guys???
