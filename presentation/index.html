@@ -265,12 +265,6 @@
 <nav id="dots"></nav>
 <button class="sound-btn" id="soundBtn" title="Sound for the videos (M)"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="soundLbl">Sound off</span><kbd>M</kbd></button>
 
-<!-- 0 · VSL: recorded 2-minute walkthrough (drop the recording in as media/vsl.mp4) -->
-<section id="s-vsl">
-  <div class="kicker">No Slop Allowed · the 2-minute walkthrough</div>
-  <div class="frame vsl" id="vsl"></div>
-</section>
-
 <!-- 0b · HOW WE BUILT IT -->
 <section id="s-build" style="gap:3.2vh">
   <div class="kicker">How we built it</div>
@@ -342,11 +336,6 @@
   <p class="sub" style="font-size:14px">Turn sound on, then hover a film to hear it</p>
 </section>
 
-<!-- 5 · CLOSE -->
-<section id="s-close">
-  <h1 style="font-size:clamp(40px,6vw,96px)">No slop.<br><span style="color:var(--accent)">Every take judged. The best one ships.</span></h1>
-  <div class="stats" id="stats"></div>
-</section>
 
 
 <script>
@@ -516,16 +505,6 @@ const STATS = [
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, html = "") => Object.assign(document.createElement(tag), attrs, { innerHTML: html });
 const vid = (src, opts = {}) => el("video", { src, muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto", ...opts });
-
-/* ---------- VSL ---------- */
-(() => {
-  const box = $("#vsl");
-  const empty = () => { box.innerHTML = `<div class="vsl-empty"><div class="rec"><i></i></div><b>Your 2-minute video goes here</b>
-    <span>Record the walkthrough and save it as <code>presentation/${VSL}</code></span></div>`; };
-  const v = el("video", { src: VSL, controls: true, playsInline: true, preload: "metadata" });
-  v.onerror = empty;
-  box.append(v);
-})();
 
 /* ---------- sound: one global switch; only the main video of the slide on screen plays audio ---------- */
 let soundOn = false, activeSlide = "";
@@ -761,7 +740,6 @@ document.querySelectorAll("#build .cc").forEach(c => {
 });
 
 /* ---------- stats ---------- */
-STATS.forEach(s => $("#stats").append(el("div", { className: "stat" }, `<b>${s.v}</b><span>${s.l}</span>`)));
 
 /* ---------- navigation: dots, arrow keys, play the correction when it scrolls into view ---------- */
 const sections = [...document.querySelectorAll("section")];
