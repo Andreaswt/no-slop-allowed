@@ -11,6 +11,7 @@ import base64
 import json
 import os
 import re
+import sys
 import time
 from pathlib import Path
 
@@ -26,6 +27,8 @@ VISION_MODEL = "qwen/qwen3.8-27b"
 WHISPER_MODEL = "whisper-large-v3-turbo"
 
 FAL_CHAT_ENDPOINT = "openrouter/router/openai/v1/chat/completions"
+# Writing (concepts, director, rewrites) uses a frontier model on fal; Groq's TEXT_MODEL is its fallback.
+CREATIVE_MODEL = "anthropic/claude-opus-5.5"
 FALLBACK = {TEXT_MODEL: "openai/gpt-oss-120b", VISION_MODEL: "google/gemini-3-flash-preview"}
 
 CALLS: list[dict] = []
@@ -85,6 +88,12 @@ def chat_json(purpose: str, system: str, user: str, images: list[str | Path] | N
               temperature: float = 0.7, model: str | None = None) -> dict:
     """One chat call that must return a JSON object. Images switch it to the vision model."""
     model = model or (VISION_MODEL if images else TEXT_MODEL)
+    if model == CREATIVE_MODEL:
+        try:
+            return _creative(purpose, system, user, temperature)
+        except Exception as e:  # never block a run on the frontier model: fall back to Groq
+            print(f"[llm] {CREATIVE_MODEL} failed ({e!r}); falling back to {TEXT_MODEL}", file=sys.stderr)
+            model = TEXT_MODEL
     content: list | str = user
     if images:
         content = [{"type": "text", "text": user}] + [_image_part(p) for p in images]
@@ -140,6 +149,23 @@ def _fal_chat(body: dict) -> dict:
     return fal_client.subscribe(FAL_CHAT_ENDPOINT, arguments=body)
 
 
+EMBED_ENDPOINT = "openrouter/router/openai/v1/embeddings"
+EMBED_MODEL = "openai/text-embedding-3-small"
+
+
+def embed(texts: list[str], dims: int = 256) -> list[list[float]]:
+    """Unit-length text embeddings via fal (OpenRouter), batched. Used to rank movie scenes against a brief."""
+    import fal_client
+
+    os.environ.setdefault("FAL_KEY", os.environ.get("FAL_API_KEY", ""))
+    out: list[list[float]] = []
+    for i in range(0, len(texts), 128):
+        r = fal_client.subscribe(EMBED_ENDPOINT, arguments={"model": EMBED_MODEL, "input": texts[i:i + 128],
+                                                            "dimensions": dims})
+        out += [d["embedding"] for d in sorted(r["data"], key=lambda d: d.get("index", 0))]
+    return out
+
+
 def _fal_transcribe(audio_path: str | Path) -> dict:
     import fal_client
 
@@ -149,6 +175,25 @@ def _fal_transcribe(audio_path: str | Path) -> dict:
     return {"text": (r.get("text") or "").strip(),
             "segments": [{"t": [round(x, 1) for x in c["timestamp"]], "text": c["text"].strip()}
                          for c in r.get("chunks", []) if c.get("timestamp") and None not in c["timestamp"]]}
+
+
+def _creative(purpose: str, system: str, user: str, temperature: float) -> dict:
+    started = time.time()
+    body = {"model": CREATIVE_MODEL, "temperature": temperature, "max_tokens": 8000,
+            "messages": [{"role": "system", "content": system + "\n\nReply with one JSON object only."},
+                         {"role": "user", "content": user}]}
+    for attempt in range(2):
+        reply = _fal_chat(body)
+        try:
+            out = _parse_json(reply["choices"][0]["message"].get("content") or "")
+            break
+        except (ValueError, json.JSONDecodeError):
+            if attempt == 1:
+                raise
+    CALLS.append({"purpose": purpose, "model": CREATIVE_MODEL, "provider": "fal", "temperature": temperature,
+                  "system": system, "user": user, "images": [], "response": out, "usage": reply.get("usage"),
+                  "duration_ms": int((time.time() - started) * 1000)})
+    return out
 
 
 def transcribe(audio_path: str | Path) -> dict:

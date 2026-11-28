@@ -49,7 +49,10 @@ from product_image import product_image  # noqa: E402
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
-VIDEO_MODEL = "h3-ref"
+VIDEO_MODEL = "seedance"  # Seedance 2.5 reference-to-video: up to 30 s, native lip-synced dialogue (AA I2V #2)
+# Seedance's moderation can refuse real-actor movie frames ("Output video has sensitive content"). Then the take is
+# condensed to 15 s and rendered on MiniMax H3, which accepts these frames.
+FALLBACK_VIDEO_MODEL, FALLBACK_MAX_S = "h3-ref", 15
 # Videos are vertical 9:16 for TikTok/Reels: the landscape movie frame is outpainted to 9:16 first, then rendered.
 OUTPAINT_ENDPOINT = "bria/fibo-edit-1.5/expand"  # $0.04/image, cached per frame
 VERTICAL_NOTE = ("\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle "
@@ -75,45 +78,51 @@ CREATIVE_ANGLES = [
     "meta wink: a character briefly acknowledges the camera at the punchline",
 ]
 
-PLANNER_SYSTEM = """You are the creative team for a video ad series that hijacks scenes from classic movies.
-A real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake
-scene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.
+PLANNER_SYSTEM = """You are the writers' room for a video ad series that hijacks scenes from classic movies.
+A real movie frame (extended to vertical 9:16) is the starting image; a video model with native, lip-synced dialogue
+and sound continues it into a ~30-second fake scene in which the brief's product appears naturally. It must look and
+sound like a genuine clip from that film.
 
-Write for the video model (MiniMax H3 reference-to-video):
+FIRST, FIT. Only build a concept on a frame where this product genuinely makes sense: the setting, era, mood or
+characters must give the product a real reason to be there (a supercar belongs with speed, roads, garages, chases,
+showing off; oat milk with coffee, kitchens, diners; a note-taking app with meetings, classrooms, offices). If a frame
+needs a stretch to justify the product, do not use it. The brand must be proud of the result: the product looks
+premium, does what it really does, and is never the butt of the joke.
+
+Write for the video model:
 - Beat 1 starts from the frame exactly as described: same characters, positions, set and era.
-- The product is supplied as reference image(s) "Image 1" (and more). Call it by name and describe its look.
-- 10 to 15 seconds as 3 or 4 timed beats: "0-4s: ... 4-8s: ... 8-12s: ...". Setup -> product enters -> payoff.
-  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.
-- Refer to people ONLY by appearance (e.g. "the man in the gold shirt", "the officer in blue"). Never use actor
-  or character names, even when the frame descriptions use them.
-- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.
-- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.
+- The product is supplied as a reference image. Call it by its real name and describe its look.
+- 25 to 30 seconds as 5 or 6 timed beats: "0-5s: ... 5-10s: ...". Tell a small story: the scene's situation ->
+  a problem or tension -> the product enters and is used for what it really does -> a turn or escalation -> payoff.
+- Real dialogue: 4 to 6 short spoken lines in double quotes, a back-and-forth between on-screen characters, each one
+  tagged with who says it (by appearance). Keep lines short (under ~12 words), natural, in the film's voice.
+- At least one clear, flattering shot of the product (close-up or hero shot).
+- Refer to people ONLY by appearance (e.g. "the man in the gold shirt"). Never use actor or character names.
+- No voice-over, no narrator, no on-screen text or captions.
+- Keep it filmable: one location, few characters, clear physical actions.
 - The product is a physical object in the scene that characters touch and use. Software runs on a device a character
   holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.
 - End with a "Sound:" line (ambience, effects, score) matching the film's era.
 
-Skip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product
-sliding, rolling or dropping into frame).
+The 3 concepts must be 3 clearly different ideas, on different frames where possible.
 
-What makes it good (this is a comedy sketch, not an ad):
-- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the
-  product actually does (from the brief). The gag only works with this product.
-- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product
+What makes it good (a short comedy scene, not an ad):
+- The product changes the situation in a specific, visual way that shows what it actually does (from the brief).
+- Play the original scene's mood straight (a chase stays a chase, bickering stays bickering) and let the product
   collide with it.
-- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,
-  never a character explaining the product's benefits. Bad: "Nike. Logic in every stride." Good: a deadpan one-liner
-  that only makes sense because of what just happened on screen."""
+- The last line is a reaction or in-character punchline that only works because of what just happened. Never a
+  slogan, a tagline or a character explaining the product's benefits."""
 
 DIRECTOR_SYSTEM = """You are the creative director. Pick the concept that will make the best video and polish it
-into the final prompt for the video model. Judge on: (1) fun and surprise, (2) product clearly shown and true to the
-brief, (3) feasibility for an image-to-video model (simple clear actions that start from the given frame,
-no crowds doing complex choreography, no readable text required), (4) a clean story with a punchline.
-Score every concept 1-10 on those, pick the best, then make its joke sharper: cut anything that sounds like
-advertising copy and keep the product clearly shown. Brainstorm 5 alternative final lines (in character, specific to
-what just happened on screen, surprising, short) and use the funniest one; a line that could appear in any ad for
-any product is a failure.
-Keep the timed-beat format, quoted dialogue and the closing "Sound:" line. People are described by appearance only
-(no actor or character names) and there is no voice-over."""
+into the final prompt for the video model. Score every concept 1-10 on, in this order of importance:
+(1) fit: does the product genuinely belong in this scene, and does it come out looking good? A forced fit loses;
+(2) story: a clear setup -> tension -> product -> payoff, with dialogue that sounds like the film;
+(3) fun and surprise; (4) feasibility for a video model (clear actions from the given frame, few characters,
+no readable text needed). Pick the best, then sharpen it: tighten the dialogue, cut anything that sounds like
+advertising copy, keep the product clearly and flatteringly shown. Brainstorm 5 alternative final lines (in
+character, specific to what just happened, short) and use the best one.
+Keep 25-30 seconds of timed beats, 4-6 quoted lines each tagged by speaker (described by appearance, no names), no
+voice-over, and the closing "Sound:" line."""
 
 JUDGE_SYSTEM = """You review a generated ad clip from a frame contact sheet and the transcript of its audio. The
 sheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),
@@ -219,15 +228,48 @@ def scene_catalog() -> list[dict]:
     return scenes
 
 
-def offer_scenes(scenes: list[dict], rng: random.Random, movies: int = 6, per_movie: int = 3) -> list[dict]:
-    """A small random slice of the library for the planner: a few films, a few frames each. Keeps the prompt within
-    the LLM's token limits and makes every run look at different films."""
-    by_movie: dict[str, list[dict]] = {}
-    for sc in scenes:
-        by_movie.setdefault(sc["movie"], []).append(sc)
-    picked = rng.sample(sorted(by_movie), min(movies, len(by_movie)))
-    offer = [sc for m in picked for sc in rng.sample(by_movie[m], min(per_movie, len(by_movie[m])))]
-    rng.shuffle(offer)
+EMBED_CACHE = ROOT / "movies" / ".embeddings.json"  # scene description vectors, embedded once
+
+
+def _scene_vectors(scenes: list[dict]) -> list[list[float]]:
+    import hashlib
+
+    key = lambda sc: hashlib.sha1(sc["description"].encode()).hexdigest()[:16]  # noqa: E731
+    cache = json.loads(EMBED_CACHE.read_text()) if EMBED_CACHE.exists() else {}
+    if cache.get("model") != llm.EMBED_MODEL:
+        cache = {"model": llm.EMBED_MODEL, "vectors": {}}
+    missing = [sc for sc in scenes if key(sc) not in cache["vectors"]]
+    if missing:
+        log(f"embedding {len(missing)} new scene descriptions")
+        for sc, vec in zip(missing, llm.embed([sc["description"] for sc in missing])):
+            cache["vectors"][key(sc)] = vec
+        EMBED_CACHE.write_text(json.dumps(cache))
+    return [cache["vectors"][key(sc)] for sc in scenes]
+
+
+def offer_scenes(scenes: list[dict], rng: random.Random, query: str, n: int = 15, pool: int = 24,
+                 per_movie: int = 4) -> list[dict]:
+    """The scenes the planner gets to choose from: every scene in the library is ranked by how well its description
+    fits the brief (embedding similarity); n are sampled from the best `pool`, weighted toward the top and with at most
+    `per_movie` per film, so the offer is relevant but still differs between runs. Falls back to a random slice."""
+    try:
+        q = llm.embed([query])[0]
+        ranked = sorted(((sum(a * b for a, b in zip(q, v)), sc) for v, sc in zip(_scene_vectors(scenes), scenes)),
+                        key=lambda x: -x[0])
+    except Exception as e:  # never block a run on ranking
+        log(f"scene ranking failed ({e!r}); offering a random slice")
+        ranked = [(0.0, sc) for sc in rng.sample(scenes, len(scenes))]
+    top, per = [], {}
+    for sim, sc in ranked:
+        if per.get(sc["movie"], 0) < per_movie:
+            per[sc["movie"]] = per.get(sc["movie"], 0) + 1
+            top.append({**sc, "match": round(sim, 3)})
+            if len(top) == pool:
+                break
+    # weighted sampling without replacement (Efraimidis-Spirakis): better-ranked scenes are more likely to be offered
+    keyed = sorted(top, key=lambda sc: -(rng.random() ** (1 / (pool - top.index(sc)))))
+    offer = keyed[:n]
+    rng.shuffle(offer)  # don't let list order bias the planner
     return offer
 
 
@@ -369,14 +411,14 @@ def plan(brief: dict, scenes: list[dict], product_desc: str, soundtrack: dict | 
                       f"video unchanged. Transcript: \"{soundtrack['text'] or '(no speech: music/sfx)'}\". Write the "
                       "beats so the action syncs with it; do NOT add any extra spoken lines, and if it contains "
                       "speech, have an on-screen character deliver it, quoting the transcript word for word in double quotes. "
-                      "Make the video about as long as the track (max 15s).")
+                      "Make the video about as long as the track (max 30s).")
     audio_note += VERTICAL_NOTE  # shared with the director call below
     user = (f"BRIEF\n{brief['text']}\n\nPRODUCT LOOK\n{product_desc}\n\nAVAILABLE MOVIE FRAMES\n{catalogue}\n\n"
             f"CREATIVE ANGLES TO EXPLORE THIS TIME\n- " + "\n- ".join(angles) + audio_note +
             "\n\nWrite 3 distinct concepts, using different frames where possible. JSON: "
             '{"concepts": [{"scene_id": "...", "title": "...", "logline": "...", "why_it_works": "...", '
-            '"duration": 10-15, "script": "0-4s: ... Sound: ..."}]}')
-    ideas = llm.chat_json("concepts", PLANNER_SYSTEM, user, temperature=1.0)
+            '"duration": 25-30, "script": "0-5s: ... Sound: ..."}]}')
+    ideas = llm.chat_json("concepts", PLANNER_SYSTEM, user, temperature=1.0, model=llm.CREATIVE_MODEL)
     steps.append(_llm_step("plan_concepts", angles=angles))
 
     valid = {s["scene_id"] for s in scenes}
@@ -395,8 +437,8 @@ def plan(brief: dict, scenes: list[dict], product_desc: str, soundtrack: dict | 
                          f"BRIEF\n{brief['text']}\n\nPRODUCT LOOK\n{product_desc}\n\nFRAMES\n{scene_desc}{audio_note}"
                          f"\n\nCONCEPTS\n{listing}\n\nJSON: {{\"scores\": [<1-10 per concept>], "
                          "\"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], "
-                         '"duration": 10-15, "prompt": "the final timed-beat prompt for the video model"}',
-                         temperature=0.7)
+                         '"duration": 25-30, "prompt": "the final timed-beat prompt for the video model"}',
+                         temperature=0.7, model=llm.CREATIVE_MODEL)
     steps.append(_llm_step("plan_director"))
     pick["prompt"] = qa(pick["prompt"], soundtrack, steps)
     chosen = concepts[int(pick.get("chosen", 0)) % len(concepts)]
@@ -404,7 +446,7 @@ def plan(brief: dict, scenes: list[dict], product_desc: str, soundtrack: dict | 
     if soundtrack:
         dur = round(soundtrack["duration"])
     return {"scene_id": chosen["scene_id"], "title": chosen["title"], "logline": chosen["logline"],
-            "duration": max(5 if soundtrack else 8, min(15, dur)), "prompt": pick["prompt"], "reason": pick.get("reason")}
+            "duration": max(5 if soundtrack else 20, min(30, dur)), "prompt": pick["prompt"], "reason": pick.get("reason")}
 
 
 def _scene_only(description: str) -> str:
@@ -414,7 +456,7 @@ def _scene_only(description: str) -> str:
 def qa(prompt: str, soundtrack: dict | None, steps: list) -> str:
     """Rule check on the final video prompt; fixes violations with minimal edits."""
     speech = ("the supplied soundtrack's words are the only speech" if soundtrack
-              else "at most two short quoted lines, spoken by on-screen characters")
+              else "spoken lines are in double quotes and said by on-screen characters (at most 6)")
     v = llm.chat_json("qa", "You check prompts for a video model against rules and fix violations with minimal "
                       "edits, keeping everything else word for word. Reply as JSON.",
                       f"RULES\n1. People are described only by appearance or role; no proper names of people "
@@ -423,7 +465,7 @@ def qa(prompt: str, soundtrack: dict | None, steps: list) -> str:
                       "4. The product is named and clearly visible in at least one beat.\n\n"
                       f"PROMPT\n{prompt}\n\n"
                       'JSON: {"violations": ["..."], "prompt": "the fixed prompt, or the original if no violations"}',
-                      temperature=0.1)
+                      temperature=0.1, model=llm.CREATIVE_MODEL)
     steps.append(_llm_step("qa"))
     return v.get("prompt") or prompt
 
@@ -490,11 +532,29 @@ def judge_take(clip: Path, product_ref: str, concept: dict, brief: dict, steps: 
     return v
 
 
+def condense(concept: dict, seconds: int, steps: list) -> str:
+    """Shorten a script for the fallback video model, keeping the frame, the product moment and the punchline."""
+    v = llm.chat_json("condense", PLANNER_SYSTEM,
+                      f"This script is {concept['duration']}s long but must now fit {seconds}s for a shorter video "
+                      f"model. Keep the same starting frame, the product moment and the punchline. Use 3 timed beats "
+                      f"covering 0-{seconds}s and at most 3 short quoted lines.\n\nSCRIPT\n{concept['prompt']}\n\n"
+                      'JSON: {"prompt": "..."}', temperature=0.4, model=llm.CREATIVE_MODEL)
+    steps.append(_llm_step("condense"))
+    return qa(v["prompt"], None, steps)
+
+
+def _render_extra(video_model: str, rng: random.Random) -> dict:
+    extra = {"aspect_ratio": "9:16", "seed": rng.randrange(2**31)}
+    if video_model.startswith("h3"):
+        extra["prompt_expansion_mode"] = "quality"
+    return extra
+
+
 def revise(concept: dict, verdict: dict, steps: list) -> str:
     v = llm.chat_json("revise", PLANNER_SYSTEM,
                       f"This prompt was rendered and reviewed.\n\nPROMPT\n{concept['prompt']}\n\nREVIEW\n"
                       f"{json.dumps(verdict)}\n\nRewrite the prompt to fix the issues while keeping what works and "
-                      'the same starting frame. JSON: {"prompt": "..."}', temperature=0.6)
+                      'the same starting frame. JSON: {"prompt": "..."}', temperature=0.6, model=llm.CREATIVE_MODEL)
     steps.append(_llm_step("revise"))
     return qa(v["prompt"], None, steps)
 
@@ -507,7 +567,7 @@ def main() -> None:
     p.add_argument("brief", help="brief .md file, or a folder with a brief .md plus photos/audio")
     p.add_argument("--image", action="append", default=[], help="product photo (repeatable)")
     p.add_argument("--audio", action="append", default=[], help="soundtrack / voiceover to use")
-    p.add_argument("--max-takes", type=int, default=4, help="renders allowed if the judge is unhappy (cost control)")
+    p.add_argument("--max-takes", type=int, default=2, help="renders allowed if the judge is unhappy (cost control)")
     p.add_argument("--seed", type=int, help="run seed for the random choices (default: fresh each run)")
     p.add_argument("--plan-only", action="store_true", help="stop after planning; spends no video credits")
     p.add_argument("--hd", action="store_true", help="render at 768P instead of 480P")
@@ -548,10 +608,11 @@ def main() -> None:
         save()
 
         library = scene_catalog()
-        scenes = offer_scenes(library, rng)  # a different slice of the library every run
-        traces["scenes_offered"] = [s["scene_id"] for s in scenes]
+        # the best-fitting scenes for this brief, with some randomness so runs differ
+        scenes = offer_scenes(library, rng, f"{brief['text']}\n\nProduct: {product_desc}")
+        traces["scenes_offered"] = [{"scene_id": s["scene_id"], "match": s.get("match")} for s in scenes]
         log(f"scenes: {len(scenes)} frames from {len({s['movie'] for s in scenes})} films "
-            f"(library: {len(library)} frames, {len({s['movie'] for s in library})} films)")
+            f"(best matches for the brief out of {len(library)} frames, {len({s['movie'] for s in library})} films)")
         angles = rng.sample(CREATIVE_ANGLES, 2)
         concept = plan(brief, scenes, product_desc, soundtrack, angles, steps)
         scene = next(s for s in scenes if s["scene_id"] == concept["scene_id"])
@@ -564,12 +625,28 @@ def main() -> None:
 
         frame = vertical_frame(scene, steps)
         log(f"vertical frame: {frame.relative_to(ROOT)}")
-        takes = []
+        takes, video_model = [], VIDEO_MODEL
+        audio = soundtrack["path"] if soundtrack else None
         for n in range(1, a.max_takes + 1):
             name, take_t0 = f"take-{n:02d}", time.time()
-            t = animate(frame, concept["prompt"], refs, VIDEO_MODEL, concept["duration"], a.hd, run_dir, name,
-                        {"prompt_expansion_mode": "quality", "aspect_ratio": "9:16", "seed": rng.randrange(2**31)},
-                        soundtrack["path"] if soundtrack else None)
+            try:
+                t = animate(frame, concept["prompt"], refs, video_model, concept["duration"], a.hd, run_dir, name,
+                            _render_extra(video_model, rng), audio)
+            except Exception as e:
+                if video_model == FALLBACK_VIDEO_MODEL:
+                    raise
+                refused = "content_policy" in str(e) or "sensitive" in str(e)
+                log(f"{name}: {video_model} {'refused the content' if refused else 'failed'}; "
+                    f"switching to {FALLBACK_VIDEO_MODEL} ({FALLBACK_MAX_S}s)")
+                steps.append({"id": f"{name}-refused", "name": "render_refused", "model": MODELS[video_model].endpoint,
+                              "inputs": {"refused": refused}, "prompt": concept["prompt"], "tool_calls": [],
+                              "outputs": {"error": str(e)[:600]}})
+                video_model = FALLBACK_VIDEO_MODEL  # stays on the fallback for the rest of this run
+                if concept["duration"] > FALLBACK_MAX_S:
+                    concept = {**concept, "prompt": condense(concept, FALLBACK_MAX_S, steps), "duration": FALLBACK_MAX_S}
+                    traces["concept"] = concept
+                t = animate(frame, concept["prompt"], refs, video_model, concept["duration"], a.hd, run_dir, name,
+                            _render_extra(video_model, rng), audio)
             steps.append({"id": name, "name": "render", "model": t["endpoint"],
                           "inputs": {"scene": scene["frame"], **t["inputs"]}, "prompt": concept["prompt"],
                           "tool_calls": [{"tool": "fal.submit", "arguments": t["arguments"], "result": t["output"]}],

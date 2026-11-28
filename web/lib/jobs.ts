@@ -1,7 +1,7 @@
 // Runs the Python harness (pipeline/run_brief.py) for a brief and tracks its progress from its log lines.
 // The harness is unchanged: we write a brief folder (brief.md + media), run it, and read outputs/<id>/<run>/.
 import { spawn, execFile } from "node:child_process";
-import { promises as fs, existsSync } from "node:fs";
+import { promises as fs, existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 
@@ -27,7 +27,7 @@ export type Job = {
   runDir?: string; // relative to repo
   product?: string;
   frame?: string;
-  concept?: { title: string; logline: string; scene: string; duration: number };
+  concept?: { title: string; logline: string; scene: string; duration: number; film?: string };
   library?: { frames: number; films: number }; // the slice of the movie library offered to the planner
   takes: Take[];
   final?: string;
@@ -39,6 +39,14 @@ export type Job = {
 // Survive dev-server hot reloads.
 const g = globalThis as unknown as { __jobs?: Map<string, Job> };
 export const jobs = (g.__jobs ??= new Map<string, Job>());
+
+// "top-gun/008" -> "Top Gun (1986)", read from the movie's description.md heading (falls back to the folder name).
+function filmOf(sceneId: string) {
+  const slug = sceneId.split("/")[0];
+  const md = path.join(REPO, "movies", slug, "description.md");
+  const heading = existsSync(md) ? readFileSync(md, "utf8").match(/^# (.+)$/m)?.[1] : undefined;
+  return heading ?? slug.split("-").map((w) => w[0]?.toUpperCase() + w.slice(1)).join(" ");
+}
 
 const rel = (p: string) => path.relative(REPO, path.isAbsolute(p) ? p : path.join(REPO, p));
 const IMAGE = /\.(png|jpe?g|webp)$/i;
@@ -128,10 +136,13 @@ function onLine(job: Job, raw: string) {
   else if ((m = h.match(/^product reference: \['([^']+)'/))) {
     job.product = rel(m[1]);
     job.stage = Math.max(job.stage, 1);
+  } else if ((m = h.match(/switching to \S+ \((\d+)s\)/))) {
+    // the main video model refused the scene; the harness re-shoots a shorter version on the fallback model
+    if (job.concept) job.concept.duration = +m[1];
   } else if ((m = h.match(/^scenes: (\d+) frames from (\d+) films/))) {
     job.library = { frames: +m[1], films: +m[2] };
   } else if ((m = h.match(/^concept: (.+?) @ (\S+) \((\d+)s\): (.*)$/))) {
-    job.concept = { title: m[1], scene: m[2], duration: +m[3], logline: m[4] };
+    job.concept = { title: m[1], scene: m[2], duration: +m[3], logline: m[4], film: filmOf(m[2]) };
     job.stage = Math.max(job.stage, 2);
   } else if ((m = h.match(/^vertical frame: (.+)$/))) {
     job.frame = m[1].trim();
@@ -176,7 +187,7 @@ async function readTraces(job: Job) {
   const steps = (t.steps ?? []) as Step[];
   if (t.output_video) job.final = `${job.runDir}/final.mp4`;
   job.cost = t.est_total_cost_usd;
-  if (t.concept) job.concept = { title: t.concept.title, logline: t.concept.logline, scene: t.concept.scene_id, duration: t.concept.duration };
+  if (t.concept) job.concept = { title: t.concept.title, logline: t.concept.logline, scene: t.concept.scene_id, duration: t.concept.duration, film: filmOf(t.concept.scene_id) };
   const render = steps.filter((s) => s.name === "render");
   job.product ??= render[0]?.inputs?.products?.[0] ? rel(render[0].inputs.products[0]) : undefined;
   job.frame ??= steps.find((s) => s.name === "vertical_frame")?.outputs?.image;

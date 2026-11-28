@@ -77,8 +77,7 @@ def _seedance(scene_url, product_urls, prompt, duration, res):
         tags = ", ".join(f"@Image{i + 2}" for i in range(len(product_urls)))
         lead += f" The product shown in {tags} is physically present in the scene and looks exactly like it."
     return {"prompt": f"{lead} {prompt}", "image_urls": [scene_url] + product_urls,
-            "duration": str(duration), "resolution": "720p", "draft": res == "480p", "aspect_ratio": "auto",
-            "generate_audio": True}
+            "duration": str(duration), "resolution": res, "aspect_ratio": "auto", "generate_audio": True}
 
 
 MODELS: dict[str, Model] = {
@@ -97,7 +96,7 @@ MODELS: dict[str, Model] = {
     "kling": Model("kling/v4/image-to-video", ("720p", "1080p"), (0.157, 0.235), _kling,
                    note="Kling 4.0, AA #6, 720p minimum"),
     "seedance": Model("bytedance/seedance-2.5/us/reference-to-video", ("480p", "720p"), (0.2205, 0.473), _seedance,
-                      takes_product=True, audio_arg="audio_urls", note="Seedance 2.5, AA #2, 480p = draft mode"),
+                      takes_product=True, audio_arg="audio_urls", note="Seedance 2.5, AA #2, up to 30 s with dialogue"),
 }
 
 

@@ -13,7 +13,7 @@ type Job = {
   inputs: { name: string; kind: "image" | "audio" | "video" }[];
   product?: string;
   frame?: string;
-  concept?: { title: string; logline: string; scene: string; duration: number };
+  concept?: { title: string; logline: string; scene: string; duration: number; film?: string };
   library?: { frames: number; films: number };
   takes: Take[];
   final?: string;
@@ -169,7 +169,7 @@ function Composer({ onStart }: { onStart: (id: string) => void }) {
           </button>
         </div>
       </div>
-      <p className="hint rise d3">Drop files anywhere on the box · ⌘ Enter to start · about 2 minutes · vertical 9:16</p>
+      <p className="hint rise d3">Drop files anywhere on the box · ⌘ Enter to start · about 5 minutes · 30s vertical with dialogue</p>
       {error && <p className="err">{error}</p>}
     </>
   );
@@ -234,7 +234,9 @@ function Run({ job, onReset }: { job: Job; onReset: () => void }) {
             {job.frame && <img src={media(job.frame)} alt="movie frame" />}
           </div>
           <div>
-            <small>The scene · {job.concept.duration}s</small>
+            <small>
+              {job.concept.film ?? "The scene"} · scene {job.concept.scene.split("/")[1]} · {job.concept.duration}s
+            </small>
             <h3>{job.concept.title}</h3>
             <p>{job.concept.logline}</p>
           </div>
@@ -303,7 +305,7 @@ function Result({ job, secs, onReset }: { job: Job; secs: number; onReset: () =>
       </div>
 
       <div className="side">
-        <div className="kicker pop">Final cut</div>
+        <div className="kicker pop">Final cut{job.concept?.film ? ` · ${job.concept.film}` : ""}</div>
         <h2 className="pop">{job.concept?.title}</h2>
         <p className="logline pop">{job.concept?.logline}</p>
 

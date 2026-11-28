@@ -298,7 +298,7 @@
       <div class="agent-arrow">→</div>
       <div class="agent"><div class="ico">🎬</div><div class="nm">Direct</div><div class="ds">pick the best</div></div>
       <div class="agent-arrow">→</div>
-      <div class="agent"><div class="ico">🎞️</div><div class="nm">Render</div><div class="ds">MiniMax H3 · fal · 9:16</div></div>
+      <div class="agent"><div class="ico">🎞️</div><div class="nm">Render</div><div class="ds">Seedance 2.5 · fal · 30s</div></div>
       <div class="agent-arrow">→</div>
       <div class="agent judge"><div class="ico">👁️</div><div class="nm">Judge</div><div class="ds">vision critic</div></div>
       <div class="loop">
@@ -428,7 +428,7 @@ const BUILD = [
   { title: "Turn them into a little reel", bullets: [
       "An LLM writes a scene around the brief and picks a frame",
       "The product goes in as a reference image",
-      "fal renders a 10–15s vertical clip with sound",
+      "Seedance 2.5 renders a ~30s vertical scene with real dialogue",
   ] },
   { title: "Wrap it in a harness that improves itself", diagram: true, bullets: [
       "Every take is checked: a free ffmpeg gate, then Gemini watches the whole clip",
@@ -584,13 +584,13 @@ renderBrief(0);
 
 /* ---------- self-correction: pipeline strip + timeline ---------- */
 const FSTAGES = [
-  { k: "render",  ico: "🎞️", nm: "Render",     tool: "MiniMax H3 · fal",    does: "turns the plan + movie frame into a take; ffmpeg rejects broken or frozen clips" },
+  { k: "render",  ico: "🎞️", nm: "Render",     tool: "Seedance 2.5 · fal",  does: "turns the plan + movie frame into a take (H3 if refused); ffmpeg rejects broken or frozen clips" },
   { k: "frames",  ico: "👁️", nm: "Watch",      tool: "Gemini Flash-Lite",   does: "watches the whole clip: faces, hands, motion, text" },
   { k: "audio",   ico: "🎙️", nm: "Listen",     tool: "same Gemini call",    does: "catches wrong or missing lines" },
   { k: "product", ico: "🏷️", nm: "Reference",  tool: "vs. the brief's image", does: "catches a product that drifts from the photo" },
   { k: "judge",   ico: "📋", nm: "Checks",     tool: "18 pass/fail",        does: "names each failure, when it happens and how to fix it" },
   { k: "gate",    ico: "🚦", nm: "Gate",       tool: "6 must-pass checks",  does: "all pass → ship it; any fail → send it back" },
-  { k: "revise",  ico: "✍️", nm: "Revise",     tool: "GPT-OSS 120B",        does: "rewrites the prompt, or keeps it and changes the seed" },
+  { k: "revise",  ico: "✍️", nm: "Revise",     tool: "Claude Opus 5.5",     does: "rewrites the prompt, or keeps it and changes the seed" },
 ];
 const VIA = { frames: "👁️ watching", audio: "🎙️ listening", product: "🏷️ reference check" };
 const mk = (tag, cls = "", html = "") => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
