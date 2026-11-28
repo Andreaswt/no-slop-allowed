@@ -34,3 +34,6 @@ build/
 !movies/**/*.webp
 # ...and the final video per brief (submission)
 !outputs/*/final.mp4
+
+# Runs started from the web UI: local only
+outputs/web-*/

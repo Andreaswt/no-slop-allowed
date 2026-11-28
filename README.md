@@ -28,6 +28,8 @@ uv run pipeline/run_brief.py briefs/04-granola.md --audio vo.mp3  # use your own
 uv run pipeline/run_brief.py briefs/my-brief/                     # a folder with a brief .md plus photos/audio
 ```
 
+**Or use the web UI:** `cd web && npm install && npm run dev`, then open http://localhost:3000 (see [`web/README.md`](web/README.md)).
+
 Every run gives a different video. See `uv run pipeline/run_brief.py --help` for all options.
 
 ---
