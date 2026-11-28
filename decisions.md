@@ -45,3 +45,11 @@ One entry per decision: what we chose, why, and what we passed on. Newest at the
 - **Why:** checks everything cheaply in one call without every clip failing something. "Don't do X" prompts work poorly on video models, so feedback is rewritten positively.
 - **Passed on:** one judge call per check (too many calls on the free tier); all checks must-pass (almost nothing would ever pass).
 - **Budget (from current traces):** ~$0.75 and ~30 s per take with `h3-ref`, so worst case ~$3 and ~2 to 3 min of generation per brief, plus judge time.
+
+### D9. Which checks are must-pass, gate or info
+- **Gate (code, free):** F1 broken clip, F2 black or frozen frames. Fail = regenerate before judging.
+- **Must-pass (judge):** F5 product wrong (includes F4 missing), F6 garbled text (includes F20 captions), F7 face drift, F11 dead air, F13 product's point unclear.
+- **Info only:** all other failure modes; logged in `traces.json`, never trigger a retry.
+- **Rule:** must-pass only if noticeable in one watch, breaks the ad or looks like slop, fixable by a retry, and seen in our own clips.
+- **Promote later if they keep appearing:** F8 style break; F3/F14 if we rely on model audio; F21 once we stitch clips.
+- **Passed on:** making anatomy (F10) or small consistency glitches blocking: too common, would burn every retry.
