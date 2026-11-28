@@ -198,11 +198,9 @@
   .bcard li { font-size: 15px; line-height: 1.4; color: #d8d0c4; padding-left: 17px; position: relative; opacity: 0; transform: translateX(-6px); transition: opacity .5s, transform .5s; }
   .bcard li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   .bcard .cap { font-size: 14px; line-height: 1.45; color: var(--muted); }
-  #why { grid-template-columns: repeat(4, 1fr); }
-  #why .cap { font-size: 16px; }
-  #s-why.in .bcard { opacity: 1; transform: none; }
+  /* "Why it's built this way" reuses the build cards and their reveal */
+  #s-why.in .bcard, #s-why.in li { opacity: 1; transform: none; }
   #s-why.in .bcard:nth-child(2) { transition-delay: .15s; } #s-why.in .bcard:nth-child(3) { transition-delay: .3s; }
-  #s-why.in .bcard:nth-child(4) { transition-delay: .45s; }
   .loopd { width: 100%; max-width: 330px; height: auto; overflow: visible; align-self: center; }
   @media (max-height: 820px) {
     #s-build { gap: 2vh !important; }
@@ -283,7 +281,7 @@
 <!-- 0c · WHY IT'S BUILT THIS WAY -->
 <section id="s-why" style="gap:3.2vh">
   <div class="kicker">Why it's built this way</div>
-  <h2>Four decisions.</h2>
+  <h2>Three decisions.</h2>
   <div class="build" id="why"></div>
 </section>
 
@@ -447,10 +445,18 @@ const BUILD = [
 ];
 /* "Why it's built this way" slide: the big decisions, one short line each (the presenter explains the rest). */
 const WHY = [
-  ["Pass / fail, not a score", "An average hides a fatal flaw"],
-  ["6 must-pass checks", "The rest are logged, never block"],
-  ["Every fail routes back", "Rewrite the prompt, or re-shoot with a new seed"],
-  ["traces.json logs everything", "Every prompt, check, retry and cost, so each run teaches the next"],
+  { title: "Judge with pass / fail, not a score", bullets: [
+      "An average can hide a fatal flaw",
+      "6 checks must pass; the rest are logged",
+  ] },
+  { title: "Every fail goes back with a fix", bullets: [
+      "Fixable by wording → rewrite the prompt",
+      "Random glitch → re-shoot with a new seed",
+  ] },
+  { title: "Log everything in traces.json", bullets: [
+      "Every prompt, check, retry and cost",
+      "We read it to fix what fails most",
+  ] },
 ];
 /* The judge's checks, from pipeline/judge.py: a free ffmpeg gate, must-pass checks that trigger a re-shoot, and logged ones.
    Each chip: [label, the question the judge answers, what happens when it fails]. */
@@ -735,8 +741,11 @@ BUILD.forEach((b, i) => {
   const body = b.diagram ? `${list}${LOOP_SVG}${crit}` : list;
   $("#build").append(el("div", { className: "bcard" }, `<div class="num">0${i + 1}</div><h3>${b.title}</h3>${body}`));
 });
-WHY.forEach(([title, line], i) =>
-  $("#why").append(el("div", { className: "bcard" }, `<div class="num">0${i + 1}</div><h3>${title}</h3><p class="cap">${line}</p>`)));
+// same card markup as "How we built it", so both slides look identical
+WHY.forEach((b, i) => {
+  const list = `<ul>${b.bullets.map((t, j) => `<li style="transition-delay:${0.35 + i * 0.15 + j * 0.12}s">${t}</li>`).join("")}</ul>`;
+  $("#why").append(el("div", { className: "bcard" }, `<div class="num">0${i + 1}</div><h3>${b.title}</h3>${list}`));
+});
 // hover a criterion: a small bubble with the judge's question, kept inside the card
 document.querySelectorAll("#build .cc").forEach(c => {
   const card = c.closest(".bcard"), tip = card.querySelector(".tip");
