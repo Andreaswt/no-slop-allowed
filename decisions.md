@@ -48,7 +48,7 @@ One entry per decision: what we chose, why, and what we passed on. Newest at the
 
 ### D9. Which checks are must-pass, gate or info
 - **Gate (code, free):** F1 broken clip, F2 black or frozen frames. Fail = regenerate before judging.
-- **Must-pass (judge):** F5 product wrong (includes F4 missing), F6 garbled text (includes F20 captions), F7 face drift, F11 dead air, F13 product's point unclear.
+- **Must-pass (judge):** F4 product missing or barely shown, F5 product wrong, F6 garbled text (includes F20 captions), F7 face drift, F11 dead air, F13 product's point unclear.
 - **Info only:** all other failure modes; logged in `traces.json`, never trigger a retry.
 - **Rule:** must-pass only if noticeable in one watch, breaks the ad or looks like slop, fixable by a retry, and seen in our own clips.
 - **Promote later if they keep appearing:** F8 style break; F3/F14 if we rely on model audio; F21 once we stitch clips.
@@ -79,3 +79,8 @@ One entry per decision: what we chose, why, and what we passed on. Newest at the
 ### D15. Runs on the same brief must differ
 - **Chosen:** running the pipeline twice on the same brief gives different videos.
 - **How:** a random run seed picks the creative angles, the scene subset and order, and the video seed; the planner runs at temperature 1.0. Each run is saved in its own folder under `outputs/<brief>/`.
+
+### D16. Judge results live inside traces.json
+- **Chosen:** each judgement is a `judge` step in `outputs/<brief>/traces.json`, right after the take it judged. F4 product missing is its own must-pass check (split out of F5): no product means the ad is useless, and "missing" and "wrong" need different prompt fixes.
+- **Why:** one place to look; the people judging the hackathon see the evaluation in the trace.
+- **Passed on:** separate `take-NN.judge.json` files per take.

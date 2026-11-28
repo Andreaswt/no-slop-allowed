@@ -13,7 +13,7 @@ Draft from Mishara, 2026-11-28. Examples come from the first takes in `outputs/*
 ## Tiers (see D9 in decisions.md)
 
 - **gate** (code, before the judge; fail = regenerate): F1, F2
-- **must-pass** (judge; fail = retry, max 3): F5 (includes F4), F6 (includes F20), F7, F11, F13
+- **must-pass** (judge; fail = retry, max 3): F4, F5, F6 (includes F20), F7, F11, F13
 - **info** (logged in traces.json, never blocks): everything else
 
 Rule for must-pass: noticeable in one watch, breaks the ad or looks like slop, a retry can fix it, and we have seen it in our own clips.
