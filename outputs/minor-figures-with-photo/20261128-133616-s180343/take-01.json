@@ -1,0 +1,36 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a2225f-d5b8-7472-86f7-342d3c9ca98f",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/4.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/minor-figures-with-photo/product.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to a scientist in a brown suede jacket and an engineer standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast.\nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline.",
+    "duration": 11,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab448e7/iOo3nhDtGqTLRZ6Bv3BxP_4.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab448e7/jXZpx034l6T1sCjIV8R-2_product.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to a scientist in a brown suede jacket and an engineer standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast.\nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline.",
+    "duration": 11,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "aspect_ratio": "9:16",
+    "seed": 401203581
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab448ea/GOtKR7Vvwof5EH8OHCM89_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/minor-figures-with-photo/20261128-133616-s180343/take-01.mp4",
+    "seed": 401203581,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the Minor Figures Barista Oat M*lk carton from <Picture 1>, an off-white matte carton featuring the black minimalist sunglasses line art.\n<Subject 2> is the man in the beige sweater from the opening frame, acting as speaker (S1).\n<Subject 3> is the scientist in the brown jacket seated on the desk from the opening frame.\n<Subject 4> is the engineer in the red-brown jacket standing on the right from the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video opens on the exact opening frame in a vintage 1980s office, pushing toward the desk where <Subject 1> from <Picture 1> is poured into coffee before <Subject 2> delivers a deadpan line to the camera.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2]): fully_preserved - <Subject 1> replicates the oat milk carton design from the image.\n<Subject 1> (appears in [Shot 2]): fully_preserved - preserves the exact label, text, and artwork from <Picture 1>.\n<Subject 2> (appears in [Shot 1], [Shot 3]): fully_preserved - retains the clothing, hair, and build from the opening frame.\n<Subject 3> (appears in [Shot 1], [Shot 3]): fully_preserved - maintains the posture, suede jacket, and likeness from the opening frame.\n<Subject 4> (appears in [Shot 1], [Shot 3]): fully_preserved - retains the jacket, posture, and appearance from the opening frame.\n\ndetailed_description:\nThe scene features authentic 1980s film grain, warm fluorescent interior lighting, and retro office styling.\n\n[Shot 1] Starting precisely from the opening frame, <Subject 2> stands with his back to the camera conversing with <Subject 3> and <Subject 4> across the cluttered desk. The camera executes a Push In at slow speed toward the desk surface as the background office hums.\n\n[Shot 2] At 00:04.000, the shot cuts to a close-up of a metal desk drawer sliding open. A hand reaches in and retrieves <Subject 1> (<Picture 1>), tilting it to pour creamy oat milk into a ceramic mug of dark coffee. The liquid swirls smoothly while the nearby coffee maker releases an exaggerated hiss.\n\n[Shot 3] At 00:08.000, the shot cuts to a medium shot of <Subject 2> (S1), <Subject 3>, and <Subject 4>. <Subject 2> turns his head toward the camera, eyes the mug, and delivers deadpan: <d>[English] Guess the break room finally got its act together.</d> The camera remains static as <Subject 3> and <Subject 4> raise their mugs in a tentative toast.\n\noverall_soundscape:\nAmbient room tone with fluorescent hum, low background murmur, sliding drawer squeaks, liquid pouring, and an emphatic drip-machine steam hiss.\n\nnon_diegetic_music:\nA subtle 1980s analog synth melody that swells gently and punctuates the punchline with an upbeat, bright synthesizer chord."
+  },
+  "est_cost_usd": 0.55,
+  "seconds": 43.4
+}

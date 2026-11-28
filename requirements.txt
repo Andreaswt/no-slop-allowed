@@ -1,2 +1,4 @@
 groq
 yt-dlp
+python-dotenv
+pillow

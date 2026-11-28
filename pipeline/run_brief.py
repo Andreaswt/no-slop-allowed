@@ -15,7 +15,7 @@ pinned as the clip's soundtrack.
 
 Steps: load brief -> product reference (user photo, else the site's og:image, else a generated product shot)
 -> plan (LLM writes 3 concepts across the movie scene catalogue, then a director pass picks and polishes one)
--> render (MiniMax H3 reference-to-video at 480P, opening on the exact movie frame)
+-> render (MiniMax H3 reference-to-video, vertical 9:16 at 480P, opening on the movie frame outpainted to 9:16)
 -> judge (vision LLM scores frames + transcript; below the bar it revises the prompt and re-renders)
 -> outputs/<brief>/<run-id>/final.mp4 + traces.json (also copied to outputs/<brief>/ as the latest run).
 
@@ -48,6 +48,11 @@ from product_image import product_image  # noqa: E402
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
 VIDEO_MODEL = "h3-ref"
+# Videos are vertical 9:16 for TikTok/Reels: the landscape movie frame is outpainted to 9:16 first, then rendered.
+OUTPAINT_ENDPOINT = "bria/fibo-edit-1.5/expand"  # $0.04/image, cached per frame
+VERTICAL_NOTE = ("\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle "
+                 "of a taller canvas with extra set above and below, so open on the wide view and push the camera "
+                 "in toward the action; favour medium shots and close-ups that fill a phone screen.")
 PASS_SCORE = 7.5
 
 # Variance driver: each run pushes the planner toward a different comedic/creative direction.
@@ -336,6 +341,7 @@ def plan(brief: dict, scenes: list[dict], product_desc: str, soundtrack: dict | 
                       "beats so the action syncs with it; do NOT add any extra spoken lines, and if it contains "
                       "speech, have an on-screen character deliver it, quoting the transcript word for word in double quotes. "
                       "Make the video about as long as the track (max 15s).")
+    audio_note += VERTICAL_NOTE  # shared with the director call below
     user = (f"BRIEF\n{brief['text']}\n\nPRODUCT LOOK\n{product_desc}\n\nAVAILABLE MOVIE FRAMES\n{catalogue}\n\n"
             f"CREATIVE ANGLES TO EXPLORE THIS TIME\n- " + "\n- ".join(angles) + audio_note +
             "\n\nWrite 3 distinct concepts, using different frames where possible. JSON: "
@@ -391,6 +397,28 @@ def qa(prompt: str, soundtrack: dict | None, steps: list) -> str:
                       temperature=0.1)
     steps.append(_llm_step("qa"))
     return v.get("prompt") or prompt
+
+
+def vertical_frame(scene: dict, steps: list) -> Path:
+    """The scene's frame outpainted to 9:16, cached in movies/<movie>/vertical/ (made once per frame)."""
+    src = ROOT / scene["frame"]
+    out = src.parent / "vertical" / f"{src.stem}.png"
+    step = {"id": "vertical_frame", "name": "vertical_frame", "model": OUTPAINT_ENDPOINT, "prompt": None,
+            "inputs": {"frame": scene["frame"]}, "tool_calls": [], "outputs": {"image": str(out.relative_to(ROOT))}}
+    if out.exists():
+        step["outputs"]["cached"] = True
+    else:
+        import fal_client
+
+        args = {"image_url": fal_client.upload_file(src), "aspect_ratio": "9:16"}
+        r = fal_client.subscribe(OUTPAINT_ENDPOINT, arguments=args)
+        url = (r.get("images") or [r.get("image")])[0]["url"]
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(httpx.get(url, timeout=120).content)
+        step["tool_calls"] = [{"tool": "fal.subscribe", "arguments": args, "result": {"image_url": url}}]
+        step["outputs"]["est_cost_usd"] = 0.04
+    steps.append(step)
+    return out
 
 
 # ---------------------------------------------------------------- judge / revise
@@ -483,11 +511,13 @@ def main() -> None:
             print(json.dumps(concept, indent=2))
             return
 
+        frame = vertical_frame(scene, steps)
+        log(f"vertical frame: {frame.relative_to(ROOT)}")
         takes = []
         for n in range(1, a.max_takes + 1):
             name = f"take-{n:02d}"
-            t = animate(ROOT / scene["frame"], concept["prompt"], refs, VIDEO_MODEL, concept["duration"], a.hd,
-                        run_dir, name, {"prompt_expansion_mode": "quality", "seed": rng.randrange(2**31)},
+            t = animate(frame, concept["prompt"], refs, VIDEO_MODEL, concept["duration"], a.hd, run_dir, name,
+                        {"prompt_expansion_mode": "quality", "aspect_ratio": "9:16", "seed": rng.randrange(2**31)},
                         soundtrack["path"] if soundtrack else None)
             steps.append({"id": name, "name": "render", "model": t["endpoint"],
                           "inputs": {"scene": scene["frame"], **t["inputs"]}, "prompt": concept["prompt"],

@@ -17,7 +17,7 @@ GROQ_API_KEY=your-groq-key
 uv run pipeline/run_brief.py briefs/02-nike.md
 ```
 
-The video lands in `outputs/02-nike/final.mp4`, with `traces.json` next to it. A run takes about 2 minutes and costs about $0.60 to $1.60 in fal credits.
+The video (vertical 9:16, ready for TikTok and Reels) lands in `outputs/02-nike/final.mp4`, with `traces.json` next to it. A run takes about 2 minutes and costs about $0.60 to $1.60 in fal credits.
 
 **Optional extras:**
 

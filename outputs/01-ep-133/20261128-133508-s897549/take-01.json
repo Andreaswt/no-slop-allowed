@@ -1,0 +1,36 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a2225e-43c3-7cd0-9896-6f5cf5e162ee",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/1.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/6978e1aefc9c2472dcdaf6ff_4096.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime.",
+    "duration": 12,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab448dc/U-DdDKZBS5OIJa2k4llH-_1.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab448dd/L2Q88qCUIX50bv3jKX9a3_6978e1aefc9c2472dcdaf6ff_4096.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime.",
+    "duration": 12,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "aspect_ratio": "9:16",
+    "seed": 142284359
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab448e0/StkyGcVlLA5Kne49o0lx3_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/take-01.mp4",
+    "seed": 142284359,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the light-grey EP-133 K.O. II sampler from <Picture 1>, featuring circular speaker perforations, orange buttons, segmented display, and mechanical keypad layout.\n<Subject 2> is the officer in the blue long-sleeve uniform shown in the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video opens on the starship bridge from the opening frame amidst red alert chaos, where <Subject 2> places <Subject 1> onto the console and triggers a synth beat that freezes the crew.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2], [Shot 3], [Shot 4]): fully_preserved - exact hardware dimensions, labeling, and interface of <Subject 1>.\n<Subject 1> (appears in [Shot 2], [Shot 3], [Shot 4]): fully_preserved - consistent appearance of the EP-133 K.O. II sampler.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 4], [Shot 5]): fully_preserved - appearance, hair, and blue uniform matching the opening frame.\n\ndetailed_description:\nVintage 1960s sci-fi aesthetic with saturated studio lighting, retro set dressing, and gentle film grain.\n\n[Shot 1] The scene starts precisely on the opening frame. Red klaxons flash across the bridge as crew members stumble against railings and the gold-shirt captain lies motionless on the deck. The camera performs a Push In with small amplitude at medium speed toward <Subject 2>. High-pitched ship alarms reverberate throughout the room.\n\n[Shot 2] At 00:04.000, the shot cuts to a medium close-up of <Subject 2>. He unclips <Subject 1> from his utility belt and sets it flat upon the control console. The camera holds a Static Shot. Fabric rustling and the plastic click of the device landing blend with the fading alarms.\n\n[Shot 3] At 00:06.000, the shot cuts to an insert macro shot centered on the keys of <Subject 1>. A finger reaches down and taps a dark pad, which instantly lights up vibrant orange. The camera executes a slow Zoom In with small amplitude. A distinct, tactile mechanical switch click sounds out.\n\n[Shot 4] At 00:08.000, the shot cuts to a medium shot of the console and crew. The integrated speaker grille of <Subject 1> outputs a punchy electronic synth beat. Bridge lighting rhythmically flashes in tempo, and the surrounding crew instantly freeze in their tracks. The camera holds a Static Shot.\n\n[Shot 5] At 00:10.000, the shot cuts to a close-up of <Subject 2> (S1). Maintaining an absolute deadpan expression, he looks directly toward the camera lens. <Subject 2> (S1) speaks: <d>[English] Now that\u2019s a beat drop.</d> The camera performs a subtle Push In with small amplitude at slow speed as a brief musical chime resolves the track.\n\noverall_soundscape:\nLoud red-alert sirens rapidly fade down into crisp, punchy synth tones from the sampler, punctuated by mechanical key clicks, crew shuffling, and a concluding melodic electronic chime.\n\nnon_diegetic_music:\nN/A"
+  },
+  "est_cost_usd": 0.6,
+  "seconds": 44.0
+}

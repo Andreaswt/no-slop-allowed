@@ -1,23 +1,23 @@
 {
   "brief": "briefs/02-nike.md",
-  "run_id": "20261128-123601-s3508",
-  "run_seed": 3508,
-  "output_video": "outputs/02-nike/20261128-123601-s3508/final.mp4",
-  "started_at": "2026-11-28T12:36:01Z",
-  "finished_at": "2026-11-28T12:37:32Z",
+  "run_id": "20261128-132453-s857814",
+  "run_seed": 857814,
+  "output_video": "outputs/02-nike/20261128-132453-s857814/final.mp4",
+  "started_at": "2026-11-28T13:24:53Z",
+  "finished_at": "2026-11-28T13:27:32Z",
   "steps": [
     {
       "id": "product_reference-1",
       "name": "product_reference",
-      "model": "google/gemini-3-flash-preview",
+      "model": "qwen/qwen3.8-27b",
       "inputs": {
         "images": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/site-candidates.jpg"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/site-candidates.jpg"
         ],
         "temperature": 0.2,
         "note": "1 site images",
         "candidates": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/site/image.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/site/image.png"
         ]
       },
       "prompt": {
@@ -27,42 +27,42 @@
       "tool_calls": [],
       "outputs": {
         "best_index": -1,
-        "why": "The only image provided is a graphic logo (the Nike Swoosh) on a black background, not a physical product shot.",
-        "description": "Nike products typically feature the iconic Swoosh logo on performance-oriented athletic footwear and apparel, often characterized by sleek silhouettes and technical fabrics.",
-        "product_shot_prompt": "A professional studio product photograph of a classic Nike Air Force 1 Low sneaker in all-white, shown from a crisp side profile view on a clean, light grey background with soft natural lighting."
+        "why": "The only provided image (index 0) is a logo shot showing the Nike Swoosh on a black background. It does not display an actual product (like a shoe or apparel item) large and clearly from a recognizable side view, so it does not meet the criteria.",
+        "description": "Nike is a global sportswear brand offering performance footwear, apparel, and accessories. Their products typically feature the iconic Swoosh logo, breathable mesh or synthetic uppers, and cushioned soles designed for running, basketball, and lifestyle wear.",
+        "product_shot_prompt": "A clean studio product shot of a single modern Nike running sneaker, positioned in a side profile view facing right, centered on a seamless plain light grey background. The shoe features a breathable white and grey mesh upper with a bold black Nike Swoosh logo on the side, a padded collar, and a thick white foam midsole with a textured rubber outsole. Soft, even lighting with a subtle drop shadow beneath the shoe to ground it."
       },
-      "duration_ms": 3120
+      "duration_ms": 836
     },
     {
       "id": "product_image",
       "name": "product_image",
       "model": "fal-ai/nano-banana-2/edit",
-      "prompt": "A professional studio product photograph of a classic Nike Air Force 1 Low sneaker in all-white, shown from a crisp side profile view on a clean, light grey background with soft natural lighting.",
+      "prompt": "A clean studio product shot of a single modern Nike running sneaker, positioned in a side profile view facing right, centered on a seamless plain light grey background. The shoe features a breathable white and grey mesh upper with a bold black Nike Swoosh logo on the side, a padded collar, and a thick white foam midsole with a textured rubber outsole. Soft, even lighting with a subtle drop shadow beneath the shoe to ground it.",
       "inputs": {
         "refs": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/site/image.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/site/image.png"
         ]
       },
       "tool_calls": [
         {
           "tool": "fal.subscribe",
           "arguments": {
-            "prompt": "A professional studio product photograph of a classic Nike Air Force 1 Low sneaker in all-white, shown from a crisp side profile view on a clean, light grey background with soft natural lighting.",
+            "prompt": "A clean studio product shot of a single modern Nike running sneaker, positioned in a side profile view facing right, centered on a seamless plain light grey background. The shoe features a breathable white and grey mesh upper with a bold black Nike Swoosh logo on the side, a padded collar, and a thick white foam midsole with a textured rubber outsole. Soft, even lighting with a subtle drop shadow beneath the shoe to ground it.",
             "resolution": "1K",
             "aspect_ratio": "1:1",
             "enable_web_search": true,
             "image_urls": [
-              "https://v3b.fal.media/files/b/0ab44778/4Q8U5mihr4GdNgEstzqmC_image.png"
+              "https://v3b.fal.media/files/b/0ab4489d/Nfh_Vd6zzYExYzUriwuW1_image.png"
             ]
           },
           "result": {
-            "image_url": "https://v3b.fal.media/files/b/0ab44778/pxbet6aoaStBAcCpgDSsh_85wv4zBT.png",
-            "path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/product.png"
+            "image_url": "https://v3b.fal.media/files/b/0ab4489d/pEcWNUzF85nCGow70sU09_B9XnXe4l.png",
+            "path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/product.png"
           }
         }
       ],
       "outputs": {
-        "image": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/product.png",
+        "image": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/product.png",
         "est_cost_usd": 0.095
       }
     },
@@ -74,47 +74,44 @@
         "images": [],
         "temperature": 1.0,
         "angles": [
-          "the product as a plot device that solves the scene's original problem",
-          "reverse expectation: the most sceptical character becomes the biggest fan"
+          "heroic slow-motion moment: the product saves the day like a blockbuster climax",
+          "rivalry: two characters compete over the product"
         ]
       },
       "prompt": {
         "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- The product is a physical object in the scene that characters touch and use. Software runs on a device a character\n  holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nSkip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product\nsliding, rolling or dropping into frame).\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
-        "user": "BRIEF\n# Nike\n\nURL: https://www.nike.com\n\nA global sportswear brand known for performance footwear, apparel and athlete-led storytelling. Its products span running, football, basketball and everyday lifestyle, bringing together sport, culture and personal ambition.\n\n\nPRODUCT LOOK\nNike products typically feature the iconic Swoosh logo on performance-oriented athletic footwear and apparel, often characterized by sleek silhouettes and technical fabrics.\n\nAVAILABLE MOVIE FRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- the product as a plot device that solves the scene's original problem\n- reverse expectation: the most sceptical character becomes the biggest fan\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
+        "user": "BRIEF\n# Nike\n\nURL: https://www.nike.com\n\nA global sportswear brand known for performance footwear, apparel and athlete-led storytelling. Its products span running, football, basketball and everyday lifestyle, bringing together sport, culture and personal ambition.\n\n\nPRODUCT LOOK\nNike is a global sportswear brand offering performance footwear, apparel, and accessories. Their products typically feature the iconic Swoosh logo, breathable mesh or synthetic uppers, and cushioned soles designed for running, basketball, and lifestyle wear.\n\nAVAILABLE MOVIE FRAMES\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites.\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- heroic slow-motion moment: the product saves the day like a blockbuster climax\n- rivalry: two characters compete over the product\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
       },
       "tool_calls": [],
       "outputs": {
         "concepts": [
           {
-            "scene_id": "startrek/1",
-            "title": "Boots on the Bridge",
-            "logline": "When the starship shudders, a pair of Nike performance sneakers give the crew the grip they need to save the day.",
-            "why_it_works": "The sleek, anti\u2011slip Nike shoe instantly solves the chaotic slip\u2011hazard, turning a slapstick stumble into a heroic stand while the skeptical gold\u2011shirted officer becomes the unexpected champion of footwear.",
+            "scene_id": "startrek/3",
+            "title": "Quantum Sprint",
+            "logline": "A pair of Nike Air Zoom sneakers turns a skeptical debate into a zero\u2011gravity dash across the bridge.",
+            "why_it_works": "The shoes\u2019 instant\u2011boost technology visualizes Nike\u2019s performance promise, letting the characters literally sprint out of a standoff.",
             "duration": 12,
-            "script": "0-4s: The bridge trembles; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings. Sound: frantic bridge alarms, hull creaks, retro console beeps. 4-8s: A crew member darts to a storage locker, pulls out a glossy black Nike Air Zoom sneaker with the iconic swoosh, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole. 8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies, he leaps up, re\u2011engages the console and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Now that's a solid footing.\" Sound: bridge settles, a triumphant synth chord.",
-            "product_look": "Sleek black sneaker with a white swoosh and high\u2011traction sole, shown in close\u2011up."
-          },
-          {
-            "scene_id": "startrek/4",
-            "title": "Swoosh of Confidence",
-            "logline": "A skeptical doctor discovers that a Nike performance polo can turn awkward office chatter into a breakthrough in morale and coffee\u2011making.",
-            "why_it_works": "The product\u2019s athletic aesthetic clashes with the mundane office, and the unexpected boost of confidence it gives the doctor flips the scene from awkwardness to swagger, making the shirt the comedic catalyst.",
-            "duration": 13,
-            "script": "0-4s: In the wood\u2011paneled office, the doctor in a brown suede jacket frowns at a coffee maker that sputters, while the engineer stands with hands behind his back. Sound: low hum of fluorescent lights, distant ship engine. 4-8s: The engineer slides a crisp white Nike polo with a blue swoosh across the desk; a close\u2011up shows the breathable fabric and logo. 8-12s: The doctor slips the polo over his shoulders, straightens, and with sudden gusto fixes the coffee maker, pouring a perfect cup. He looks at the polo and deadpans, \"Guess I needed a better fit.\" Sound: coffee drips, upbeat 80s synth flourish.",
-            "product_look": "White performance polo with a blue swoosh, lightweight, breathable material, highlighted in a close\u2011up."
+            "script": "0-4s: The medium two\u2011shot holds the man in the white coat (arms crossed, skeptical) and the officer in blue (looking down). A sleek Nike Air\u202fZoom sneaker with a matte black mesh upper and glowing Swoosh slides off the console onto the floor. 4-8s: The man in the white coat grabs the shoe, slides his foot in; the camera cuts to a close\u2011up of the cushioned sole pulsing. In slow\u2011motion, the officer in blue pulls a matching sneaker from his pocket and steps in. 8-12s: Both launch into a low\u2011gravity glide, floating past blinking panels; the man in the white coat grins and says, \"Now that\u2019s a cure!\" Sound: ambient bridge hum, soft whoosh with each boost, ending on a playful sci\u2011fi sting."
           },
           {
             "scene_id": "startrek/1",
-            "title": "Sock it to the Stars",
-            "logline": "When the bridge\u2019s power flickers, a pair of Nike compression socks give the crew the grip and strength to keep the ship together.",
-            "why_it_works": "Compression socks are an unexpected tech gadget; their exaggerated \u201csuper\u2011strength\u201d effect transforms a routine power\u2011sag into a visual gag, and the most logical character becomes the biggest fan.",
+            "title": "Captain\u2019s New Kicks",
+            "logline": "During a chaotic ship jolt, Kirk and Spock race for a Nike basketball shoe that literally cushions the impact.",
+            "why_it_works": "The shoe\u2019s responsive cushioning turns a slapstick tumble into a heroic save, highlighting Nike\u2019s shock\u2011absorption in a dramatic, comedic way.",
+            "duration": 13,
+            "script": "0-4s: Wide bridge shot of the crisis; the man in the gold shirt lies sprawled, the officer in blue braces the captain\u2019s chair, red\u2011shirted crew clutch railings. A Nike basketball shoe with a high\u2011top mesh and bright Swoosh lands with a soft thud on the console. 4-8s: The officer in blue lunges for it, but the man in the gold shirt rolls forward, scoops it up, and slides his foot in; quick cut to a close\u2011up of the cushioned sole compressing. 8-12s: The ship jolts again, but the shoe\u2019s impact tech absorbs the shock, the man in the gold shirt springs up unharmed while the officer in blue mutters, \"I\u2019m not a fan of that move.\" Sound: ship alarms, metallic creaks, then a muted thump as the shoe compresses, finishing with a triumphant orchestral flourish."
+          },
+          {
+            "scene_id": "startrek/3",
+            "title": "Swoosh of Authority",
+            "logline": "A high\u2011tech Nike jacket appears, forcing two officers to settle their rivalry with a stylish showdown.",
+            "why_it_works": "The apparel\u2019s adaptive fit and instant temperature control instantly shifts the power dynamic, turning a verbal spat into a visual gag that showcases Nike\u2019s innovative clothing.",
             "duration": 11,
-            "script": "0-4s: The bridge shudders; red\u2011shirted crew struggle to hold onto flickering rails, the blue\u2011shirted officer looks dismayed. Sound: alarm klaxons, low thruster rumble. 4-8s: The gold\u2011shirted officer pulls a pair of neon\u2011green Nike compression socks from a locker, showing the swoosh on the cuff; a close\u2011up of the snug fabric. 8-11s: He slips the socks on, his posture straightens, and he easily pulls the wavering rail back into place, stabilizing the bridge. He glances at the socks and mutters, \"Who knew socks could save a ship?\" Sound: rail clamps, triumphant chime.",
-            "product_look": "Neon\u2011green compression socks with a white swoosh on the cuff, displayed in a close\u2011up."
+            "script": "0-4s: The medium two\u2011shot shows the man in the white coat (skeptical) and the officer in blue (curious). A sleek Nike performance jacket with a reflective Swoosh material drops onto the console, its fabric rippling. 4-8s: Both reach for the jacket; the camera cuts to a close\u2011up of the collar as it auto\u2011adjusts, sealing around the arm of the man in the white coat. He pulls it on, the jacket instantly cools the air, causing a visible breath mist on the officer in blue. 8-11s: The officer in blue steps back, deadpans, \"I guess I\u2019m out\u2011styled.\" Sound: low bridge ambience, soft zip of fabric, ending with a light comedic chime."
           }
         ]
       },
-      "duration_ms": 3859
+      "duration_ms": 3316
     },
     {
       "id": "plan_director-3",
@@ -126,28 +123,28 @@
       },
       "prompt": {
         "system": "You are the creative director. Pick the concept that will make the best video and polish it\ninto the final prompt for the video model. Judge on: (1) fun and surprise, (2) product clearly shown and true to the\nbrief, (3) feasibility for an image-to-video model (simple clear actions that start from the given frame,\nno crowds doing complex choreography, no readable text required), (4) a clean story with a punchline.\nScore every concept 1-10 on those, pick the best, then make its joke sharper: cut anything that sounds like\nadvertising copy and keep the product clearly shown. Brainstorm 5 alternative final lines (in character, specific to\nwhat just happened on screen, surprising, short) and use the funniest one; a line that could appear in any ad for\nany product is a failure.\nKeep the timed-beat format, quoted dialogue and the closing \"Sound:\" line. People are described by appearance only\n(no actor or character names) and there is no voice-over.",
-        "user": "BRIEF\n# Nike\n\nURL: https://www.nike.com\n\nA global sportswear brand known for performance footwear, apparel and athlete-led storytelling. Its products span running, football, basketball and everyday lifestyle, bringing together sport, culture and personal ambition.\n\n\nPRODUCT LOOK\nNike products typically feature the iconic Swoosh logo on performance-oriented athletic footwear and apparel, often characterized by sleek silhouettes and technical fabrics.\n\nFRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n\nCONCEPTS\n[0] Boots on the Bridge (startrek/1, 12s)\nWhen the starship shudders, a pair of Nike performance sneakers give the crew the grip they need to save the day.\n0-4s: The bridge trembles; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings. Sound: frantic bridge alarms, hull creaks, retro console beeps. 4-8s: A crew member darts to a storage locker, pulls out a glossy black Nike Air Zoom sneaker with the iconic swoosh, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole. 8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies, he leaps up, re\u2011engages the console and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Now that's a solid footing.\" Sound: bridge settles, a triumphant synth chord.\n\n[1] Swoosh of Confidence (startrek/4, 13s)\nA skeptical doctor discovers that a Nike performance polo can turn awkward office chatter into a breakthrough in morale and coffee\u2011making.\n0-4s: In the wood\u2011paneled office, the doctor in a brown suede jacket frowns at a coffee maker that sputters, while the engineer stands with hands behind his back. Sound: low hum of fluorescent lights, distant ship engine. 4-8s: The engineer slides a crisp white Nike polo with a blue swoosh across the desk; a close\u2011up shows the breathable fabric and logo. 8-12s: The doctor slips the polo over his shoulders, straightens, and with sudden gusto fixes the coffee maker, pouring a perfect cup. He looks at the polo and deadpans, \"Guess I needed a better fit.\" Sound: coffee drips, upbeat 80s synth flourish.\n\n[2] Sock it to the Stars (startrek/1, 11s)\nWhen the bridge\u2019s power flickers, a pair of Nike compression socks give the crew the grip and strength to keep the ship together.\n0-4s: The bridge shudders; red\u2011shirted crew struggle to hold onto flickering rails, the blue\u2011shirted officer looks dismayed. Sound: alarm klaxons, low thruster rumble. 4-8s: The gold\u2011shirted officer pulls a pair of neon\u2011green Nike compression socks from a locker, showing the swoosh on the cuff; a close\u2011up of the snug fabric. 8-11s: He slips the socks on, his posture straightens, and he easily pulls the wavering rail back into place, stabilizing the bridge. He glances at the socks and mutters, \"Who knew socks could save a ship?\" Sound: rail clamps, triumphant chime.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
+        "user": "BRIEF\n# Nike\n\nURL: https://www.nike.com\n\nA global sportswear brand known for performance footwear, apparel and athlete-led storytelling. Its products span running, football, basketball and everyday lifestyle, bringing together sport, culture and personal ambition.\n\n\nPRODUCT LOOK\nNike is a global sportswear brand offering performance footwear, apparel, and accessories. Their products typically feature the iconic Swoosh logo, breathable mesh or synthetic uppers, and cushioned soles designed for running, basketball, and lifestyle wear.\n\nFRAMES\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites.\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nCONCEPTS\n[0] Quantum Sprint (startrek/3, 12s)\nA pair of Nike Air Zoom sneakers turns a skeptical debate into a zero\u2011gravity dash across the bridge.\n0-4s: The medium two\u2011shot holds the man in the white coat (arms crossed, skeptical) and the officer in blue (looking down). A sleek Nike Air\u202fZoom sneaker with a matte black mesh upper and glowing Swoosh slides off the console onto the floor. 4-8s: The man in the white coat grabs the shoe, slides his foot in; the camera cuts to a close\u2011up of the cushioned sole pulsing. In slow\u2011motion, the officer in blue pulls a matching sneaker from his pocket and steps in. 8-12s: Both launch into a low\u2011gravity glide, floating past blinking panels; the man in the white coat grins and says, \"Now that\u2019s a cure!\" Sound: ambient bridge hum, soft whoosh with each boost, ending on a playful sci\u2011fi sting.\n\n[1] Captain\u2019s New Kicks (startrek/1, 13s)\nDuring a chaotic ship jolt, Kirk and Spock race for a Nike basketball shoe that literally cushions the impact.\n0-4s: Wide bridge shot of the crisis; the man in the gold shirt lies sprawled, the officer in blue braces the captain\u2019s chair, red\u2011shirted crew clutch railings. A Nike basketball shoe with a high\u2011top mesh and bright Swoosh lands with a soft thud on the console. 4-8s: The officer in blue lunges for it, but the man in the gold shirt rolls forward, scoops it up, and slides his foot in; quick cut to a close\u2011up of the cushioned sole compressing. 8-12s: The ship jolts again, but the shoe\u2019s impact tech absorbs the shock, the man in the gold shirt springs up unharmed while the officer in blue mutters, \"I\u2019m not a fan of that move.\" Sound: ship alarms, metallic creaks, then a muted thump as the shoe compresses, finishing with a triumphant orchestral flourish.\n\n[2] Swoosh of Authority (startrek/3, 11s)\nA high\u2011tech Nike jacket appears, forcing two officers to settle their rivalry with a stylish showdown.\n0-4s: The medium two\u2011shot shows the man in the white coat (skeptical) and the officer in blue (curious). A sleek Nike performance jacket with a reflective Swoosh material drops onto the console, its fabric rippling. 4-8s: Both reach for the jacket; the camera cuts to a close\u2011up of the collar as it auto\u2011adjusts, sealing around the arm of the man in the white coat. He pulls it on, the jacket instantly cools the air, causing a visible breath mist on the officer in blue. 8-11s: The officer in blue steps back, deadpans, \"I guess I\u2019m out\u2011styled.\" Sound: low bridge ambience, soft zip of fabric, ending with a light comedic chime.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
       },
       "tool_calls": [],
       "outputs": {
         "scores": [
-          8,
           7,
-          7
+          9,
+          6
         ],
-        "chosen": 0,
-        "reason": "Concept 0 blends the most surprise (a sneaker on a star\u2011ship bridge), showcases the Nike Air Zoom with a clear close\u2011up, uses simple feasible actions (grab shoe, slip on, steady the bridge), and ends with a concise, witty line. It scores highest on fun, product focus, feasibility, and story clarity.",
+        "chosen": 1,
+        "reason": "Concept 1 delivers high energy slapstick action that fits the chaotic bridge setting, showcases the Nike shoe clearly, and ends with a witty line tied to the basketball theme. It\u2019s easy for an image\u2011to\u2011video model: simple jumps, a shoe landing, and a single reaction shot.",
         "punchline_options": [
-          "Talk about a solid sole.",
-          "Now that's a firm step forward.",
-          "Who knew a sneaker could steady a starship?",
-          "Looks like the bridge finally got some traction.",
-          "That\u2019s the kind of grip I signed up for."
+          "Talk about a slam dunk.",
+          "Guess I'm not the one getting the boot.",
+          "Now I'm the sole survivor.",
+          "Looks like I just got booted.",
+          "Well, that's a step up for him."
         ],
         "duration": 12,
-        "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord."
+        "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish."
       },
-      "duration_ms": 19033
+      "duration_ms": 3014
     },
     {
       "id": "qa-4",
@@ -159,51 +156,66 @@
       },
       "prompt": {
         "system": "You check prompts for a video model against rules and fix violations with minimal edits, keeping everything else word for word. Reply as JSON.",
-        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; at most two short quoted lines, spoken by on-screen characters.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings. Sound: frantic bridge alarms, hull creaks, retro console beeps.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh. Sound: locker clang, subtle synth.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\" Sound: bridge settles, triumphant synth chord.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
+        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; at most two short quoted lines, spoken by on-screen characters.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: Wide shot of the starship bridge mid\u2011crisis. Kirk (gold shirt) lies sprawled on the floor, Spock (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: Spock lunges for the shoe, but Kirk rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. Kirk springs up unharmed while Spock mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
       },
       "tool_calls": [],
       "outputs": {
         "violations": [
-          "Sound cues placed within timed beats instead of a final Sound line"
+          "Improper use of character names"
         ],
-        "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord."
+        "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish."
       },
-      "duration_ms": 10100
+      "duration_ms": 2145
+    },
+    {
+      "id": "vertical_frame",
+      "name": "vertical_frame",
+      "model": "bria/fibo-edit-1.5/expand",
+      "prompt": null,
+      "inputs": {
+        "frame": "movies/startrek/1.png"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "image": "movies/startrek/vertical/1.png",
+        "cached": true
+      }
     },
     {
       "id": "take-01",
       "name": "render",
       "model": "minimax/h3-max/reference-to-video",
       "inputs": {
-        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/1.png",
         "products": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/product.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/product.png"
         ],
         "audio": null,
-        "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.",
+        "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.",
         "duration": 12,
         "resolution": "480P"
       },
-      "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.",
+      "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.",
       "tool_calls": [
         {
           "tool": "fal.submit",
           "arguments": {
-            "image_url": "https://v3b.fal.media/files/b/0ab4477d/BlavW66flJIRhY9bPe3yL_1.png",
+            "image_url": "https://v3b.fal.media/files/b/0ab4489f/TiLN2JUHLusS4-GPaHdd6_1.png",
             "reference_image_urls": [
-              "https://v3b.fal.media/files/b/0ab4477d/p5acqWRZqtSf0ZoQxW0lh_product.png"
+              "https://v3b.fal.media/files/b/0ab4489f/2m8DUkrUiConAQJd_Q4KY_product.png"
             ],
-            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.",
+            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.",
             "duration": 12,
             "resolution": "480P",
             "prompt_expansion_mode": "quality",
-            "seed": 1236111388
+            "aspect_ratio": "9:16",
+            "seed": 975821677
           },
           "result": {
-            "video_url": "https://v3b.fal.media/files/b/0ab44780/vClJRPjPZkex1XWvGiFdY_minimax-h3.mp4",
-            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/take-01.mp4",
-            "seed": 1236111388,
-            "expanded_prompt": "subject_definitions:\n<Subject 1> is the white Nike sneaker from <Picture 1>, featuring an all-white leather upper, tonal Swoosh, perforated toe box, and textured rubber sole.\n\nsummary:\n[keyframe completion + reference generation] Starting from the opening frame, a chaotic starship bridge tremor throws the crew around until an officer retrieves <Subject 1> from <Picture 1>, allowing the fallen captain to regain traction and restore ship systems.\n\nretention_analysis:\n<Picture 1>: fully_preserved - The design and branding of the sneaker serve as <Subject 1> in [Shot 2] and [Shot 3].\n<Subject 1> (appears in [Shot 2], [Shot 3]): fully_preserved - Appears exactly as the white athletic shoe shown in <Picture 1>.\n\ndetailed_description:\nThe scene is rendered in a 1960s retro sci-fi television aesthetic, featuring vibrant Technicolor tones, practical set lighting, and authentic vintage film grain.\n\n[Shot 1]\nThe bridge violently shudders amidst flashing red emergency alerts. The gold-shirted captain (S1) lies sprawled across the lower deck, while the blue-shirted officer grips the central captain's chair and red-shirted crew members hold onto perimeter handrails. The camera executes a Shake Strongly with medium amplitude at fast speed, framing the tumbling crew.\n\n[Shot 2]\nAt 00:04.000, the shot cuts to a crew member dashing to a bulkhead locker and pulling out <Subject 1> from <Picture 1>. The camera executes a fast Push In with small amplitude into a tight close-up of <Subject 1>, highlighting its textured rubber tread and leather Swoosh under the bridge lights.\n\n[Shot 3]\nAt 00:08.000, the shot cuts back to the lower deck. The captain (S1) rapidly slips <Subject 1> onto his foot, immediately gaining steady traction against the shuddering floor. He leaps to his feet, strikes the controls on the main console, and stabilizes the ship as the red alert lighting shifts back to warm, steady illumination. Looking down at his foot, he smirks and delivers his line: <d>[English] Talk about a solid sole.</d> The camera maintains a Static Shot with small amplitude at slow speed.\n\noverall_soundscape:\nFrantic wailing bridge klaxons, groaning hull stress, and vintage console beeps give way to a metallic locker latch clang, a rubber shoe squeak, and a calm, low ambient warp hum.\n\nnon_diegetic_music:\nA tense, pulsating analog synthesizer sequence builds through the tremor, resolving into a bright, triumphant vintage synth fanfare as the bridge stabilizes."
+            "video_url": "https://v3b.fal.media/files/b/0ab448a4/6Mcu4-qdTPabCHatE2tJz_minimax-h3.mp4",
+            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/take-01.mp4",
+            "seed": 975821677,
+            "expanded_prompt": "subject_definitions:\n<Subject 1> is the athletic shoe from <Picture 1>, featuring a light grey mesh upper, white cushioned midsole, and black Swoosh.\n<Subject 2> is the starship captain in the gold tunic from the opening frame.\n<Subject 3> is the science officer in the blue tunic from the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video begins on the opening frame starship bridge in crisis, where <Subject 1> lands on a console, prompting <Subject 2> to slide it on to absorb a violent tremor before <Subject 3> delivers a quip.\n\nretention_analysis:\n<Picture 1>: fully_preserved - provides the exact design, branding, and colorway for <Subject 1>.\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - maintains the identical grey upper, white sole, and black swoosh across all shots.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - retains costume, features, and styling from the opening frame.\n<Subject 3> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - retains costume, features, and styling from the opening frame.\n\ndetailed_description:\nThe scene preserves the vintage 1960s sci-fi aesthetic, technicolor palette, and heavy film grain of the opening frame.\n\n[Shot 1] Starting precisely from the opening frame, the bridge shudders violently under red alert lighting. Crew members hold onto railings while <Subject 2> sprawls on the deck and <Subject 3> steadies the central chair. <Subject 1> suddenly drops into frame and lands with a soft bounce onto the foreground console. The camera performs a slow Tilt Down with small amplitude.\n\n[Shot 2] At 00:04.000, the shot cuts to <Subject 3> reaching out toward the console, but <Subject 2> rolls across the deck, scoops up <Subject 1>, and rapidly slips his foot inside. Cut immediately to a macro close-up with a fast Push In, capturing the thick white cushioned midsole of <Subject 1> compressing deeply against the floor under heavy downward force.\n\n[Shot 3] At 00:08.000, the shot cuts to a wider angle as the starship violently jolts again. The cushioned sole of <Subject 1> completely absorbs the kinetic shock, allowing <Subject 2> to leap effortlessly to his feet without stumbling. The camera executes a slow Pan Right to frame <Subject 3> (S1), who deadpans: <d>[English] \"Talk about a slam dunk.\"</d>\n\noverall_soundscape:\nLoud rhythmic bridge klaxons, electrical sparks, and low hull creaks, punctuated by the soft rubbery thud and squish of the shoe sole compressing.\n\nnon_diegetic_music:\nA tense, driving vintage orchestral score with urgent brass stabs that transitions into a bright, triumphant fanfare during the final four seconds."
           }
         }
       ],
@@ -211,7 +223,7 @@
         "video": "take-01.mp4",
         "est_cost_usd": 0.6
       },
-      "duration_ms": 36200
+      "duration_ms": 60300
     },
     {
       "id": "judge-5",
@@ -219,61 +231,181 @@
       "model": "google/gemini-3-flash-preview",
       "inputs": {
         "images": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/take-01.sheet.jpg",
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/product.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/take-01.sheet.jpg",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/product.png"
         ],
         "temperature": 0.2,
         "take": "take-01",
-        "transcript": "Talk about a solid soul."
+        "transcript": ". Talk about a slam dunk."
       },
       "prompt": {
         "system": "You review a generated ad clip from a frame contact sheet and the transcript of its audio. The\nsheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),\nso judge what happens, never the ordering. Cuts between wide shots and close-ups are intended. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
-        "user": "Intended script:\n0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.\n\nTranscript:\n[0, 12.1]: Talk about a solid soul.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
+        "user": "Intended script:\n0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.\n\nTranscript:\n[0, 7]: .\n[10.7, 12.3]: Talk about a slam dunk.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
       },
       "tool_calls": [],
       "outputs": {
         "scores": {
-          "story": 8,
-          "product": 9,
+          "story": 6,
+          "product": 8,
           "fidelity": 7,
-          "fun": 8,
+          "fun": 7,
           "dialogue": 9
         },
-        "overall": 8.2,
-        "what_works": "The narrative arc is clear: chaos on the bridge, the retrieval of the shoe, and the captain regaining his footing. The product close-up is excellent and matches the reference perfectly. The dialogue is timed well with the final shot.",
+        "overall": 7.4,
+        "what_works": "The set design and character costumes perfectly capture the 1960s sci-fi aesthetic. The product is clearly visible and matches the reference image well. The dialogue is timed correctly to the end of the clip.",
         "issues": [
-          "The script called for a black Nike Air Zoom, but the video features a white Air Force 1 (matching the reference image provided, but contradicting the text script).",
-          "There is some character flickering/teleportation in the background shots.",
-          "The captain's footwear changes inconsistently in the final frames (one white shoe, one black shoe)."
+          "The story beats are messy: the shoe appears on the console instantly rather than landing. The captain doesn't 'scoop it up'; he seems to teleport into it or it appears on his foot while he's still on the ground. The close-up of the sole shows a foot already in it, but the surrounding action doesn't show the transition of putting it on. In the final frames, there is a duplicate shoe still sitting on the console while the captain is wearing them."
         ],
-        "fix": "Update the script to specify 'white Nike Air Force 1' to match the visual assets. Use a character lock or consistent seed for the captain to ensure he is wearing both shoes in the final wide shot. Add a specific prompt for 'matching white sneakers on both feet' in the final sequence."
+        "fix": "Animate the shoe falling into the frame with physics. Ensure the captain's hands interact with the shoe to 'put it on' before the close-up. Remove the duplicate shoe asset from the console in the final wide shots once the captain is wearing them."
       },
-      "duration_ms": 4000
+      "duration_ms": 5539
+    },
+    {
+      "id": "revise-6",
+      "name": "revise",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.6
+      },
+      "prompt": {
+        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- The product is a physical object in the scene that characters touch and use. Software runs on a device a character\n  holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nSkip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product\nsliding, rolling or dropping into frame).\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
+        "user": "This prompt was rendered and reviewed.\n\nPROMPT\n0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.\n\nREVIEW\n{\"scores\": {\"story\": 6, \"product\": 8, \"fidelity\": 7, \"fun\": 7, \"dialogue\": 9}, \"overall\": 7.4, \"what_works\": \"The set design and character costumes perfectly capture the 1960s sci-fi aesthetic. The product is clearly visible and matches the reference image well. The dialogue is timed correctly to the end of the clip.\", \"issues\": [\"The story beats are messy: the shoe appears on the console instantly rather than landing. The captain doesn't 'scoop it up'; he seems to teleport into it or it appears on his foot while he's still on the ground. The close-up of the sole shows a foot already in it, but the surrounding action doesn't show the transition of putting it on. In the final frames, there is a duplicate shoe still sitting on the console while the captain is wearing them.\"], \"fix\": \"Animate the shoe falling into the frame with physics. Ensure the captain's hands interact with the shoe to 'put it on' before the close-up. Remove the duplicate shoe asset from the console in the final wide shots once the captain is wearing them.\"}\n\nRewrite the prompt to fix the issues while keeping what works and the same starting frame. JSON: {\"prompt\": \"...\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh tumbles from above, lands with a soft thud on a console, and rolls slightly toward the captain.\n4-8s: The captain pushes himself up, grabs the shoe with both hands, and slides his foot into it, tightening the laces. Cut to a close\u2011up of the cushioned sole compressing as his weight settles onto the shoe.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock, sending the captain springing to his feet unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish."
+      },
+      "duration_ms": 1178
+    },
+    {
+      "id": "qa-7",
+      "name": "qa",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.1
+      },
+      "prompt": {
+        "system": "You check prompts for a video model against rules and fix violations with minimal edits, keeping everything else word for word. Reply as JSON.",
+        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; at most two short quoted lines, spoken by on-screen characters.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh tumbles from above, lands with a soft thud on a console, and rolls slightly toward the captain.\n4-8s: The captain pushes himself up, grabs the shoe with both hands, and slides his foot into it, tightening the laces. Cut to a close\u2011up of the cushioned sole compressing as his weight settles onto the shoe.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock, sending the captain springing to his feet unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "violations": [],
+        "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh tumbles from above, lands with a soft thud on a console, and rolls slightly toward the captain.\n4-8s: The captain pushes himself up, grabs the shoe with both hands, and slides his foot into it, tightening the laces. Cut to a close\u2011up of the cushioned sole compressing as his weight settles onto the shoe.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock, sending the captain springing to his feet unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish."
+      },
+      "duration_ms": 1354
+    },
+    {
+      "id": "take-02",
+      "name": "render",
+      "model": "minimax/h3-max/reference-to-video",
+      "inputs": {
+        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/1.png",
+        "products": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/product.png"
+        ],
+        "audio": null,
+        "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh tumbles from above, lands with a soft thud on a console, and rolls slightly toward the captain.\n4-8s: The captain pushes himself up, grabs the shoe with both hands, and slides his foot into it, tightening the laces. Cut to a close\u2011up of the cushioned sole compressing as his weight settles onto the shoe.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock, sending the captain springing to his feet unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.",
+        "duration": 12,
+        "resolution": "480P"
+      },
+      "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh tumbles from above, lands with a soft thud on a console, and rolls slightly toward the captain.\n4-8s: The captain pushes himself up, grabs the shoe with both hands, and slides his foot into it, tightening the laces. Cut to a close\u2011up of the cushioned sole compressing as his weight settles onto the shoe.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock, sending the captain springing to his feet unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.",
+      "tool_calls": [
+        {
+          "tool": "fal.submit",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab448a6/LRYehG7d-hQYL2uYUz5oT_1.png",
+            "reference_image_urls": [
+              "https://v3b.fal.media/files/b/0ab448a6/rtjh5xcZ6XC4a09dyMuBq_product.png"
+            ],
+            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh tumbles from above, lands with a soft thud on a console, and rolls slightly toward the captain.\n4-8s: The captain pushes himself up, grabs the shoe with both hands, and slides his foot into it, tightening the laces. Cut to a close\u2011up of the cushioned sole compressing as his weight settles onto the shoe.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock, sending the captain springing to his feet unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.",
+            "duration": 12,
+            "resolution": "480P",
+            "prompt_expansion_mode": "quality",
+            "aspect_ratio": "9:16",
+            "seed": 1636947431
+          },
+          "result": {
+            "video_url": "https://v3b.fal.media/files/b/0ab448ac/8w6g9ElGjIupVDMIrt0JL_minimax-h3.mp4",
+            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/take-02.mp4",
+            "seed": 1636947431,
+            "expanded_prompt": "subject_definitions:\n<Subject 1> is the athletic sneaker featured in <Picture 1>, with a light grey mesh upper, white foam midsole, and black side swoosh.\n<Subject 2> is the retro sci-fi starship bridge set and uniformed crew from the opening frame, including the gold-shirted captain and blue-shirted science officer (S1).\n\nsummary:\n[keyframe completion + reference generation] The video opens on the chaotic starship bridge from the opening frame, where <Subject 1> drops onto a console. The captain equips <Subject 1>, utilizing its shock-absorbing sole to rebound effortlessly against a severe tremor while the science officer (S1) delivers a dry remark.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the sneaker design, colors, and branding match the reference image.\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the sneaker is picked up, worn, and actively demonstrated across all shots.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - characters, uniforms, and retro bridge architecture from the opening frame remain consistent.\n\ndetailed_description:\nVintage 1960s sci-fi aesthetic with 35mm film grain, warm lighting, and saturated colors.\n[Shot 1] Starting precisely from the opening frame, the starship bridge rattles under emergency lighting. While the crew struggles to maintain balance and the captain lies prone on the deck, <Subject 1> from <Picture 1> drops from overhead, landing firmly on the central console before tumbling onto the floor near the captain. The camera remains in a Static Shot with small-amplitude shake.\n[Shot 2] At 00:04.000, the shot cuts to a medium view as the captain props himself up, grabs <Subject 1>, and slides his foot inside. The camera performs a Push In at fast speed to a tight close-up of the shoe's white sole compressing visibly beneath his downward weight against the metal deck.\n[Shot 3] At 00:08.000, the shot cuts to a medium-wide angle as the bridge suffers another heavy seismic shudder. The sole of <Subject 1> dampens the violent recoil, launching the captain upright into a stable heroic stance. Holding onto the command chair, the science officer (S1) deadpans, <d>[English] Talk about a slam dunk.</d>\n\noverall_soundscape:\nUrgent bridge klaxons, low structural groans, dull rubberized impact thuds, and the mechanical creak of pressurized bulkheads.\n\nnon_diegetic_music:\nA dramatic retro sci-fi orchestral score with pulsating brass and tense strings that resolves into a brief, triumphant fanfare."
+          }
+        }
+      ],
+      "outputs": {
+        "video": "take-02.mp4",
+        "est_cost_usd": 0.6
+      },
+      "duration_ms": 62000
+    },
+    {
+      "id": "judge-8",
+      "name": "judge",
+      "model": "google/gemini-3-flash-preview",
+      "inputs": {
+        "images": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/take-02.sheet.jpg",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/product.png"
+        ],
+        "temperature": 0.2,
+        "take": "take-02",
+        "transcript": "talk about a slam dunk"
+      },
+      "prompt": {
+        "system": "You review a generated ad clip from a frame contact sheet and the transcript of its audio. The\nsheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),\nso judge what happens, never the ordering. Cuts between wide shots and close-ups are intended. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
+        "user": "Intended script:\n0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh tumbles from above, lands with a soft thud on a console, and rolls slightly toward the captain.\n4-8s: The captain pushes himself up, grabs the shoe with both hands, and slides his foot into it, tightening the laces. Cut to a close\u2011up of the cushioned sole compressing as his weight settles onto the shoe.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock, sending the captain springing to his feet unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.\n\nTranscript:\n[0, 12.1]: talk about a slam dunk\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "scores": {
+          "story": 9,
+          "product": 8,
+          "fidelity": 9,
+          "fun": 9,
+          "dialogue": 8
+        },
+        "overall": 8.6,
+        "what_works": "The story beats are followed perfectly: the shoe falls, the captain puts it on, and he stands up while the dialogue plays. The visual fidelity to the 1960s sci-fi aesthetic is excellent, with consistent character likenesses and set design.",
+        "issues": [
+          "The shoe in the video is a low-top running shoe (matching the reference image) rather than the 'high-top basketball shoe' mentioned in the script text.",
+          "The captain only puts on one shoe, leaving him with one boot and one sneaker in the final frames, which looks a bit silly but fits the 'fun' factor.",
+          "Minor clipping where the hand interacts with the shoe in the close-up."
+        ],
+        "fix": "To improve product consistency, ensure the script and reference image match (either change script to 'running shoe' or reference to 'high-top'). Use a 'hand holding object' specific prompt to reduce clipping during the shoe-donning sequence."
+      },
+      "duration_ms": 3875
     }
   ],
   "brief_media": {
     "images": [],
     "audio": []
   },
-  "est_total_cost_usd": 0.695,
+  "est_total_cost_usd": 1.295,
   "scenes_offered": [
-    "startrek/1",
-    "startrek/4"
+    "startrek/3",
+    "startrek/1"
   ],
   "concept": {
     "scene_id": "startrek/1",
-    "title": "Boots on the Bridge",
-    "logline": "When the starship shudders, a pair of Nike performance sneakers give the crew the grip they need to save the day.",
+    "title": "Captain\u2019s New Kicks",
+    "logline": "During a chaotic ship jolt, Kirk and Spock race for a Nike basketball shoe that literally cushions the impact.",
     "duration": 12,
-    "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.",
-    "reason": "Concept 0 blends the most surprise (a sneaker on a star\u2011ship bridge), showcases the Nike Air Zoom with a clear close\u2011up, uses simple feasible actions (grab shoe, slip on, steady the bridge), and ends with a concise, witty line. It scores highest on fun, product focus, feasibility, and story clarity."
+    "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.",
+    "reason": "Concept 1 delivers high energy slapstick action that fits the chaotic bridge setting, showcases the Nike shoe clearly, and ends with a witty line tied to the basketball theme. It\u2019s easy for an image\u2011to\u2011video model: simple jumps, a shoe landing, and a single reaction shot."
   },
-  "chosen_take": "take-01",
+  "chosen_take": "take-02",
   "takes": [
     {
       "take": "take-01",
-      "overall": 8.2
+      "overall": 7.4
+    },
+    {
+      "take": "take-02",
+      "overall": 8.6
     }
   ],
-  "llm_calls": 5
+  "llm_calls": 8
 }

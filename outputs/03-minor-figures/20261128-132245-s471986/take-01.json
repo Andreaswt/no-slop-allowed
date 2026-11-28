@@ -1,0 +1,36 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a22252-e1df-7c32-a9a1-e463d3a495d4",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/1.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-132245-s471986/inputs/site/Barista_Oat_Minor_Figures.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: Wide bridge shot mid\u2011crisis. Gold\u2011shirted captain lies on the floor, blue\u2011shirted science officer braces the captain's chair, red\u2011shirted crew grip railings as alarms flash and red lights pulse. 4-8s: The captain reaches into a console drawer, pulls out a tall white carton with dark\u2011green \"MINOR FIGURES BARISTA OAT\" label and line\u2011art sunglasses character, unscrews the white cap and pours the oat milk into a glowing coolant vent on the console; the vent fizzes and the red lights dim. Close\u2011up on the green label as the milk streams. 8-13s: The bridge steadies, alarms fade, the science officer raises an eyebrow toward the camera and says, \"Cooler than a photon torpedo.\" Sound: rapid alarm beeps fading to a low hum, soft bubbling as the milk cools the system, ending with a calm, melodic Star\u202fTrek\u2011style chord.",
+    "duration": 13,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab44892/M6E5mDHHXNozWehNj-aIp_1.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab44892/caY567NbZbdn84gJGoiYr_Barista_Oat_Minor_Figures.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide bridge shot mid\u2011crisis. Gold\u2011shirted captain lies on the floor, blue\u2011shirted science officer braces the captain's chair, red\u2011shirted crew grip railings as alarms flash and red lights pulse. 4-8s: The captain reaches into a console drawer, pulls out a tall white carton with dark\u2011green \"MINOR FIGURES BARISTA OAT\" label and line\u2011art sunglasses character, unscrews the white cap and pours the oat milk into a glowing coolant vent on the console; the vent fizzes and the red lights dim. Close\u2011up on the green label as the milk streams. 8-13s: The bridge steadies, alarms fade, the science officer raises an eyebrow toward the camera and says, \"Cooler than a photon torpedo.\" Sound: rapid alarm beeps fading to a low hum, soft bubbling as the milk cools the system, ending with a calm, melodic Star\u202fTrek\u2011style chord.",
+    "duration": 13,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "aspect_ratio": "9:16",
+    "seed": 342203503
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab44897/tnLysF7ZG1RqSAdxm2gCk_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-132245-s471986/take-01.mp4",
+    "seed": 342203503,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the Minor Figures Barista Oat milk carton from <Picture 1>, featuring a tall white rectangular profile, white screw cap, dark green \"MINOR FIGURES BARISTA OAT\" typography, and a line-art illustration of a figure in sunglasses wearing a duck suit.\n<Subject 2> is the retro spaceship bridge and crew from the opening frame, including the gold-shirted captain (S1), blue-shirted science officer (S2), red-shirted bridge crew, and 1960s-style controls.\n\nsummary:\n[keyframe completion + reference generation] The video begins on the provided first frame depicting a vintage spaceship bridge crisis, where the captain retrieves <Subject 1> (from <Picture 1>) to extinguish an overheating console and stabilize the ship.\n\nretention_analysis:\n<Picture 1>: fully_preserved - Brand typography, packaging shape, and duck graphic appear accurately in [Shot 2].\n<Subject 1> (appears in [Shot 2]): fully_preserved - Exact carton dimensions, graphics, cap, and oat milk stream.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Continuous set, uniforms, color grading, and film grain from the opening frame.\n\ndetailed_description:\nVintage 1960s sci-fi aesthetic with visible film grain, warm saturated tones, and dramatic stage lighting.\n\n[Shot 1] Starting precisely from the first frame, the starship bridge shakes violently as red warning lights pulse. The captain <Subject 2> (S1) scrambles on the deck, the science officer <Subject 2> (S2) grips the command chair, and red-shirted crew members cling to consoles. The camera executes a Push In with small amplitude at slow speed toward the captain as he reaches into an open console panel.\n\n[Shot 2] At 00:04.000, the shot cuts to a close-up of the captain's hands pulling out <Subject 1> from <Picture 1>. He twists off the white cap and pours oat milk into a glowing, sputtering coolant vent. The camera performs a slow Zoom In on the dark-green \"MINOR FIGURES BARISTA OAT\" label and line-art illustration as milk splashes over the vent, emitting a burst of steam and quenching the red flare.\n\n[Shot 3] At 00:08.000, the shot cuts to a medium shot as the bridge stabilizes and normal white lighting returns. The crew resumes their stations. The science officer <Subject 2> (S2) straightens, turns toward the camera, arches one eyebrow, and states: <d>[English] Cooler than a photon torpedo.</d> The camera maintains a Static Shot as the bridge settles into calm operation through 00:13.000.\n\noverall_soundscape:\nRapid electronic klaxons and rumbling bridge rumbles give way to a sharp sizzle and bubbling liquid hiss, fading into a gentle, rhythmic engine hum.\n\nnon_diegetic_music:\nA brief dramatic brass swell resolves into a calm, nostalgic orchestral chord reminiscent of classic sci-fi television themes."
+  },
+  "est_cost_usd": 0.65,
+  "seconds": 58.2
+}

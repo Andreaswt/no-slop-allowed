@@ -1,0 +1,36 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a22254-ec4c-76f3-83ae-f3bee98af7bc",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/1.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/inputs/product.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.",
+    "duration": 12,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab4489f/TiLN2JUHLusS4-GPaHdd6_1.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab4489f/2m8DUkrUiConAQJd_Q4KY_product.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide shot of the starship bridge mid\u2011crisis. the captain (gold shirt) lies sprawled on the floor, the science officer (blue) braces the captain's chair, red\u2011shirted crew clutch the railings. A Nike high\u2011top basketball shoe with a bright Swoosh lands with a soft thud on a console.\n4-8s: The science officer lunges for the shoe, but the captain rolls forward, scoops it up and slides his foot in. Cut to a close\u2011up of the cushioned sole compressing under his weight.\n8-12s: The ship jolts again; the shoe\u2019s impact tech absorbs the shock. the captain springs up unharmed while the science officer mutters, \"Talk about a slam dunk.\"\nSound: bridge alarms, metallic creaks, muted thump as the sole compresses, ending with a triumphant orchestral flourish.",
+    "duration": 12,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "aspect_ratio": "9:16",
+    "seed": 975821677
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab448a4/6Mcu4-qdTPabCHatE2tJz_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-132453-s857814/take-01.mp4",
+    "seed": 975821677,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the athletic shoe from <Picture 1>, featuring a light grey mesh upper, white cushioned midsole, and black Swoosh.\n<Subject 2> is the starship captain in the gold tunic from the opening frame.\n<Subject 3> is the science officer in the blue tunic from the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video begins on the opening frame starship bridge in crisis, where <Subject 1> lands on a console, prompting <Subject 2> to slide it on to absorb a violent tremor before <Subject 3> delivers a quip.\n\nretention_analysis:\n<Picture 1>: fully_preserved - provides the exact design, branding, and colorway for <Subject 1>.\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - maintains the identical grey upper, white sole, and black swoosh across all shots.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - retains costume, features, and styling from the opening frame.\n<Subject 3> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - retains costume, features, and styling from the opening frame.\n\ndetailed_description:\nThe scene preserves the vintage 1960s sci-fi aesthetic, technicolor palette, and heavy film grain of the opening frame.\n\n[Shot 1] Starting precisely from the opening frame, the bridge shudders violently under red alert lighting. Crew members hold onto railings while <Subject 2> sprawls on the deck and <Subject 3> steadies the central chair. <Subject 1> suddenly drops into frame and lands with a soft bounce onto the foreground console. The camera performs a slow Tilt Down with small amplitude.\n\n[Shot 2] At 00:04.000, the shot cuts to <Subject 3> reaching out toward the console, but <Subject 2> rolls across the deck, scoops up <Subject 1>, and rapidly slips his foot inside. Cut immediately to a macro close-up with a fast Push In, capturing the thick white cushioned midsole of <Subject 1> compressing deeply against the floor under heavy downward force.\n\n[Shot 3] At 00:08.000, the shot cuts to a wider angle as the starship violently jolts again. The cushioned sole of <Subject 1> completely absorbs the kinetic shock, allowing <Subject 2> to leap effortlessly to his feet without stumbling. The camera executes a slow Pan Right to frame <Subject 3> (S1), who deadpans: <d>[English] \"Talk about a slam dunk.\"</d>\n\noverall_soundscape:\nLoud rhythmic bridge klaxons, electrical sparks, and low hull creaks, punctuated by the soft rubbery thud and squish of the shoe sole compressing.\n\nnon_diegetic_music:\nA tense, driving vintage orchestral score with urgent brass stabs that transitions into a bright, triumphant fanfare during the final four seconds."
+  },
+  "est_cost_usd": 0.6,
+  "seconds": 60.3
+}

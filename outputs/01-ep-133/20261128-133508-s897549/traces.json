@@ -1,0 +1,282 @@
+{
+  "brief": "briefs/01-ep-133.md",
+  "run_id": "20261128-133508-s897549",
+  "run_seed": 897549,
+  "output_video": "outputs/01-ep-133/20261128-133508-s897549/final.mp4",
+  "started_at": "2026-11-28T13:35:08Z",
+  "finished_at": "2026-11-28T13:36:16Z",
+  "steps": [
+    {
+      "id": "product_reference-1",
+      "name": "product_reference",
+      "model": "google/gemini-3-flash-preview",
+      "inputs": {
+        "images": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site-candidates.jpg"
+        ],
+        "temperature": 0.2,
+        "note": "12 site images",
+        "candidates": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/6978c061edd4be589c072ea3_1024.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/696765ef204ba5607c12fabc_512.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/696765ef204ba5607c12fabc_1024.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/696765ef204ba5607c12fabc_2048.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/696765ef204ba5607c12fabc_4096.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/6978e1aefc9c2472dcdaf6ff_512.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/6978e1aefc9c2472dcdaf6ff_1024.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/6978e1aefc9c2472dcdaf6ff_2048.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/6978e1aefc9c2472dcdaf6ff_4096.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/654e36ff255502e470bf1e4e_512.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/654e36ff255502e470bf1e4e_1024.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/654e36ff255502e470bf1e4e_2048.png"
+        ]
+      },
+      "prompt": {
+        "system": "You prepare product references for a video ad. Reply as JSON.",
+        "user": "Brief:\n# Teenage Engineering EP-133 K.O. II\n\nURL: https://teenage.engineering/products/ep-133\n\nA portable hardware sampler, sequencer and composer built by Teenage Engineering. It pairs a built-in microphone and speaker with pressure-sensitive pads, punch-in effects and a segmented display in a calculator-sized chassis.\n\n\nThese numbered images come from the brand's website. Pick the ONE that best shows the actual product large and clearly from its recognisable side, the way a customer sees it in use (the front with its controls/label, the shoe from the side, the app open on a screen). Hands or people are fine if the product dominates. Logos, back/underside views, packaging-only, banners, text and lifestyle shots where the product is small do NOT count; answer -1 if none qualifies.\nAlso describe the product's real look in one or two sentences, and write a prompt for an image model to create a clean studio reference shot of the product on a plain light background (used only if you answer -1; for software show the app open on a laptop or phone screen).\nJSON: {\"best_index\": n, \"why\": \"...\", \"description\": \"...\", \"product_shot_prompt\": \"...\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "best_index": 8,
+        "why": "Image 8 provides the clearest, most complete top-down view of the product, showing the full layout of pads, knobs, the speaker grille, and the display area without any distracting background or artistic cropping.",
+        "description": "A rectangular, calculator-style hardware sampler with a light grey chassis, featuring a grid of dark grey pressure-sensitive pads, orange accent buttons, and a segmented LED display. It has a vintage industrial aesthetic with a built-in speaker grille at the top right and a fader on the left.",
+        "product_shot_prompt": "A professional studio product shot of the Teenage Engineering EP-133 K.O. II sampler. The device is a slim, rectangular grey electronic instrument with a grid of numeric pads, orange circular knobs, and a small digital screen. High-angle top-down view on a clean, solid light grey background with soft, even lighting and sharp details."
+      },
+      "duration_ms": 4508
+    },
+    {
+      "id": "plan_concepts-2",
+      "name": "plan_concepts",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 1.0,
+        "angles": [
+          "deadpan understatement: the characters treat the product with total seriousness",
+          "slapstick escalation: one small action snowballs into chaos"
+        ]
+      },
+      "prompt": {
+        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- The product is a physical object in the scene that characters touch and use. Software runs on a device a character\n  holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nSkip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product\nsliding, rolling or dropping into frame).\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
+        "user": "BRIEF\n# Teenage Engineering EP-133 K.O. II\n\nURL: https://teenage.engineering/products/ep-133\n\nA portable hardware sampler, sequencer and composer built by Teenage Engineering. It pairs a built-in microphone and speaker with pressure-sensitive pads, punch-in effects and a segmented display in a calculator-sized chassis.\n\n\nPRODUCT LOOK\nA rectangular, calculator-style hardware sampler with a light grey chassis, featuring a grid of dark grey pressure-sensitive pads, orange accent buttons, and a segmented LED display. It has a vintage industrial aesthetic with a built-in speaker grille at the top right and a fader on the left.\n\nAVAILABLE MOVIE FRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- deadpan understatement: the characters treat the product with total seriousness\n- slapstick escalation: one small action snowballs into chaos\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "concepts": [
+          {
+            "scene_id": "startrek/1",
+            "title": "Calm in the Chaos",
+            "logline": "During a bridge-wide panic, the officer in blue pulls out the EP-133 sampler, hits a pad and the whole ship instantly finds a new rhythm.",
+            "why_it_works": "The dead\u2011pan seriousness of the characters treating a quirky music gadget like a critical console creates a visual contrast that shows the sampler\u2019s instant\u2011play capability.",
+            "duration": 12,
+            "script": "0-4s: The camera pushes in from the wide bridge shot; red\u2011shirted crew cling to railings, the man in gold shirt lies sprawled, alarms flash. 4-8s: The officer in blue slides the light\u2011grey EP-133 K.O. II from his belt, places it on the console; a close\u2011up shows a dark pad lighting orange as he taps it. 8-12s: A crisp melodic tone bursts from the built\u2011in speaker, the ship\u2019s lights sync, everyone freezes; the officer in blue says, \"That solves it.\" Sound: classic bridge ambience with alarm beeps that fade into the sampler\u2019s synth tone."
+          },
+          {
+            "scene_id": "startrek/1",
+            "title": "Pad Panic",
+            "logline": "A single tap on the EP-133\u2019s pressure pad sparks a domino effect that turns a routine crisis into a slapstick ballet.",
+            "why_it_works": "The product\u2019s tactile pads become the literal catalyst for chaos, visually exaggerating its punch\u2011in effect and showing how a tiny input can ripple through a high\u2011tech environment.",
+            "duration": 13,
+            "script": "0-3s: In the middle of the jolted bridge, the man in gold shirt reaches for a control lever and bumps the EP-133 K.O. II onto a console. 3-6s: He accidentally presses a pad; the segmented display flashes orange and the speaker emits a bass thump. 6-9s: The thump vibrates the red rail, sending crew members wobbling; the device slides across the console, hitting a button that snaps the turbolift door open, a gust blowing the gold\u2011shirted man into the air. 9-12s: The officer in blue watches the floating figure, then deadpans, \"Unexpected tempo.\" 12-13s: Close\u2011up of the EP-133\u2019s fader moving on its own. Sound: bridge alarms, metallic clatter, a rising synth thump, then a comedic boing as the door flies open."
+          },
+          {
+            "scene_id": "startrek/3",
+            "title": "Diagnostic Duet",
+            "logline": "A skeptical doctor and a logical science officer settle their argument when the EP-133 drops a simple beat that makes both nod in unison.",
+            "why_it_works": "By turning a verbal spat into a shared musical moment, the sampler demonstrates its ability to create loops on the fly, while the dead\u2011pan reaction keeps the scene true to the characters\u2019 personalities.",
+            "duration": 11,
+            "script": "0-4s: Medium two\u2011shot of the man in white coat with arms crossed and the officer in blue staring at a blinking console, tension thick. 4-6s: The man in white coat pulls the light\u2011grey EP-133 K.O. II from his pocket, places it on the console; a quick insert shows the orange accent button being pressed. 6-9s: Close\u2011up of the segmented LED display scrolling a simple rhythm; the built\u2011in speaker plays a catchy loop. 9-11s: Both characters pause, the officer in blue gives a barely perceptible nod, the man in white coat mutters, \"Fine.\" Sound: low hum of the bridge, followed by the crisp electronic beat from the sampler, ending with a soft synth tail."
+          }
+        ]
+      },
+      "duration_ms": 3721
+    },
+    {
+      "id": "plan_director-3",
+      "name": "plan_director",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.7
+      },
+      "prompt": {
+        "system": "You are the creative director. Pick the concept that will make the best video and polish it\ninto the final prompt for the video model. Judge on: (1) fun and surprise, (2) product clearly shown and true to the\nbrief, (3) feasibility for an image-to-video model (simple clear actions that start from the given frame,\nno crowds doing complex choreography, no readable text required), (4) a clean story with a punchline.\nScore every concept 1-10 on those, pick the best, then make its joke sharper: cut anything that sounds like\nadvertising copy and keep the product clearly shown. Brainstorm 5 alternative final lines (in character, specific to\nwhat just happened on screen, surprising, short) and use the funniest one; a line that could appear in any ad for\nany product is a failure.\nKeep the timed-beat format, quoted dialogue and the closing \"Sound:\" line. People are described by appearance only\n(no actor or character names) and there is no voice-over.",
+        "user": "BRIEF\n# Teenage Engineering EP-133 K.O. II\n\nURL: https://teenage.engineering/products/ep-133\n\nA portable hardware sampler, sequencer and composer built by Teenage Engineering. It pairs a built-in microphone and speaker with pressure-sensitive pads, punch-in effects and a segmented display in a calculator-sized chassis.\n\n\nPRODUCT LOOK\nA rectangular, calculator-style hardware sampler with a light grey chassis, featuring a grid of dark grey pressure-sensitive pads, orange accent buttons, and a segmented LED display. It has a vintage industrial aesthetic with a built-in speaker grille at the top right and a fader on the left.\n\nFRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites.\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nCONCEPTS\n[0] Calm in the Chaos (startrek/1, 12s)\nDuring a bridge-wide panic, the officer in blue pulls out the EP-133 sampler, hits a pad and the whole ship instantly finds a new rhythm.\n0-4s: The camera pushes in from the wide bridge shot; red\u2011shirted crew cling to railings, the man in gold shirt lies sprawled, alarms flash. 4-8s: The officer in blue slides the light\u2011grey EP-133 K.O. II from his belt, places it on the console; a close\u2011up shows a dark pad lighting orange as he taps it. 8-12s: A crisp melodic tone bursts from the built\u2011in speaker, the ship\u2019s lights sync, everyone freezes; the officer in blue says, \"That solves it.\" Sound: classic bridge ambience with alarm beeps that fade into the sampler\u2019s synth tone.\n\n[1] Pad Panic (startrek/1, 13s)\nA single tap on the EP-133\u2019s pressure pad sparks a domino effect that turns a routine crisis into a slapstick ballet.\n0-3s: In the middle of the jolted bridge, the man in gold shirt reaches for a control lever and bumps the EP-133 K.O. II onto a console. 3-6s: He accidentally presses a pad; the segmented display flashes orange and the speaker emits a bass thump. 6-9s: The thump vibrates the red rail, sending crew members wobbling; the device slides across the console, hitting a button that snaps the turbolift door open, a gust blowing the gold\u2011shirted man into the air. 9-12s: The officer in blue watches the floating figure, then deadpans, \"Unexpected tempo.\" 12-13s: Close\u2011up of the EP-133\u2019s fader moving on its own. Sound: bridge alarms, metallic clatter, a rising synth thump, then a comedic boing as the door flies open.\n\n[2] Diagnostic Duet (startrek/3, 11s)\nA skeptical doctor and a logical science officer settle their argument when the EP-133 drops a simple beat that makes both nod in unison.\n0-4s: Medium two\u2011shot of the man in white coat with arms crossed and the officer in blue staring at a blinking console, tension thick. 4-6s: The man in white coat pulls the light\u2011grey EP-133 K.O. II from his pocket, places it on the console; a quick insert shows the orange accent button being pressed. 6-9s: Close\u2011up of the segmented LED display scrolling a simple rhythm; the built\u2011in speaker plays a catchy loop. 9-11s: Both characters pause, the officer in blue gives a barely perceptible nod, the man in white coat mutters, \"Fine.\" Sound: low hum of the bridge, followed by the crisp electronic beat from the sampler, ending with a soft synth tail.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "scores": [
+          [
+            7,
+            9,
+            8,
+            7
+          ],
+          [
+            9,
+            8,
+            6,
+            8
+          ],
+          [
+            5,
+            9,
+            9,
+            6
+          ]
+        ],
+        "chosen": 0,
+        "reason": "Concept 0 balances high surprise and clear product focus with simple, feasible actions for an image\u2011to\u2011video model. The story builds from chaos to a single, satisfying beat, ending with a punchy line that isn\u2019t generic ad copy.",
+        "punchline_options": [
+          "Now that\u2019s a beat drop.",
+          "Rhythm saves the day.",
+          "Press play, captain.",
+          "Who needs a commander when you have a bass?",
+          "The ship\u2019s new captain: the synth."
+        ],
+        "duration": 12,
+        "prompt": "0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime."
+      },
+      "duration_ms": 2700
+    },
+    {
+      "id": "qa-4",
+      "name": "qa",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.1
+      },
+      "prompt": {
+        "system": "You check prompts for a video model against rules and fix violations with minimal edits, keeping everything else word for word. Reply as JSON.",
+        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; at most two short quoted lines, spoken by on-screen characters.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "violations": [],
+        "prompt": "0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime."
+      },
+      "duration_ms": 1632
+    },
+    {
+      "id": "vertical_frame",
+      "name": "vertical_frame",
+      "model": "bria/fibo-edit-1.5/expand",
+      "prompt": null,
+      "inputs": {
+        "frame": "movies/startrek/1.png"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "image": "movies/startrek/vertical/1.png",
+        "cached": true
+      }
+    },
+    {
+      "id": "take-01",
+      "name": "render",
+      "model": "minimax/h3-max/reference-to-video",
+      "inputs": {
+        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/1.png",
+        "products": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/6978e1aefc9c2472dcdaf6ff_4096.png"
+        ],
+        "audio": null,
+        "prompt": "0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime.",
+        "duration": 12,
+        "resolution": "480P"
+      },
+      "prompt": "0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime.",
+      "tool_calls": [
+        {
+          "tool": "fal.submit",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab448dc/U-DdDKZBS5OIJa2k4llH-_1.png",
+            "reference_image_urls": [
+              "https://v3b.fal.media/files/b/0ab448dd/L2Q88qCUIX50bv3jKX9a3_6978e1aefc9c2472dcdaf6ff_4096.png"
+            ],
+            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime.",
+            "duration": 12,
+            "resolution": "480P",
+            "prompt_expansion_mode": "quality",
+            "aspect_ratio": "9:16",
+            "seed": 142284359
+          },
+          "result": {
+            "video_url": "https://v3b.fal.media/files/b/0ab448e0/StkyGcVlLA5Kne49o0lx3_minimax-h3.mp4",
+            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/take-01.mp4",
+            "seed": 142284359,
+            "expanded_prompt": "subject_definitions:\n<Subject 1> is the light-grey EP-133 K.O. II sampler from <Picture 1>, featuring circular speaker perforations, orange buttons, segmented display, and mechanical keypad layout.\n<Subject 2> is the officer in the blue long-sleeve uniform shown in the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video opens on the starship bridge from the opening frame amidst red alert chaos, where <Subject 2> places <Subject 1> onto the console and triggers a synth beat that freezes the crew.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2], [Shot 3], [Shot 4]): fully_preserved - exact hardware dimensions, labeling, and interface of <Subject 1>.\n<Subject 1> (appears in [Shot 2], [Shot 3], [Shot 4]): fully_preserved - consistent appearance of the EP-133 K.O. II sampler.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 4], [Shot 5]): fully_preserved - appearance, hair, and blue uniform matching the opening frame.\n\ndetailed_description:\nVintage 1960s sci-fi aesthetic with saturated studio lighting, retro set dressing, and gentle film grain.\n\n[Shot 1] The scene starts precisely on the opening frame. Red klaxons flash across the bridge as crew members stumble against railings and the gold-shirt captain lies motionless on the deck. The camera performs a Push In with small amplitude at medium speed toward <Subject 2>. High-pitched ship alarms reverberate throughout the room.\n\n[Shot 2] At 00:04.000, the shot cuts to a medium close-up of <Subject 2>. He unclips <Subject 1> from his utility belt and sets it flat upon the control console. The camera holds a Static Shot. Fabric rustling and the plastic click of the device landing blend with the fading alarms.\n\n[Shot 3] At 00:06.000, the shot cuts to an insert macro shot centered on the keys of <Subject 1>. A finger reaches down and taps a dark pad, which instantly lights up vibrant orange. The camera executes a slow Zoom In with small amplitude. A distinct, tactile mechanical switch click sounds out.\n\n[Shot 4] At 00:08.000, the shot cuts to a medium shot of the console and crew. The integrated speaker grille of <Subject 1> outputs a punchy electronic synth beat. Bridge lighting rhythmically flashes in tempo, and the surrounding crew instantly freeze in their tracks. The camera holds a Static Shot.\n\n[Shot 5] At 00:10.000, the shot cuts to a close-up of <Subject 2> (S1). Maintaining an absolute deadpan expression, he looks directly toward the camera lens. <Subject 2> (S1) speaks: <d>[English] Now that\u2019s a beat drop.</d> The camera performs a subtle Push In with small amplitude at slow speed as a brief musical chime resolves the track.\n\noverall_soundscape:\nLoud red-alert sirens rapidly fade down into crisp, punchy synth tones from the sampler, punctuated by mechanical key clicks, crew shuffling, and a concluding melodic electronic chime.\n\nnon_diegetic_music:\nN/A"
+          }
+        }
+      ],
+      "outputs": {
+        "video": "take-01.mp4",
+        "est_cost_usd": 0.6
+      },
+      "duration_ms": 44000
+    },
+    {
+      "id": "judge-5",
+      "name": "judge",
+      "model": "google/gemini-3-flash-preview",
+      "inputs": {
+        "images": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/take-01.sheet.jpg",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-133508-s897549/inputs/site/6978e1aefc9c2472dcdaf6ff_4096.png"
+        ],
+        "temperature": 0.2,
+        "take": "take-01",
+        "transcript": "Now that's a beat drop."
+      },
+      "prompt": {
+        "system": "You review a generated ad clip from a frame contact sheet and the transcript of its audio. The\nsheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),\nso judge what happens, never the ordering. Cuts between wide shots and close-ups are intended. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
+        "user": "Intended script:\n0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime.\n\nTranscript:\n[0, 12.2]: Now that's a beat drop.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "scores": {
+          "story": 9,
+          "product": 8,
+          "fidelity": 8,
+          "fun": 9,
+          "dialogue": 10
+        },
+        "overall": 8.8,
+        "what_works": "The narrative flow is excellent, perfectly capturing the campy 60s sci-fi aesthetic. The transition from chaos to the 'freeze' beat drop is clearly readable. The product is highly recognizable and the lighting on the pad matches the script perfectly.",
+        "issues": [
+          "The officer's face changes slightly between the wide shots and the final close-up (fidelity).",
+          "The product's scale is a bit inconsistent; it looks slightly larger in the officer's hands than in the insert shot.",
+          "The 'red-shirt' crew in the background of the wide shot are a bit blurry/distorted."
+        ],
+        "fix": "Use a consistent character seed or face-fixer for the blue-shirt officer to maintain likeness. Refine the scale of the EP-133 in the mid-shot to ensure it matches the real-world dimensions relative to a human hand."
+      },
+      "duration_ms": 5989
+    }
+  ],
+  "brief_media": {
+    "images": [],
+    "audio": []
+  },
+  "est_total_cost_usd": 0.6,
+  "scenes_offered": [
+    "startrek/1",
+    "startrek/3"
+  ],
+  "concept": {
+    "scene_id": "startrek/1",
+    "title": "Calm in the Chaos",
+    "logline": "During a bridge-wide panic, the officer in blue pulls out the EP-133 sampler, hits a pad and the whole ship instantly finds a new rhythm.",
+    "duration": 12,
+    "prompt": "0-4s: Wide shot of the starship bridge in crisis \u2013 alarms flash, red\u2011shirt crew cling to railings, gold\u2011shirt captain lies sprawled. Camera pushes in vertically.\n4-6s: Close\u2011up on the blue\u2011shirt officer pulling the light\u2011grey EP\u2011133 K.O. II from his belt and placing it on the console.\n6-8s: Insert shot of a dark pad lighting orange as his finger taps it.\n8-10s: The built\u2011in speaker emits a crisp synth tone; bridge lights pulse in sync and the crew freezes.\n10-12s: Officer looks toward the camera and deadpans, \"Now that\u2019s a beat drop.\" \nSound: bridge alarm beeps fading into the sampler\u2019s synth tone, ending with a short melodic chime.",
+    "reason": "Concept 0 balances high surprise and clear product focus with simple, feasible actions for an image\u2011to\u2011video model. The story builds from chaos to a single, satisfying beat, ending with a punchy line that isn\u2019t generic ad copy."
+  },
+  "chosen_take": "take-01",
+  "takes": [
+    {
+      "take": "take-01",
+      "overall": 8.8
+    }
+  ],
+  "llm_calls": 5
+}

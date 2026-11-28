@@ -1,0 +1,299 @@
+{
+  "brief": "briefs/04-granola.md",
+  "run_id": "20261128-133812-s843695",
+  "run_seed": 843695,
+  "output_video": "outputs/04-granola/20261128-133812-s843695/final.mp4",
+  "started_at": "2026-11-28T13:38:12Z",
+  "finished_at": "2026-11-28T13:40:00Z",
+  "steps": [
+    {
+      "id": "product_reference-1",
+      "name": "product_reference",
+      "model": "google/gemini-3-flash-preview",
+      "inputs": {
+        "images": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/inputs/site-candidates.jpg"
+        ],
+        "temperature": 0.2,
+        "note": "1 site images",
+        "candidates": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/inputs/site/og-image.png"
+        ]
+      },
+      "prompt": {
+        "system": "You prepare product references for a video ad. Reply as JSON.",
+        "user": "Brief:\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nThese numbered images come from the brand's website. Pick the ONE that best shows the actual product large and clearly from its recognisable side, the way a customer sees it in use (the front with its controls/label, the shoe from the side, the app open on a screen). Hands or people are fine if the product dominates. Logos, back/underside views, packaging-only, banners, text and lifestyle shots where the product is small do NOT count; answer -1 if none qualifies.\nAlso describe the product's real look in one or two sentences, and write a prompt for an image model to create a clean studio reference shot of the product on a plain light background (used only if you answer -1; for software show the app open on a laptop or phone screen).\nJSON: {\"best_index\": n, \"why\": \"...\", \"description\": \"...\", \"product_shot_prompt\": \"...\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "best_index": -1,
+        "why": "The provided image is a cropped banner showing only a small portion of the app window with a logo and headline text, rather than a clear view of the software interface in use.",
+        "description": "Granola is a desktop application featuring a clean, minimalist notepad interface with a white background, sidebar navigation, and a split-view that shows user-jotted notes alongside AI-enhanced meeting summaries.",
+        "product_shot_prompt": "A professional studio shot of a modern silver laptop on a plain light gray background. The screen displays the Granola AI notepad app, showing a clean user interface with structured meeting notes, bullet points, and a sidebar. The aesthetic is minimalist and high-tech, with soft natural lighting."
+      },
+      "duration_ms": 12145
+    },
+    {
+      "id": "product_image",
+      "name": "product_image",
+      "model": "fal-ai/nano-banana-2/edit",
+      "prompt": "A professional studio shot of a modern silver laptop on a plain light gray background. The screen displays the Granola AI notepad app, showing a clean user interface with structured meeting notes, bullet points, and a sidebar. The aesthetic is minimalist and high-tech, with soft natural lighting.",
+      "inputs": {
+        "refs": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/inputs/site/og-image.png"
+        ]
+      },
+      "tool_calls": [
+        {
+          "tool": "fal.subscribe",
+          "arguments": {
+            "prompt": "A professional studio shot of a modern silver laptop on a plain light gray background. The screen displays the Granola AI notepad app, showing a clean user interface with structured meeting notes, bullet points, and a sidebar. The aesthetic is minimalist and high-tech, with soft natural lighting.",
+            "resolution": "1K",
+            "aspect_ratio": "1:1",
+            "enable_web_search": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab448ee/JjqhKqCCGu3HRIFP--59M_og-image.png"
+            ]
+          },
+          "result": {
+            "image_url": "https://v3b.fal.media/files/b/0ab448ee/WCbvIQhrvI-mUOb_gWL2L_AhslReMm.png",
+            "path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/inputs/product.png"
+          }
+        }
+      ],
+      "outputs": {
+        "image": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/inputs/product.png",
+        "est_cost_usd": 0.095
+      }
+    },
+    {
+      "id": "plan_concepts-2",
+      "name": "plan_concepts",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 1.0,
+        "angles": [
+          "meta wink: a character briefly acknowledges the camera at the punchline",
+          "fish out of water: the product is wildly out of place in this era and nobody questions it"
+        ]
+      },
+      "prompt": {
+        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- The product is a physical object in the scene that characters touch and use. Software runs on a device a character\n  holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nSkip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product\nsliding, rolling or dropping into frame).\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
+        "user": "BRIEF\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nPRODUCT LOOK\nGranola is a desktop application featuring a clean, minimalist notepad interface with a white background, sidebar navigation, and a split-view that shows user-jotted notes alongside AI-enhanced meeting summaries.\n\nAVAILABLE MOVIE FRAMES\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- meta wink: a character briefly acknowledges the camera at the punchline\n- fish out of water: the product is wildly out of place in this era and nobody questions it\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "concepts": [
+          {
+            "scene_id": "startrek/4",
+            "title": "Granola Saves the Day",
+            "logline": "In a drab 80s office, the sleek Granola app appears on a retro monitor and transcribes the chaotic meeting in real time.",
+            "why_it_works": "The anachronistic UI instantly solves the characters' awkward silence, highlighting Granola\u2019s AI note\u2011taking in a visual, comic contrast.",
+            "duration": 12,
+            "script": "0-4s: The camera holds the original wide shot \u2013 the man in a beige sweater talks while the doctor in a brown suede jacket and the engineer stand nearby. 4-8s: The engineer slides a vintage computer monitor forward; the screen lights up with Granola\u2019s clean white notepad UI, instantly showing live transcription of the man\u2019s words. 8-12s: Close\u2011up of the UI as it expands into a structured summary. The man in the beige sweater turns to the camera and says, \"I guess even doctors need notes.\" Sound: low office hum, clacking keys, faint 80s synth pad."
+          },
+          {
+            "scene_id": "startrek/3",
+            "title": "Spock\u2019s Summarized Sarcasm",
+            "logline": "Spock and the doctor argue, but Granola on the bridge console delivers a dead\u2011pan summary that turns their bickering into a joke.",
+            "why_it_works": "Granola\u2019s AI\u2011generated meeting summary undercuts the tension with a witty line, showcasing its ability to turn rough notes into humorous, queryable insights.",
+            "duration": 13,
+            "script": "0-4s: Medium two\u2011shot \u2013 the doctor with arms crossed, Spock gazing at an empty console. 4-8s: A sleek tablet slides onto the console; its screen displays Granola\u2019s split\u2011view UI, the left showing the doctor\u2019s scribbles, the right auto\u2011generating a summary. 8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The doctor looks at Spock, then at the camera and deadpans, \"Fascinating.\" Sound: subtle bridge ambience, beeping consoles, soft chime when summary appears."
+          },
+          {
+            "scene_id": "startrek/4",
+            "title": "Coffee\u2011Powered Minutes",
+            "logline": "A coffee maker\u2019s beeps become meeting minutes when Granola auto\u2011transcribes the kitchen sounds into a polished summary.",
+            "why_it_works": "By turning mundane office noise into useful meeting data, the gag visualizes Granola\u2019s ability to capture anything spoken\u2014or not\u2014without a bot, delivering a surprise payoff.",
+            "duration": 14,
+            "script": "0-4s: Original frame \u2013 the office with coffee maker humming, characters idle. 4-8s: The engineer taps a modern desktop; Granola\u2019s UI opens, the left pane shows \"[coffee maker]\" as the speaker. 8-12s: The right pane fills with a structured summary: \"Discussion topics: caffeine levels, project deadlines, morale boost. Action items: refill beans.\" The man in the beige sweater looks up, smiles at the camera and says, \"Now that's brewing productivity.\" Sound: coffee maker gurgle, soft click of the mouse, light electronic whir as the UI loads."
+          }
+        ]
+      },
+      "duration_ms": 3072
+    },
+    {
+      "id": "plan_director-3",
+      "name": "plan_director",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.7
+      },
+      "prompt": {
+        "system": "You are the creative director. Pick the concept that will make the best video and polish it\ninto the final prompt for the video model. Judge on: (1) fun and surprise, (2) product clearly shown and true to the\nbrief, (3) feasibility for an image-to-video model (simple clear actions that start from the given frame,\nno crowds doing complex choreography, no readable text required), (4) a clean story with a punchline.\nScore every concept 1-10 on those, pick the best, then make its joke sharper: cut anything that sounds like\nadvertising copy and keep the product clearly shown. Brainstorm 5 alternative final lines (in character, specific to\nwhat just happened on screen, surprising, short) and use the funniest one; a line that could appear in any ad for\nany product is a failure.\nKeep the timed-beat format, quoted dialogue and the closing \"Sound:\" line. People are described by appearance only\n(no actor or character names) and there is no voice-over.",
+        "user": "BRIEF\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nPRODUCT LOOK\nGranola is a desktop application featuring a clean, minimalist notepad interface with a white background, sidebar navigation, and a split-view that shows user-jotted notes alongside AI-enhanced meeting summaries.\n\nFRAMES\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites.\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nCONCEPTS\n[0] Granola Saves the Day (startrek/4, 12s)\nIn a drab 80s office, the sleek Granola app appears on a retro monitor and transcribes the chaotic meeting in real time.\n0-4s: The camera holds the original wide shot \u2013 the man in a beige sweater talks while the doctor in a brown suede jacket and the engineer stand nearby. 4-8s: The engineer slides a vintage computer monitor forward; the screen lights up with Granola\u2019s clean white notepad UI, instantly showing live transcription of the man\u2019s words. 8-12s: Close\u2011up of the UI as it expands into a structured summary. The man in the beige sweater turns to the camera and says, \"I guess even doctors need notes.\" Sound: low office hum, clacking keys, faint 80s synth pad.\n\n[1] Spock\u2019s Summarized Sarcasm (startrek/3, 13s)\nSpock and the doctor argue, but Granola on the bridge console delivers a dead\u2011pan summary that turns their bickering into a joke.\n0-4s: Medium two\u2011shot \u2013 the doctor with arms crossed, Spock gazing at an empty console. 4-8s: A sleek tablet slides onto the console; its screen displays Granola\u2019s split\u2011view UI, the left showing the doctor\u2019s scribbles, the right auto\u2011generating a summary. 8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The doctor looks at Spock, then at the camera and deadpans, \"Fascinating.\" Sound: subtle bridge ambience, beeping consoles, soft chime when summary appears.\n\n[2] Coffee\u2011Powered Minutes (startrek/4, 14s)\nA coffee maker\u2019s beeps become meeting minutes when Granola auto\u2011transcribes the kitchen sounds into a polished summary.\n0-4s: Original frame \u2013 the office with coffee maker humming, characters idle. 4-8s: The engineer taps a modern desktop; Granola\u2019s UI opens, the left pane shows \"[coffee maker]\" as the speaker. 8-12s: The right pane fills with a structured summary: \"Discussion topics: caffeine levels, project deadlines, morale boost. Action items: refill beans.\" The man in the beige sweater looks up, smiles at the camera and says, \"Now that's brewing productivity.\" Sound: coffee maker gurgle, soft click of the mouse, light electronic whir as the UI loads.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "scores": [
+          7,
+          9,
+          8
+        ],
+        "chosen": 1,
+        "reason": "Concept 1 mixes iconic Star Trek tension with a dead\u2011pan AI summary, delivering the strongest surprise and humor while clearly showing Granola\u2019s split\u2011view UI. The actions are simple enough for an image\u2011to\u2011video model and end with a sharp, character\u2011driven punchline.",
+        "punchline_options": [
+          "Finally, my sarcasm just got a performance review.",
+          "So even my sarcasm gets a grade.",
+          "Guess my sarcasm just got audited.",
+          "Turns out, my sarcasm is quantifiable.",
+          "Looks like the AI just fact\u2011checked my attitude."
+        ],
+        "duration": 12,
+        "prompt": "0-4s: Medium two\u2011shot of the medical officer (arms crossed, skeptical) and the science officer (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows the medical officer\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The medical officer looks at the science officer, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears."
+      },
+      "duration_ms": 2816
+    },
+    {
+      "id": "qa-4",
+      "name": "qa",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.1
+      },
+      "prompt": {
+        "system": "You check prompts for a video model against rules and fix violations with minimal edits, keeping everything else word for word. Reply as JSON.",
+        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; at most two short quoted lines, spoken by on-screen characters.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: Medium two\u2011shot of McCoy (arms crossed, skeptical) and Spock (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows McCoy\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" McCoy looks at Spock, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "violations": [],
+        "prompt": "0-4s: Medium two\u2011shot of the medical officer (arms crossed, skeptical) and the science officer (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows the medical officer\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The medical officer looks at the science officer, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears."
+      },
+      "duration_ms": 1987
+    },
+    {
+      "id": "vertical_frame",
+      "name": "vertical_frame",
+      "model": "bria/fibo-edit-1.5/expand",
+      "prompt": null,
+      "inputs": {
+        "frame": "movies/startrek/3.png"
+      },
+      "tool_calls": [
+        {
+          "tool": "fal.subscribe",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab448f1/SZDVSwm3XXZ3HQpM6hmfG_3.png",
+            "aspect_ratio": "9:16"
+          },
+          "result": {
+            "image_url": "https://v3b.fal.media/files/b/0ab448f2/ealJSKdzNXW3bszco_y3E_88c6d96a7e6642a49dcff15166b79df9.png"
+          }
+        }
+      ],
+      "outputs": {
+        "image": "movies/startrek/vertical/3.png",
+        "est_cost_usd": 0.04
+      }
+    },
+    {
+      "id": "take-01",
+      "name": "render",
+      "model": "minimax/h3-max/reference-to-video",
+      "inputs": {
+        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/3.png",
+        "products": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/inputs/product.png"
+        ],
+        "audio": null,
+        "prompt": "0-4s: Medium two\u2011shot of the medical officer (arms crossed, skeptical) and the science officer (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows the medical officer\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The medical officer looks at the science officer, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears.",
+        "duration": 12,
+        "resolution": "480P"
+      },
+      "prompt": "0-4s: Medium two\u2011shot of the medical officer (arms crossed, skeptical) and the science officer (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows the medical officer\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The medical officer looks at the science officer, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears.",
+      "tool_calls": [
+        {
+          "tool": "fal.submit",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab448f3/wJbr4he4ECfhff9jO21WK_3.png",
+            "reference_image_urls": [
+              "https://v3b.fal.media/files/b/0ab448f3/WDbm9bt4wgYg3KGZ5xpJM_product.png"
+            ],
+            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Medium two\u2011shot of the medical officer (arms crossed, skeptical) and the science officer (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows the medical officer\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The medical officer looks at the science officer, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears.",
+            "duration": 12,
+            "resolution": "480P",
+            "prompt_expansion_mode": "quality",
+            "aspect_ratio": "9:16",
+            "seed": 2028760959
+          },
+          "result": {
+            "video_url": "https://v3b.fal.media/files/b/0ab448f6/kse5ajN--OR45NgmQVNuT_minimax-h3.mp4",
+            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/take-01.mp4",
+            "seed": 2028760959,
+            "expanded_prompt": "subject_definitions:\n<Picture 1> is the reference image showing the clean digital notepad software UI with a split-view layout.\n<Subject 1> is the medical officer (S1) in the light blue uniform from the opening frame.\n<Subject 2> is the science officer standing beside the console from the opening frame.\n<Subject 3> is the sleek tablet device displaying the software interface adapted from <Picture 1>.\n\nsummary:\n[keyframe completion + reference generation] The video begins directly on the opening frame aboard the vintage bridge set with <Subject 1> and <Subject 2>, transitioning to a console interaction with <Subject 3> displaying the UI of <Picture 1> before <Subject 1> (S1) delivers a dry remark.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2], [Shot 3]): attribute_transfer - UI design, clean typography, and split-pane layout applied to <Subject 3>.\n<Subject 1> (appears in [Shot 1], [Shot 3]): fully_preserved - facial features, posture, and uniform preserved from the opening frame.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - physical traits and costume preserved from the opening frame.\n<Subject 3> (appears in [Shot 2], [Shot 3]): attribute_transfer - tablet device adopting the interface styling of <Picture 1>.\n\ndetailed_description:\nThe video maintains a 1960s technicolor sci-fi aesthetic with visible film grain, matte metallic sets, and saturated studio lighting matching the opening frame.\n\n[Shot 1] The video opens on the exact opening frame in a static medium two-shot. <Subject 1> (S1) stands skeptically with folded arms, while <Subject 2> observes the console. Subtle warm bridge lighting catches their uniforms amid an idling background hum.\n\n[Shot 2] At 00:04.000, the shot cuts to an over-the-shoulder close-up tilting down toward the console at medium speed. <Subject 3> slides smoothly across the metal desk into view. Its screen wakes up, presenting the clean split-screen UI from <Picture 1>, with handwritten notes filling the left pane while the right pane auto-generates text.\n\n[Shot 3] At 00:08.000, the camera cuts to a medium shot pushing in slowly on <Subject 1> (S1). On <Subject 3>, the summary field updates to show \"Sarcasm level: 92%. Recommend coffee.\" with an alert ping. <Subject 1> deadpans a glance toward <Subject 2>, turns squarely to the lens, and speaks: <d>[English] Finally, my sarcasm just got a performance review.</d>\n\noverall_soundscape:\nContinuous low-frequency starship engine hum layered with rhythmic electronic chirps, the tactile slide of hardware on metal, and a crisp UI completion chime.\n\nnon_diegetic_music:\nN/A"
+          }
+        }
+      ],
+      "outputs": {
+        "video": "take-01.mp4",
+        "est_cost_usd": 0.6
+      },
+      "duration_ms": 39100
+    },
+    {
+      "id": "judge-5",
+      "name": "judge",
+      "model": "google/gemini-3-flash-preview",
+      "inputs": {
+        "images": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/take-01.sheet.jpg",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/inputs/product.png"
+        ],
+        "temperature": 0.2,
+        "take": "take-01",
+        "transcript": "Finally, my sarcasm just got a performance review."
+      },
+      "prompt": {
+        "system": "You review a generated ad clip from a frame contact sheet and the transcript of its audio. The\nsheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),\nso judge what happens, never the ordering. Cuts between wide shots and close-ups are intended. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
+        "user": "Intended script:\n0-4s: Medium two\u2011shot of the medical officer (arms crossed, skeptical) and the science officer (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows the medical officer\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The medical officer looks at the science officer, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears.\n\nTranscript:\n[0, 12.1]: Finally, my sarcasm just got a performance review.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "scores": {
+          "story": 9,
+          "product": 8,
+          "fidelity": 9,
+          "fun": 9,
+          "dialogue": 10
+        },
+        "overall": 9.0,
+        "what_works": "The story beats are perfectly timed. The transition from the wide shot of the bridge to the close-up of the tablet, and then to the medical officer's fourth-wall-breaking delivery, is seamless. The character likeness for McCoy and Spock is excellent, and the 60s sci-fi aesthetic is maintained perfectly.",
+        "issues": [
+          "The tablet screen text is a bit blurry/low-res, making the specific 'Sarcasm level' joke hard to read without squinting.",
+          "The product UI in the video shows 'Sprint Planning - Q4' which matches the reference, but the split-pane handwritten note feature requested in the script is a bit cluttered."
+        ],
+        "fix": "Increase the resolution/contrast of the text on the tablet screen to ensure the 'Sarcasm level' punchline is legible. Ensure the UI more clearly distinguishes between the 'handwritten' left side and 'AI summary' right side as per the script."
+      },
+      "duration_ms": 11181
+    }
+  ],
+  "brief_media": {
+    "images": [],
+    "audio": []
+  },
+  "est_total_cost_usd": 0.735,
+  "scenes_offered": [
+    "startrek/4",
+    "startrek/3"
+  ],
+  "concept": {
+    "scene_id": "startrek/3",
+    "title": "Spock\u2019s Summarized Sarcasm",
+    "logline": "Spock and the doctor argue, but Granola on the bridge console delivers a dead\u2011pan summary that turns their bickering into a joke.",
+    "duration": 12,
+    "prompt": "0-4s: Medium two\u2011shot of the medical officer (arms crossed, skeptical) and the science officer (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows the medical officer\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The medical officer looks at the science officer, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears.",
+    "reason": "Concept 1 mixes iconic Star Trek tension with a dead\u2011pan AI summary, delivering the strongest surprise and humor while clearly showing Granola\u2019s split\u2011view UI. The actions are simple enough for an image\u2011to\u2011video model and end with a sharp, character\u2011driven punchline."
+  },
+  "chosen_take": "take-01",
+  "takes": [
+    {
+      "take": "take-01",
+      "overall": 9.0
+    }
+  ],
+  "llm_calls": 5
+}

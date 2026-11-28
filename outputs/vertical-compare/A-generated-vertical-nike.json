@@ -1,0 +1,35 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a2224f-9816-7a60-ba3e-616e6abcb927",
+  "inputs": {
+    "scene": "outputs/vertical-compare/scene-1-outpainted-9x16.png",
+    "products": [
+      "outputs/02-nike/20261128-123601-s3508/inputs/product.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord. FORMAT: vertical 9:16; open on the wide view and push the camera in toward the action so it fills a phone screen.",
+    "duration": 12,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab4487c/dhTeLNYeT6CjAae6K9Be7_scene-1-outpainted-9x16.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab4487d/-wWzLP4E3sB89in2uIEKG_product.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord. FORMAT: vertical 9:16; open on the wide view and push the camera in toward the action so it fills a phone screen.",
+    "duration": 12,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "aspect_ratio": "9:16"
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab44881/OrzvH-Hj7QITBcGUfn_q__minimax-h3.mp4",
+    "video_path": "outputs/vertical-compare/A-generated-vertical-nike.mp4",
+    "seed": 1898994644,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the white athletic sneaker featured in <Picture 1>, featuring clean white leather panels, side swoosh branding, and a thick textured rubber sole.\n<Subject 2> is the gold-shirted officer sprawled on the starship bridge floor in the opening frame.\n\nsummary:\n[keyframe completion + reference generation] Continuing directly from the opening frame, the starship bridge shakes violently until a crew member retrieves <Subject 1>, enabling <Subject 2> to regain his footing and restore ship controls.\n\nretention_analysis:\n<Picture 1>: fully_preserved - the design, colorway, and silhouette of <Subject 1> directly mirror the shoe in the reference photo.\n<Subject 1> (appears in [Shot 2], [Shot 3]): fully_preserved - appears as retrieved gear and worn footwear with its original logo and sole profile.\n<Subject 2> (appears in [Shot 1], [Shot 3]): fully_preserved - costume, hairstyle, and character likeness continue seamlessly from the opening frame.\n\ndetailed_description:\nThe scene maintains the saturated 1960s television sci-fi look, primary-colored uniforms, tactile control consoles, and vintage film grain established in the opening frame.\n\n[Shot 1] Starting directly from the opening frame, the bridge shudders violently under a red alert. <Subject 2> struggles on the floor while blue- and red-shirted crew members grip railings and consoles. The camera performs a Push In at moderate speed with slight shake toward the center deck as sparks fly. Frantic klaxons and groaning metal ring through the deck.\n\n[Shot 2] At 00:04.000, the shot cuts to a medium shot of a crew member opening a wall locker with a loud metallic clatter and pulling out <Subject 1>. The camera executes a fast Zoom In to an insert close-up of <Subject 1>, highlighting its textured sole tread and clean swoosh emblem under oscillating warning lights.\n\n[Shot 3] At 00:08.000, the shot cuts to a low angle as <Subject 2> slips <Subject 1> onto his foot, planting it securely onto the shuddering deck. With steady footing, <Subject 2> leaps up to the main console, slapping controls to cancel the alert as the lighting returns to calm ambient warmth. The camera tilts slightly downward as <Subject 2> (S1) smirks, glances at his shoe, and delivers: <d>[English] Talk about a solid sole.</d>\n\noverall_soundscape:\nPiercing bridge sirens, shuddering engine vibrations, and hull groans shift to locker door clanks and retro console beeps, eventually settling into a smooth ambient hum.\n\nnon_diegetic_music:\nA tense, pulsating analog synthesizer rhythm swells into a bright, triumphant retro sci-fi brass and synth chord upon system recovery."
+  },
+  "est_cost_usd": 0.6,
+  "seconds": 51.8
+}

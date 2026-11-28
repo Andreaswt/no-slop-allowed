@@ -47,17 +47,31 @@
   .tabs button:hover { color: var(--text); border-color: #4a443d; }
   .tabs button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
 
+  /* ---------- slide 0: VSL (recorded walkthrough) ---------- */
+  .vsl { width: min(1200px, 90vw, 76vh * 16 / 9); aspect-ratio: 16/9; }
+  .vsl video { object-fit: contain; background: #000; }
+  .vsl-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+               border: 2px dashed #3a352f; border-radius: var(--radius); color: var(--muted); text-align: center; padding: 20px; }
+  .vsl-empty .rec { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--bad); display: grid; place-items: center; }
+  .vsl-empty .rec i { width: 26px; height: 26px; border-radius: 50%; background: var(--bad); animation: ring 1.6s ease-in-out infinite; }
+  .vsl-empty b { color: var(--text); font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -.01em; }
+  .vsl-empty code { font: 13px ui-monospace, Menlo, monospace; color: var(--accent); }
+
   /* ---------- slide 1: title ---------- */
   .title-reel { display: flex; gap: 2vw; margin-top: 2vh; }
-  .title-reel .frame { width: 22vw; aspect-ratio: 4/3; }
+  .title-reel .frame { height: 42vh; aspect-ratio: 9/16; }
   .title-reel .frame:nth-child(1) { transform: rotate(-3deg) translateY(10px); }
   .title-reel .frame:nth-child(3) { transform: rotate(3deg) translateY(10px); }
   .by { position: absolute; bottom: 4vh; color: var(--muted); font-size: 13px; letter-spacing: .15em; text-transform: uppercase; }
 
   /* ---------- slide 2: pipeline ---------- */
-  .flow { position: relative; width: min(1200px, 100%); display: flex; flex-direction: column; align-items: center; gap: 6vh; }
+  .flow { position: relative; width: min(1400px, 100%); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6vw; }
+  .flow-left { display: flex; flex-direction: column; align-items: center; gap: 5vh; }
   .flow svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
   .inputs { display: flex; gap: 18px; justify-content: center; z-index: 1; }
+  .kinds { display: flex; gap: 8px; justify-content: center; margin-bottom: -4vh; z-index: 1; }
+  .kinds span { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--line); color: #5a544c; transition: all .3s; }
+  .kinds span.on { border: 1px solid var(--accent); color: var(--text); background: rgba(255,181,71,.08); }
   .input { width: 190px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
   .input .frame { width: 190px; aspect-ratio: 4/3; }
   .input .frame.product img { object-fit: contain; background: #fff; }
@@ -88,7 +102,7 @@
   .loop svg { vertical-align: middle; }
 
   .final { z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .final .frame { width: min(520px, 38vh * 4 / 3); aspect-ratio: 4/3; box-shadow: 0 30px 80px -20px rgba(255,181,71,.25); }
+  .final .frame { height: 68vh; aspect-ratio: 9/16; box-shadow: 0 30px 80px -20px rgba(255,181,71,.25); cursor: pointer; }
   .final .ttl { font-weight: 700; font-size: 18px; }
   .final .ttl span { color: var(--muted); font-weight: 400; }
 
@@ -119,8 +133,9 @@
   .fcon { width: 12px; height: 1px; background: var(--line); align-self: center; }
   .f-status { height: 24px; margin-top: 16px; font-size: 15px; color: var(--muted); text-align: center; }
   .f-status b { color: var(--text); }
-  .f-stage { width: min(600px, 90vw); display: flex; flex-direction: column; gap: 12px; }
-  .f-stage .frame { width: 100%; aspect-ratio: 4/3; max-height: 42vh; transition: border-color .4s; }
+  .f-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .f-stage .frame { height: 36vh; aspect-ratio: 9/16; transition: border-color .4s; }
+  .f-stage .track { width: calc(36vh * 9 / 16); }
   .track { position: relative; height: 34px; }
   .track .rail { position: absolute; left: 0; right: 0; top: 15px; height: 4px; border-radius: 2px; background: var(--line); }
   .track .prog { position: absolute; left: 0; top: 15px; height: 4px; border-radius: 2px; background: var(--text); width: 0; }
@@ -131,9 +146,9 @@
             transform: translate(-50%,-50%); pointer-events: none; animation: ring 1.4s ease-in-out infinite; }
   @keyframes ring { 0%,100% { box-shadow: 0 0 0 0 rgba(255,93,82,.45); } 50% { box-shadow: 0 0 0 14px rgba(255,93,82,0); } }
   .callout { position: absolute; z-index: 5; background: rgba(12,11,10,.88); backdrop-filter: blur(8px); border: 1px solid rgba(255,93,82,.5);
-             border-radius: 10px; padding: 10px 14px; font-size: 16px; font-weight: 600; max-width: 300px; }
+             border-radius: 10px; padding: 8px 11px; font-size: 14px; font-weight: 600; left: 5% !important; right: 5%; }
   .callout small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 3px; }
-  .b-score { position: absolute; right: 14px; bottom: 14px; z-index: 5; font-size: 42px; font-weight: 800; letter-spacing: -.03em;
+  .b-score { position: absolute; right: 12px; bottom: 12px; z-index: 5; font-size: 34px; font-weight: 800; letter-spacing: -.03em;
              background: rgba(0,0,0,.6); padding: 2px 14px; border-radius: 12px; }
   .bad { color: var(--bad); } .good { color: var(--good); }
   .pop { animation: pop .45s cubic-bezier(.2,1.4,.4,1) both; }
@@ -144,8 +159,8 @@
   .replay:hover { color: var(--text); }
 
   /* ---------- slide 4: gallery ---------- */
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: min(1200px, 100%); }
-  .gallery .frame { aspect-ratio: 4/3; cursor: pointer; transition: transform .25s; }
+  .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; width: min(1280px, 100%); }
+  .gallery .frame { aspect-ratio: 9/16; cursor: pointer; transition: transform .25s; }
   .gallery .frame:hover { transform: scale(1.03); z-index: 2; }
   .gallery .cap { position: absolute; bottom: 0; left: 0; right: 0; padding: 26px 12px 10px; font-size: 13px;
                   background: linear-gradient(transparent, rgba(0,0,0,.85)); }
@@ -168,11 +183,17 @@
 
 <nav id="dots"></nav>
 
+<!-- 0 · VSL: recorded 2-minute walkthrough (drop the recording in as media/vsl.mp4) -->
+<section id="s-vsl">
+  <div class="kicker">No Slop Allowed · the 2-minute walkthrough</div>
+  <div class="frame vsl" id="vsl"></div>
+</section>
+
 <!-- 1 · TITLE -->
 <section id="s-title">
   <div class="kicker">No Slop Allowed · 36 Labs × fal</div>
-  <h1>Old movies.<br>New products.</h1>
-  <p class="sub">A brief goes in. A fake classic-movie scene starring your product comes out, already checked by an AI critic.</p>
+  <h1>Any brief.<br>A classic scene.</h1>
+  <p class="sub">Text, a link, a photo, a song: whatever comes in gets written into a fake classic-movie scene, then checked and fixed by an AI critic.</p>
   <div class="title-reel" id="titleReel"></div>
   <div class="by">Team 37labs · London · 28 Nov 2026</div>
 </section>
@@ -183,19 +204,22 @@
   <div class="tabs" id="briefTabs"></div>
   <div class="flow" id="flow">
     <svg class="wires" id="wires"></svg>
+    <div class="flow-left">
+    <div class="kinds" id="kinds"></div>
     <div class="inputs" id="inputs"></div>
     <div class="agents" id="agents">
       <div class="agent" data-node><div class="ico">🧠</div><div class="nm">Plan</div><div class="ds">3 concepts</div></div>
       <div class="agent-arrow">→</div>
       <div class="agent"><div class="ico">🎬</div><div class="nm">Direct</div><div class="ds">pick the best</div></div>
       <div class="agent-arrow">→</div>
-      <div class="agent"><div class="ico">🎞️</div><div class="nm">Render</div><div class="ds">MiniMax H3 · fal</div></div>
+      <div class="agent"><div class="ico">🎞️</div><div class="nm">Render</div><div class="ds">MiniMax H3 · fal · 9:16</div></div>
       <div class="agent-arrow">→</div>
       <div class="agent judge"><div class="ico">👁️</div><div class="nm">Judge</div><div class="ds">vision critic</div></div>
       <div class="loop">
         <svg width="150" height="28" viewBox="0 0 150 28"><path d="M140 26 C140 4, 10 4, 10 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M5 16 L10 24 L15 16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         fix &amp; retry if &lt; 7.5
       </div>
+    </div>
     </div>
     <div class="final" id="final"></div>
   </div>
@@ -219,7 +243,7 @@
 
 <!-- 4 · GALLERY -->
 <section id="s-gallery">
-  <div class="kicker">Every run is different</div>
+  <div class="kicker">Every run is different · vertical, ready to post</div>
   <h2>Same harness. Different films.</h2>
   <div class="gallery" id="gallery"></div>
   <p class="sub" style="font-size:14px">Hover to play with sound</p>
@@ -238,34 +262,43 @@
    ===================================================================== */
 const M = "media/";
 
+/* The recorded walkthrough on the first slide. Until the file exists, the slide shows a placeholder. */
+const VSL = M + "vsl.mp4";
+
+/* What a brief can contain. The chips on the pipeline slide light up for whatever this brief had.
+   A brief's kinds are worked out from its fields: text always, link if url, photo if product.label says the user gave one, song/voiceover if audio. */
+const KINDS = [["text", "📝 text"], ["link", "🔗 link"], ["photo", "🖼️ photo"], ["song", "🎵 song"], ["voice", "🎙️ voiceover"]];
+const briefKinds = b => ["text", b.url && "link", b.product?.label === "your photo" && "photo",
+  b.audio?.kind === "song" && "song", b.audio?.kind === "voice" && "voice"].filter(Boolean);
+
 const BRIEFS = [
   {
     id: "ep133", name: "EP-133 K.O. II", url: "teenage.engineering", line: "Portable sampler & sequencer",
-    product: { src: M + "product-ep133.png", label: "site image" },
+    product: { src: M + "product-ep133.png", label: "found via link" },
     scene: M + "scene-1.png",
     audio: null,
-    final: { src: M + "final-ep133.mp4", title: "Calm in the Crash" },
+    final: { src: M + "vertical-ep133.mp4", title: "Calm in the Chaos" },
   },
   {
     id: "nike", name: "Nike", url: "nike.com", line: "Performance sportswear",
-    product: { src: M + "product-nike.png", label: "generated" },
+    product: { src: M + "product-nike.png", label: "generated from the logo" },
     scene: M + "scene-1.png",
     audio: null,
-    final: { src: M + "final-nike.mp4", title: "Just Do It, Captain" },
+    final: { src: M + "vertical-nike.mp4", title: "Captain's New Kicks" },
   },
   {
     id: "minor", name: "Minor Figures", url: "minorfigures.com", line: "Oat milk & cold brew",
-    product: { src: M + "product-minor-figures.png", label: "your photo" },
-    scene: M + "scene-1.png",
+    product: { src: M + "product-minor.png", label: "your photo" },
+    scene: M + "scene-4.png",
     audio: null,
-    final: { src: M + "final-minor-figures.mp4", title: "Calm in the Chaos" },
+    final: { src: M + "vertical-minor.mp4", title: "Office Oat Surprise" },
   },
   {
     id: "granola", name: "Granola", url: "granola.ai", line: "AI notepad for meetings",
-    product: { src: M + "product-granola.png", label: "site image" },
+    product: { src: M + "product-granola.png", label: "generated from the site" },
     scene: M + "scene-1.png",
-    audio: { src: M + "voiceover-granola.mp3", label: "your voiceover" },
-    final: { src: M + "final-granola.mp4", title: "Zero Notes" },
+    audio: { src: M + "voiceover-granola.mp3", label: "your voiceover", kind: "voice" },
+    final: { src: M + "vertical-granola.mp4", title: "Bridge Rescue" },
   },
 ];
 
@@ -275,47 +308,34 @@ const BRIEFS = [
 const PASS = 7.5;
 const FIXES = [
   {
-    tab: "AI hands", demo: true,
-    before: { src: M + "fix-hands-before.mp4", overall: 5.8 },
-    after:  { src: M + "fix-hands-after.mp4",  overall: 8.6 },
+    tab: "Granola · voiceover", demo: false,
+    before: { src: M + "fix-vo-before.mp4", overall: 6.8 },
+    after:  { src: M + "fix-vo-after.mp4",  overall: 7.8 },
     findings: [
-      { text: "Fingers look AI-generated", t: 5.0, x: 64, y: 30, via: "frames" },
-      { text: "Pads melt when pressed",    t: 7.0, x: 46, y: 56, via: "product" },
+      { text: "Voiceover starts before anyone speaks on screen", t: 1.0, x: 50, y: 30, via: "audio" },
+      { text: "Notes on the screen are AI gibberish",            t: 2.6, x: 50, y: 50, via: "product" },
+      { text: "Captain still on the floor when he should talk",  t: 5.0, x: 20, y: 62, via: "frames" },
     ],
     attempts: [
-      { text: "Re-prompt: \"anatomically correct hands\"", score: 6.1, note: "still 6 fingers" },
-      { text: "Re-render at 720p",                          score: 6.4, note: "sharper, still wrong" },
-      { text: "Reframe: top-down insert, hands soft-focus", score: 8.6, ok: true },
-    ],
-  },
-  {
-    tab: "Wrong line", demo: false,
-    before: { src: M + "fix-granola-before.mp4", overall: 7 },
-    after:  { src: M + "fix-granola-after.mp4",  overall: 9 },
-    findings: [
-      { text: "Tablet never slides in", t: 2.5, x: 70, y: 40, via: "frames" },
-      { text: "Wrong line spoken",      t: 4.5, x: 50, y: 30, via: "audio" },
-      { text: "Wrong character speaks", t: 6.0, x: 50, y: 30, via: "frames" },
-    ],
-    attempts: [
-      { text: "Rewrite prompt: pin speaker, retime beats, smooth slide", score: 9, ok: true },
+      { text: "Rewrite prompt: captain stands and says the line on camera, real laptop on the console", score: 7.8, ok: true },
     ],
   },
 ];
 
 const GALLERY = [
-  { src: M + "final-ep133.mp4",                 brand: "EP-133",        title: "Calm in the Crash" },
-  { src: M + "final-nike.mp4",                  brand: "Nike",          title: "Just Do It, Captain" },
-  { src: M + "final-minor-figures-office.mp4",  brand: "Minor Figures", title: "Bad Office Coffee" },
-  { src: M + "final-granola-briefing.mp4",      brand: "Granola",       title: "Another Briefing" },
-  { src: M + "final-minor-figures.mp4",         brand: "Minor Figures", title: "Calm in the Chaos" },
-  { src: M + "final-granola.mp4",               brand: "Granola",       title: "Zero Notes" },
+  { src: M + "vertical-ep133.mp4",            brand: "EP-133",        title: "Calm in the Chaos" },
+  { src: M + "vertical-nike.mp4",             brand: "Nike",          title: "Captain's New Kicks" },
+  { src: M + "vertical-minor.mp4",            brand: "Minor Figures", title: "Office Oat Surprise" },
+  { src: M + "vertical-granola-briefing.mp4", brand: "Granola",       title: "Summarized Sarcasm" },
+  { src: M + "vertical-minor-bridge.mp4",     brand: "Minor Figures", title: "Bridge Cool-Down" },
+  { src: M + "vertical-granola.mp4",          brand: "Granola",       title: "Bridge Rescue" },
 ];
 
 const STATS = [
   { v: "~$0.70", l: "per video" },
   { v: "< 2 min", l: "brief → final" },
   { v: "0",      l: "human edits" },
+  { v: "9:16",   l: "ready for TikTok & Reels" },
 ];
 
 /* ===================================================================== */
@@ -323,6 +343,16 @@ const STATS = [
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, html = "") => Object.assign(document.createElement(tag), attrs, { innerHTML: html });
 const vid = (src, opts = {}) => el("video", { src, muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto", ...opts });
+
+/* ---------- VSL ---------- */
+(() => {
+  const box = $("#vsl");
+  const empty = () => { box.innerHTML = `<div class="vsl-empty"><div class="rec"><i></i></div><b>Your 2-minute video goes here</b>
+    <span>Record the walkthrough and save it as <code>presentation/${VSL}</code></span></div>`; };
+  const v = el("video", { src: VSL, controls: true, playsInline: true, preload: "metadata" });
+  v.onerror = empty;
+  box.append(v);
+})();
 
 /* ---------- title ---------- */
 [GALLERY[0], GALLERY[2], GALLERY[1]].forEach(g => {
@@ -337,6 +367,7 @@ function renderBrief(i) {
   [...$("#briefTabs").children].forEach((t, j) => t.classList.toggle("on", j === i));
 
   const inputs = $("#inputs"); inputs.innerHTML = "";
+  $("#kinds").innerHTML = KINDS.map(([k, lbl]) => `<span class="${briefKinds(b).includes(k) ? "on" : ""}">${lbl}</span>`).join("");
   const add = (node, label) => { const w = el("div", { className: "input" }); w.append(node, el("label", {}, label)); inputs.append(w); };
 
   add(el("div", { className: "brief-card" }, `<span class="md">brief.md</span><b>${b.name}</b><span class="md">${b.line}</span><span class="url">${b.url}</span>`), "brief");
@@ -356,7 +387,9 @@ function renderBrief(i) {
   const v = vid(b.final.src); ff.append(v);
   ff.onclick = () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } };
   ff.style.cursor = "pointer";
-  fin.append(ff, el("div", { className: "ttl" }, `${b.final.title} <span>· click for sound</span>`));
+  const snd = el("span", { className: "snd" }, "♪̸"); ff.append(snd);
+  ff.onclick = () => { v.muted = !v.muted; snd.textContent = v.muted ? "♪̸" : "♪"; if (!v.muted) { v.currentTime = 0; v.play(); } };
+  fin.append(ff, el("div", { className: "ttl" }, b.final.title));
 
   requestAnimationFrame(drawWires);
 }
@@ -376,9 +409,9 @@ function drawWires() {
     d += `<path class="wire" d="M${sx} ${sy} C${sx} ${my}, ${tx} ${my}, ${tx} ${ty}"/>`;
     d += `<path class="wire flow-anim" d="M${sx} ${sy} C${sx} ${my}, ${tx} ${my}, ${tx} ${ty}"/>`;
   });
-  const by = A.y + A.h, ey = F.y;
-  d += `<path class="wire flow-anim" d="M${tx} ${by} L${tx} ${ey - 4}" style="stroke-width:2.4"/>`;
-  d += `<path d="M${tx - 7} ${ey - 12} L${tx} ${ey - 2} L${tx + 7} ${ey - 12}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+  const sx = A.x + A.w + 8, sy = A.y + A.h / 2, ex = F.x - 4, ey = F.y + F.h / 2, mx = (sx + ex) / 2;
+  d += `<path class="wire flow-anim" d="M${sx} ${sy} C${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}" style="stroke-width:2.4"/>`;
+  d += `<path d="M${ex - 10} ${ey - 7} L${ex} ${ey} L${ex - 10} ${ey + 7}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
   svg.innerHTML = d;
 }
 addEventListener("resize", drawWires);
@@ -386,15 +419,15 @@ renderBrief(0);
 
 /* ---------- self-correction: pipeline strip + timeline ---------- */
 const FSTAGES = [
-  { k: "render",  ico: "🎞️", nm: "Render",     tool: "MiniMax H3 · fal",    does: "turns the prompt + movie frame into a take" },
+  { k: "render",  ico: "🎞️", nm: "Render",     tool: "MiniMax H3 · fal",    does: "turns the plan + movie frame into a take" },
   { k: "frames",  ico: "🖼️", nm: "Frames",     tool: "ffmpeg · 12 fr",      does: "catches AI hands, melting, continuity" },
   { k: "audio",   ico: "🎙️", nm: "Transcript", tool: "Whisper v3 turbo",    does: "catches wrong or missing lines" },
-  { k: "product", ico: "🏷️", nm: "Product",    tool: "vs. reference photo", does: "catches an off-brand or garbled product" },
+  { k: "product", ico: "🏷️", nm: "Reference",  tool: "vs. the brief's image", does: "catches a subject that drifts from the photo" },
   { k: "judge",   ico: "👁️", nm: "Judge",      tool: "Qwen 3.8 vision",     does: "scores story, product, fidelity, fun, dialogue" },
   { k: "gate",    ico: "🚦", nm: "Gate",       tool: `overall ≥ ${PASS}`,   does: "ships it, or sends it back" },
   { k: "revise",  ico: "✍️", nm: "Revise",     tool: "GPT-OSS 120B",        does: "rewrites the prompt from the critique" },
 ];
-const VIA = { frames: "🖼️ frames", audio: "🎙️ transcript", product: "🏷️ product check" };
+const VIA = { frames: "🖼️ frames", audio: "🎙️ transcript", product: "🏷️ reference check" };
 const mk = (tag, cls = "", html = "") => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
 let fixIdx = 0, fixTok = null;
 
@@ -445,7 +478,7 @@ async function runFix(C) {
   await live("render", 600);
   let v = await load(C.before.src);
   ["frames", "audio", "product"].forEach(k => N(k).classList.add("watch"));
-  status("checking every frame, every word, against the product photo");
+  status("checking every frame, every word, against the brief");
   const counts = {}, pins = [];
   for (const f of [...C.findings].sort((a, b) => a.t - b.t)) {
     await playTo(v, f.t);

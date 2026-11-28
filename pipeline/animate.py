@@ -202,7 +202,12 @@ def main() -> None:
     p.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                    help="override a raw model argument, e.g. --set prompt_expansion_mode=quality")
     a = p.parse_args()
-    extra = {k: json.loads(v) if v[:1] in "0123456789[{tf\"" else v for k, v in (s.split("=", 1) for s in a.set)}
+    def _value(v: str):
+        try:
+            return json.loads(v)  # numbers, booleans, lists, quoted strings
+        except json.JSONDecodeError:
+            return v  # plain strings such as 9:16 or quality
+    extra = {k: _value(v) for k, v in (s.split("=", 1) for s in a.set)}
     trace = animate(a.scene, a.prompt, a.product, a.model, a.duration, a.hd, a.out_dir, a.name, extra, a.audio)
     print(json.dumps(trace, indent=2))
 

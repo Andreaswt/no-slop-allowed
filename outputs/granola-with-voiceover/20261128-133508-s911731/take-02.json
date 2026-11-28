@@ -1,0 +1,37 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a22260-40a0-70d1-8405-e817b0a0c541",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/1.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/product.png"
+    ],
+    "audio": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/granola-with-voiceover/voiceover.mp3",
+    "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola's clean UI with a sidebar and code editor, all legible. Crew scramble around the console.\n4-8s: Close\u2011up of the UI auto\u2011typing a clear transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". The science officer glances up, eyes widen.\n8-11s: The captain, now upright from a quick roll, steps to the console, looks at the screen and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\"\nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.",
+    "duration": 6,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab448e9/fK3OQRwaH_Vp-n2L9TJHu_1.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab448ea/6f97_e86QRSZMz5mftHeH_product.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola's clean UI with a sidebar and code editor, all legible. Crew scramble around the console.\n4-8s: Close\u2011up of the UI auto\u2011typing a clear transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". The science officer glances up, eyes widen.\n8-11s: The captain, now upright from a quick roll, steps to the console, looks at the screen and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\"\nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.",
+    "duration": 6,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "target_audio_url": "https://v3b.fal.media/files/b/0ab448ea/0jXWuUD-YZpal5jAwG8fB_voiceover.mp3",
+    "aspect_ratio": "9:16",
+    "seed": 1484605395
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab448eb/IPnyCrgseBr1CIiiyWNqn_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/take-02.mp4",
+    "seed": 1484605395,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the Granola UI interface from <Picture 1>, featuring a clean white layout, left sidebar, and structured digital notes.\n<Subject 2> is the starship captain in the gold tunic shown on the floor in the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video continues from the opening bridge shot as crew scramble, zooming into a console displaying <Subject 1> from <Picture 1> before <Subject 2> recovers to praise the tool.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 1], [Shot 2]): attribute_transfer - visual interface styling transferred to the starship console screen.\n<Subject 1> (appears in [Shot 1], [Shot 2]): fully_preserved - clean UI hierarchy and auto-generating text format are retained.\n\ndetailed_description:\nVintage 1960s science fiction film aesthetic with noticeable film grain, saturated technicolor lighting, and retro-futuristic bridge sets matching the opening frame.\n\n[Shot 1] Starting directly from the opening frame, the camera performs a Push In at moderate speed toward the bridge console as crew members scramble in chaos. A sleek monitor powers on at the central station, rendering the clean white note-taking UI of <Subject 1> derived from <Picture 1>.\n\n[Shot 2] At 00:02.500, the shot cuts to a close-up of <Subject 1> on the console screen. Text rapidly types itself out in real time under emergency shouts, instantly forming a bold banner reading \"Stabilize warp core, engage shields\". In the background, the blue-shirted science officer looks down with wide, astonished eyes.\n\n[Shot 3] At 00:04.200, the shot cuts to a medium shot as <Subject 2> (S1) stands up, straightens his uniform, and steps toward the console. Looking at the screen with calm relief, <Subject 2> (S1) says, <d>[English] \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\"</d> As the crew visibly relaxes, a translucent text overlay appears reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\"\n\noverall_soundscape:\nUrgent red-alert klaxons, ambient starship engine hums, and scrambling crew footsteps give way to a crisp digital confirmation chime when the summary completes.\n\nnon_diegetic_music:\nA tense, dramatic mid-century orchestral brass fanfare that swiftly resolves into a warm, harmonious comedic sting."
+  },
+  "est_cost_usd": 0.3,
+  "seconds": 27.1
+}

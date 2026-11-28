@@ -1,10 +1,10 @@
 {
   "brief": "briefs/examples/granola-with-voiceover",
-  "run_id": "20261128-121959-s506049",
-  "run_seed": 506049,
-  "output_video": "outputs/granola-with-voiceover/20261128-121959-s506049/final.mp4",
-  "started_at": "2026-11-28T12:19:59Z",
-  "finished_at": "2026-11-28T12:21:45Z",
+  "run_id": "20261128-133508-s911731",
+  "run_seed": 911731,
+  "output_video": "outputs/granola-with-voiceover/20261128-133508-s911731/final.mp4",
+  "started_at": "2026-11-28T13:35:08Z",
+  "finished_at": "2026-11-28T13:38:12Z",
   "steps": [
     {
       "id": "soundtrack",
@@ -40,57 +40,60 @@
     {
       "id": "product_reference-1",
       "name": "product_reference",
-      "model": "qwen/qwen3.8-27b",
+      "model": "google/gemini-3-flash-preview",
       "inputs": {
         "images": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/og-image.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/site-candidates.jpg"
         ],
-        "temperature": 0.3,
-        "note": "site image https://www.granola.ai/og-image.png"
+        "temperature": 0.2,
+        "note": "1 site images",
+        "candidates": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/site/og-image.png"
+        ]
       },
       "prompt": {
         "system": "You prepare product references for a video ad. Reply as JSON.",
-        "user": "Brief:\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nThis is the share image from the brand's website. Does it clearly show the actual product from its recognisable side, the way a customer sees it in use (e.g. the front with its controls/label, the shoe from the side, the app open on a screen)? Logos, back/underside views, packaging-only, lifestyle shots where the product is small, and text banners count as NO. Write a prompt for an image model that turns it into a clean studio reference shot of the product on a plain light background, reusing the exact logo/branding visible in this image. For software, show the app open on a laptop or phone screen. Describe the product's look in one or two sentences.\nJSON: {\"shows_product\": true|false, \"what_it_shows\": \"...\", \"product_shot_prompt\": \"...\", \"description\": \"...\"}"
+        "user": "Brief:\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nThese numbered images come from the brand's website. Pick the ONE that best shows the actual product large and clearly from its recognisable side, the way a customer sees it in use (the front with its controls/label, the shoe from the side, the app open on a screen). Hands or people are fine if the product dominates. Logos, back/underside views, packaging-only, banners, text and lifestyle shots where the product is small do NOT count; answer -1 if none qualifies.\nAlso describe the product's real look in one or two sentences, and write a prompt for an image model to create a clean studio reference shot of the product on a plain light background (used only if you answer -1; for software show the app open on a laptop or phone screen).\nJSON: {\"best_index\": n, \"why\": \"...\", \"description\": \"...\", \"product_shot_prompt\": \"...\"}"
       },
       "tool_calls": [],
       "outputs": {
-        "shows_product": false,
-        "what_it_shows": "A text banner with the Granola logo and tagline 'the AI notepad for back-to-back meetings' on a white card over a colorful abstract background, with a small recording indicator icon.",
-        "product_shot_prompt": "A clean studio reference shot of a modern laptop on a plain light gray background, screen open and displaying the Granola app interface. The app shows a minimal white notepad window with the black Granola spiral logo in the top left, a transcription panel with structured meeting notes, and a small dark pill-shaped recording widget with a green audio waveform in the bottom right corner. Soft even lighting, no clutter, product-focused.",
-        "description": "Granola is a minimal, white-background AI notepad app featuring a black spiral logo, clean serif typography, and a small dark recording indicator with a green audio waveform."
+        "best_index": -1,
+        "why": "The provided image is a cropped banner showing only the logo and tagline; it does not show the actual software interface or the app in use on a device.",
+        "description": "Granola is a desktop AI notepad application featuring a clean, minimalist white interface with a sidebar for meeting history and a main editor that blends manual text notes with AI-generated summaries and transcripts.",
+        "product_shot_prompt": "A professional studio shot of a modern silver laptop open on a plain light grey background. The screen displays the Granola AI notepad app, showing a clean user interface with a list of meetings on the left and a structured meeting summary with bullet points and highlighted text in the main window. High resolution, soft natural lighting, minimalist aesthetic."
       },
-      "duration_ms": 7635
+      "duration_ms": 3222
     },
     {
       "id": "product_image",
       "name": "product_image",
       "model": "fal-ai/nano-banana-2/edit",
-      "prompt": "A clean studio reference shot of a modern laptop on a plain light gray background, screen open and displaying the Granola app interface. The app shows a minimal white notepad window with the black Granola spiral logo in the top left, a transcription panel with structured meeting notes, and a small dark pill-shaped recording widget with a green audio waveform in the bottom right corner. Soft even lighting, no clutter, product-focused.",
+      "prompt": "A professional studio shot of a modern silver laptop open on a plain light grey background. The screen displays the Granola AI notepad app, showing a clean user interface with a list of meetings on the left and a structured meeting summary with bullet points and highlighted text in the main window. High resolution, soft natural lighting, minimalist aesthetic.",
       "inputs": {
         "refs": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/og-image.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/site/og-image.png"
         ]
       },
       "tool_calls": [
         {
           "tool": "fal.subscribe",
           "arguments": {
-            "prompt": "A clean studio reference shot of a modern laptop on a plain light gray background, screen open and displaying the Granola app interface. The app shows a minimal white notepad window with the black Granola spiral logo in the top left, a transcription panel with structured meeting notes, and a small dark pill-shaped recording widget with a green audio waveform in the bottom right corner. Soft even lighting, no clutter, product-focused.",
+            "prompt": "A professional studio shot of a modern silver laptop open on a plain light grey background. The screen displays the Granola AI notepad app, showing a clean user interface with a list of meetings on the left and a structured meeting summary with bullet points and highlighted text in the main window. High resolution, soft natural lighting, minimalist aesthetic.",
             "resolution": "1K",
             "aspect_ratio": "1:1",
             "enable_web_search": true,
             "image_urls": [
-              "https://v3b.fal.media/files/b/0ab44718/DGByL0-6vzLItlizIObL2_og-image.png"
+              "https://v3b.fal.media/files/b/0ab448db/wQzegdAitw4clRM4ei8L0_og-image.png"
             ]
           },
           "result": {
-            "image_url": "https://v3b.fal.media/files/b/0ab44719/eupw2jKGcGVgwfBA5Ey___q2hiDm85.png",
-            "path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/product.png"
+            "image_url": "https://v3b.fal.media/files/b/0ab448db/p5rj6vj3_TJ0K0MYrbUZw_l3ZxLQri.png",
+            "path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/product.png"
           }
         }
       ],
       "outputs": {
-        "image": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/product.png",
+        "image": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/product.png",
         "est_cost_usd": 0.095
       }
     },
@@ -102,44 +105,44 @@
         "images": [],
         "temperature": 1.0,
         "angles": [
-          "meta wink: a character briefly acknowledges the camera at the punchline",
-          "rivalry: two characters compete over the product"
+          "heroic slow-motion moment: the product saves the day like a blockbuster climax",
+          "meta wink: a character briefly acknowledges the camera at the punchline"
         ]
       },
       "prompt": {
-        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
-        "user": "BRIEF\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nPRODUCT LOOK\nGranola is a minimal, white-background AI notepad app featuring a black spiral logo, clean serif typography, and a small dark recording indicator with a green audio waveform.\n\nAVAILABLE MOVIE FRAMES\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward. Product slot: swap the product onto the counter by the coffee maker or into the man's hands as he offers it. The scene already contains real product placement, so this is the most natural fit.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites. Product slot: the item rests on the console between them or in Spock's hand while McCoy eyes it doubtfully. Good for a \"debate\" or comparison beat.\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action. Product slot: an object that slides across the floor toward Kirk or sits on the empty helm console; the one thing that stays calm while everything shakes.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- meta wink: a character briefly acknowledges the camera at the punchline\n- rivalry: two characters compete over the product\n\nThe client supplied a soundtrack (5.6s) that will play over the video unchanged. Transcript: \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\". Write the beats so the action syncs with it; do NOT add any extra spoken lines, and if it contains speech, have an on-screen character deliver it. Make the video about as long as the track (max 15s).\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
+        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- The product is a physical object in the scene that characters touch and use. Software runs on a device a character\n  holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nSkip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product\nsliding, rolling or dropping into frame).\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
+        "user": "BRIEF\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nPRODUCT LOOK\nGranola is a desktop AI notepad application featuring a clean, minimalist white interface with a sidebar for meeting history and a main editor that blends manual text notes with AI-generated summaries and transcripts.\n\nAVAILABLE MOVIE FRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- heroic slow-motion moment: the product saves the day like a blockbuster climax\n- meta wink: a character briefly acknowledges the camera at the punchline\n\nThe client supplied a soundtrack (5.6s) that will play over the video unchanged. Transcript: \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\". Write the beats so the action syncs with it; do NOT add any extra spoken lines, and if it contains speech, have an on-screen character deliver it, quoting the transcript word for word in double quotes. Make the video about as long as the track (max 15s).\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
       },
       "tool_calls": [],
       "outputs": {
         "concepts": [
           {
-            "scene_id": "startrek/4",
-            "title": "Office Note\u2011Swap",
-            "logline": "In a bland 80s office, a cramped meeting turns productive when a sleek Granola notepad slides into view and does the heavy lifting for everyone.",
-            "why_it_works": "The mundane office vibe makes the sudden, silent efficiency of Granola feel absurdly powerful, turning a typical back\u2011to\u2011back\u2011meeting scenario into a visual punchline.",
+            "scene_id": "startrek/1",
+            "title": "Bridge Rescue",
+            "logline": "In the chaotic bridge, Granola materializes on a console, instantly transcribes the frantic commands and flashes a clear action plan, turning panic into a heroic solution.",
+            "why_it_works": "The slow\u2011motion reveal of a minimalist AI notepad on a classic sci\u2011fi set shows how Granola brings order to chaos, giving the audience a visual punch that matches the product\u2019s real\u2011time summarising power.",
             "duration": 12,
-            "script": "0-4s: The man in a beige sweater faces the man in a brown suede jacket and the engineer in a dark jumpsuit; the three stare awkwardly at a stack of papers on the cluttered desk. 4-8s: The beige\u2011sweater man slides a white\u2011border tablet onto the counter by the coffee maker; the Granola app is visible \u2013 black spiral logo, clean serif title, dark recording indicator with a thin green waveform pulsing. 8-12s: He taps the recording button; a soft \u201cding\u201d sounds as the app starts transcribing. The man in the brown suede jacket looks surprised and says, \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" He then glances at the camera with a dead\u2011pan raise of his eyebrows. Sound: low\u2011hum of office fans, distant printer whir, soft synth pad echoing the 80s era, ending with a brief electronic chime."
+            "script": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console where a sleek white screen lights up, displaying Granola\u2019s clean UI with a sidebar and main editor. The crew continues to scramble.\n4-8s: Slow\u2011motion close\u2011up of the UI auto\u2011typing a transcript of the shouted commands; a summary banner appears reading \"Stabilize warp core, engage shields\". The officer in blue glances up, eyes widening.\n8-12s: The person in the gold shirt, now upright, delivers the line \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" and the crew collectively exhales in relief.\nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension that resolves with a soft digital chime as the summary appears."
           },
           {
-            "scene_id": "startrek/3",
-            "title": "Bridge Debate, Resolved",
-            "logline": "A quiet standoff between two opposites is broken by a single Granola tablet that instantly settles the argument with a perfect summary.",
-            "why_it_works": "The contrast between the skeptical and logical characters highlights Granola\u2019s ability to mediate information overload, delivering a crisp visual gag when the app silently does the work they\u2019re bickering about.",
-            "duration": 13,
-            "script": "0-4s: The man in a brown suede jacket stands with arms crossed, eyeing the man in a blue shirt who is staring down at a blinking console. 4-8s: A sleek white tablet rests on the console between them; the Granola interface glows \u2013 black spiral logo, serif header, dark recorder with a thin green waveform. 8-13s: The man in the blue shirt taps the screen, and the app flashes a tidy meeting summary. He looks up and deadpans, \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" The man in the suede jacket sighs, nods, and slides the tablet toward the camera. Sound: subtle bridge ambience \u2013 low hum of engines, occasional console beeps, a brief futuristic chime that syncs with the app activation."
+            "scene_id": "startrek/4",
+            "title": "Office Granola",
+            "logline": "In a dated 80s Star Trek office, McCoy pulls out a tablet running Granola, reads the scripted line and breaks the fourth wall with a dead\u2011pan wink.",
+            "why_it_works": "The meta wink places a modern AI notepad in a nostalgic workplace, letting the audience share the character\u2019s amused acknowledgment of the absurdity, while highlighting Granola\u2019s ease of use.",
+            "duration": 11,
+            "script": "0-3s: Wide shot of the cluttered office; camera pans to the man in the brown suede jacket (McCoy) seated at the desk.\n3-7s: Close\u2011up of his hands as he opens a tablet; the screen shows Granola\u2019s minimalist white interface with sidebar and editor.\n7-10s: He reads aloud \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" then looks directly at the camera and gives a dead\u2011pan wink.\nSound: Low hum of fluorescent lights, distant copier whir, faint 80s synth pad that fades with a soft click as the tablet powers down."
           },
           {
             "scene_id": "startrek/1",
-            "title": "Calm in the Chaos",
-            "logline": "During a bridge crisis, a lone Granola tablet glides across the floor, delivering order while everyone else scrambles.",
-            "why_it_works": "The frantic, slapstick disaster makes the calm, unassuming Granola tablet a visual anchor, turning the chaos into a moment of comedic relief that underscores the product\u2019s quiet efficiency.",
-            "duration": 14,
-            "script": "0-4s: Red\u2011shirted crew cling to railings as the ship jolts; the captain in the gold shirt lies on the floor, the officer in blue braces against the captain's chair. 4-8s: A white tablet slides smoothly across the shaking floor, coming to rest on the empty helm console; the Granola screen shows the black spiral logo, serif title, and a dark recording icon with a green waveform. 8-14s: The officer in blue picks it up, taps \u201cStart\u201d, and the app instantly displays a concise meeting summary. He looks straight ahead and says, \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" The camera lingers on the tablet as the ship steadies. Sound: rapid whoosh of the ship\u2019s impact, clattering consoles, then a calm electronic synth tone that rises as the tablet appears, ending with a soft, satisfied chime."
+            "title": "Meeting Minutes on the Viewscreen",
+            "logline": "During the bridge crisis, Granola projects a live meeting summary onto the main viewscreen, halting the chaos as the crew reads the concise action list.",
+            "why_it_works": "Projecting a structured AI\u2011generated summary onto the iconic starship viewscreen flips a tense moment into a bureaucratic punchline, visually demonstrating Granola\u2019s summarising ability in a fresh way.",
+            "duration": 13,
+            "script": "0-4s: The wide bridge shot continues; the main viewscreen flickers, then a clean white window opens showing Granola\u2019s UI with a sidebar of past meetings.\n4-8s: The UI auto\u2011fills with a transcript of the crew\u2019s shouted orders; a bold summary flashes: \"All hands: maintain current course, brace for impact\". The crew freezes, eyes fixed on the screen.\n8-12s: The officer in blue steps forward and delivers the line \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" while the rest of the crew nods in amused compliance.\nSound: Classic starship hum, consoles beeping, then a soft digital chime as the summary appears, followed by a brief moment of quiet."
           }
         ]
       },
-      "duration_ms": 3436
+      "duration_ms": 5098
     },
     {
       "id": "plan_director-3",
@@ -151,112 +154,149 @@
       },
       "prompt": {
         "system": "You are the creative director. Pick the concept that will make the best video and polish it\ninto the final prompt for the video model. Judge on: (1) fun and surprise, (2) product clearly shown and true to the\nbrief, (3) feasibility for an image-to-video model (simple clear actions that start from the given frame,\nno crowds doing complex choreography, no readable text required), (4) a clean story with a punchline.\nScore every concept 1-10 on those, pick the best, then make its joke sharper: cut anything that sounds like\nadvertising copy and keep the product clearly shown. Brainstorm 5 alternative final lines (in character, specific to\nwhat just happened on screen, surprising, short) and use the funniest one; a line that could appear in any ad for\nany product is a failure.\nKeep the timed-beat format, quoted dialogue and the closing \"Sound:\" line. People are described by appearance only\n(no actor or character names) and there is no voice-over.",
-        "user": "BRIEF\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nPRODUCT LOOK\nGranola is a minimal, white-background AI notepad app featuring a black spiral logo, clean serif typography, and a small dark recording indicator with a green audio waveform.\n\nFRAMES\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward. Product slot: swap the product onto the counter by the coffee maker or into the man's hands as he offers it. The scene already contains real product placement, so this is the most natural fit.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites. Product slot: the item rests on the console between them or in Spock's hand while McCoy eyes it doubtfully. Good for a \"debate\" or comparison beat.\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action. Product slot: an object that slides across the floor toward Kirk or sits on the empty helm console; the one thing that stays calm while everything shakes.\n\nThe client supplied a soundtrack (5.6s) that will play over the video unchanged. Transcript: \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\". Write the beats so the action syncs with it; do NOT add any extra spoken lines, and if it contains speech, have an on-screen character deliver it. Make the video about as long as the track (max 15s).\n\nCONCEPTS\n[0] Office Note\u2011Swap (startrek/4, 12s)\nIn a bland 80s office, a cramped meeting turns productive when a sleek Granola notepad slides into view and does the heavy lifting for everyone.\n0-4s: The man in a beige sweater faces the man in a brown suede jacket and the engineer in a dark jumpsuit; the three stare awkwardly at a stack of papers on the cluttered desk. 4-8s: The beige\u2011sweater man slides a white\u2011border tablet onto the counter by the coffee maker; the Granola app is visible \u2013 black spiral logo, clean serif title, dark recording indicator with a thin green waveform pulsing. 8-12s: He taps the recording button; a soft \u201cding\u201d sounds as the app starts transcribing. The man in the brown suede jacket looks surprised and says, \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" He then glances at the camera with a dead\u2011pan raise of his eyebrows. Sound: low\u2011hum of office fans, distant printer whir, soft synth pad echoing the 80s era, ending with a brief electronic chime.\n\n[1] Bridge Debate, Resolved (startrek/3, 13s)\nA quiet standoff between two opposites is broken by a single Granola tablet that instantly settles the argument with a perfect summary.\n0-4s: The man in a brown suede jacket stands with arms crossed, eyeing the man in a blue shirt who is staring down at a blinking console. 4-8s: A sleek white tablet rests on the console between them; the Granola interface glows \u2013 black spiral logo, serif header, dark recorder with a thin green waveform. 8-13s: The man in the blue shirt taps the screen, and the app flashes a tidy meeting summary. He looks up and deadpans, \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" The man in the suede jacket sighs, nods, and slides the tablet toward the camera. Sound: subtle bridge ambience \u2013 low hum of engines, occasional console beeps, a brief futuristic chime that syncs with the app activation.\n\n[2] Calm in the Chaos (startrek/1, 14s)\nDuring a bridge crisis, a lone Granola tablet glides across the floor, delivering order while everyone else scrambles.\n0-4s: Red\u2011shirted crew cling to railings as the ship jolts; the captain in the gold shirt lies on the floor, the officer in blue braces against the captain's chair. 4-8s: A white tablet slides smoothly across the shaking floor, coming to rest on the empty helm console; the Granola screen shows the black spiral logo, serif title, and a dark recording icon with a green waveform. 8-14s: The officer in blue picks it up, taps \u201cStart\u201d, and the app instantly displays a concise meeting summary. He looks straight ahead and says, \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" The camera lingers on the tablet as the ship steadies. Sound: rapid whoosh of the ship\u2019s impact, clattering consoles, then a calm electronic synth tone that rises as the tablet appears, ending with a soft, satisfied chime.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
+        "user": "BRIEF\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nPRODUCT LOOK\nGranola is a desktop AI notepad application featuring a clean, minimalist white interface with a sidebar for meeting history and a main editor that blends manual text notes with AI-generated summaries and transcripts.\n\nFRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n\nThe client supplied a soundtrack (5.6s) that will play over the video unchanged. Transcript: \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\". Write the beats so the action syncs with it; do NOT add any extra spoken lines, and if it contains speech, have an on-screen character deliver it, quoting the transcript word for word in double quotes. Make the video about as long as the track (max 15s).\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nCONCEPTS\n[0] Bridge Rescue (startrek/1, 12s)\nIn the chaotic bridge, Granola materializes on a console, instantly transcribes the frantic commands and flashes a clear action plan, turning panic into a heroic solution.\n0-4s: Camera pushes from the wide bridge view into a medium shot of the central console where a sleek white screen lights up, displaying Granola\u2019s clean UI with a sidebar and main editor. The crew continues to scramble.\n4-8s: Slow\u2011motion close\u2011up of the UI auto\u2011typing a transcript of the shouted commands; a summary banner appears reading \"Stabilize warp core, engage shields\". The officer in blue glances up, eyes widening.\n8-12s: The person in the gold shirt, now upright, delivers the line \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" and the crew collectively exhales in relief.\nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension that resolves with a soft digital chime as the summary appears.\n\n[1] Office Granola (startrek/4, 11s)\nIn a dated 80s Star Trek office, McCoy pulls out a tablet running Granola, reads the scripted line and breaks the fourth wall with a dead\u2011pan wink.\n0-3s: Wide shot of the cluttered office; camera pans to the man in the brown suede jacket (McCoy) seated at the desk.\n3-7s: Close\u2011up of his hands as he opens a tablet; the screen shows Granola\u2019s minimalist white interface with sidebar and editor.\n7-10s: He reads aloud \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" then looks directly at the camera and gives a dead\u2011pan wink.\nSound: Low hum of fluorescent lights, distant copier whir, faint 80s synth pad that fades with a soft click as the tablet powers down.\n\n[2] Meeting Minutes on the Viewscreen (startrek/1, 13s)\nDuring the bridge crisis, Granola projects a live meeting summary onto the main viewscreen, halting the chaos as the crew reads the concise action list.\n0-4s: The wide bridge shot continues; the main viewscreen flickers, then a clean white window opens showing Granola\u2019s UI with a sidebar of past meetings.\n4-8s: The UI auto\u2011fills with a transcript of the crew\u2019s shouted orders; a bold summary flashes: \"All hands: maintain current course, brace for impact\". The crew freezes, eyes fixed on the screen.\n8-12s: The officer in blue steps forward and delivers the line \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" while the rest of the crew nods in amused compliance.\nSound: Classic starship hum, consoles beeping, then a soft digital chime as the summary appears, followed by a brief moment of quiet.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
       },
       "tool_calls": [],
       "outputs": {
         "scores": [
-          8,
+          9,
           7,
           8
         ],
-        "chosen": 2,
-        "reason": "Concept\u202f2 offers the strongest surprise (a tablet gliding calmly through a chaotic bridge), displays Granola clearly, uses simple, repeatable actions suitable for an image\u2011to\u2011video model, and ends with a concise, character\u2011driven line that fits the 5.6\u202fs audio. It stays under 15\u202fs.",
+        "chosen": 0,
+        "reason": "Concept 0 combines chaotic Star Trek action with a surprising tech rescue, clearly showcases Granola\u2019s UI, is doable for an image\u2011to\u2011video model, and ends with a visual punchline that feels specific to the scene.",
         "punchline_options": [
-          "Three meetings, zero notes\u2014Granola filed them.",
-          "Three back\u2011to\u2011back meetings, no scribbles. Granola handled it.",
-          "No notes taken. Granola just gave me the minutes.",
-          "Three meetings, no paper. Granola did the work.",
-          "Zero notes, one tablet. Granola sorted it out."
+          "Captain's log: finally, someone took minutes.",
+          "Even the warp core needs a notepad.",
+          "Kirk's secret weapon? Not a phaser\u2014it's Granola.",
+          "Now that's what I call a clean transcript.",
+          "Meeting chaos? Beam it into Granola."
         ],
-        "duration": 6,
-        "prompt": "0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the blue\u2011shirt officer braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides across the trembling deck, stopping on the empty helm console; the Granola UI is visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime."
+        "duration": 12,
+        "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s minimalist UI with sidebar and editor, while crew scramble.\n4-8s: Close\u2011up of the UI auto\u2011typing a transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". the science officer glances up, eyes widen.\n8-11s: the captain, now upright, looks at the console and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears."
       },
-      "duration_ms": 3788
+      "duration_ms": 30197
+    },
+    {
+      "id": "qa-4",
+      "name": "qa",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.1
+      },
+      "prompt": {
+        "system": "You check prompts for a video model against rules and fix violations with minimal edits, keeping everything else word for word. Reply as JSON.",
+        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; the supplied soundtrack's words are the only speech.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s minimalist UI with sidebar and editor, while crew scramble.\n4-8s: Close\u2011up of the UI auto\u2011typing a transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". Spock glances up, eyes widen.\n8-11s: Kirk, now upright, looks at the console and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"Kirk's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "violations": [
+          "Improper use of character proper names (Spock, Kirk)"
+        ],
+        "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s minimalist UI with sidebar and editor, while crew scramble.\n4-8s: Close\u2011up of the UI auto\u2011typing a transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". the science officer glances up, eyes widen.\n8-11s: the captain, now upright, looks at the console and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears."
+      },
+      "duration_ms": 14668
+    },
+    {
+      "id": "vertical_frame",
+      "name": "vertical_frame",
+      "model": "bria/fibo-edit-1.5/expand",
+      "prompt": null,
+      "inputs": {
+        "frame": "movies/startrek/1.png"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "image": "movies/startrek/vertical/1.png",
+        "cached": true
+      }
     },
     {
       "id": "take-01",
       "name": "render",
       "model": "minimax/h3-max/reference-to-video",
       "inputs": {
-        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/1.png",
         "products": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/product.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/product.png"
         ],
         "audio": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/granola-with-voiceover/voiceover.mp3",
-        "prompt": "0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the blue\u2011shirt officer braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides across the trembling deck, stopping on the empty helm console; the Granola UI is visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
-        "duration": 8,
+        "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s minimalist UI with sidebar and editor, while crew scramble.\n4-8s: Close\u2011up of the UI auto\u2011typing a transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". the science officer glances up, eyes widen.\n8-11s: the captain, now upright, looks at the console and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.",
+        "duration": 6,
         "resolution": "480P"
       },
-      "prompt": "0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the blue\u2011shirt officer braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides across the trembling deck, stopping on the empty helm console; the Granola UI is visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
+      "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s minimalist UI with sidebar and editor, while crew scramble.\n4-8s: Close\u2011up of the UI auto\u2011typing a transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". the science officer glances up, eyes widen.\n8-11s: the captain, now upright, looks at the console and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.",
       "tool_calls": [
         {
           "tool": "fal.submit",
           "arguments": {
-            "image_url": "https://v3b.fal.media/files/b/0ab4471b/E9t3f1Yscd_hT-uh_KQ60_1.png",
+            "image_url": "https://v3b.fal.media/files/b/0ab448e2/ZiWLnftddZ8ZDgw6BmbEa_1.png",
             "reference_image_urls": [
-              "https://v3b.fal.media/files/b/0ab4471b/moeKeDN9i9DkAQavvV6RR_product.png"
+              "https://v3b.fal.media/files/b/0ab448e2/Imk1tLkyzjaC_iMyFqc8Y_product.png"
             ],
-            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the blue\u2011shirt officer braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides across the trembling deck, stopping on the empty helm console; the Granola UI is visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
-            "duration": 8,
+            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s minimalist UI with sidebar and editor, while crew scramble.\n4-8s: Close\u2011up of the UI auto\u2011typing a transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". the science officer glances up, eyes widen.\n8-11s: the captain, now upright, looks at the console and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.",
+            "duration": 6,
             "resolution": "480P",
             "prompt_expansion_mode": "quality",
-            "target_audio_url": "https://v3b.fal.media/files/b/0ab4471b/ygqpgmxLsUeJ2B3awgxhb_voiceover.mp3",
-            "seed": 1921428521
+            "target_audio_url": "https://v3b.fal.media/files/b/0ab448e2/LLTQQaVyslobqGeoY5I4J_voiceover.mp3",
+            "aspect_ratio": "9:16",
+            "seed": 2145161290
           },
           "result": {
-            "video_url": "https://v3b.fal.media/files/b/0ab4471d/aFNB_Q18tWAap_ZPtOSvn_minimax-h3.mp4",
-            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/take-01.mp4",
-            "seed": 1921428521,
-            "expanded_prompt": "subject_definitions:\n<Subject 1> is the officer in the blue shirt and black trousers from the opening frame.\n<Subject 2> is the captain in the gold shirt lying on the deck from the opening frame.\n<Subject 3> is the sleek white tablet displaying the Granola UI from <Picture 1>, featuring the spiral logo, \"Granola - the AI notepad\" header, text notes, and dark audio recorder pill with a green waveform.\n\nsummary:\n[keyframe completion + reference generation] The video opens on a trembling 1960s starship bridge where crew members brace against a hull shudder, followed by <Subject 3> sliding onto the console; <Subject 1> picks it up, triggers a note summary, delivers a deadpan line, and the ship steadies.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2], [Shot 3], [Shot 4]): attribute_transfer - UI layout, branding, typography, and waveform widgets transfer to the tablet screen of <Subject 3>.\n<Subject 1> (appears in [Shot 1], [Shot 3]): fully_preserved - Kept consistent with the blue-uniformed officer in the opening frame.\n<Subject 2> (appears in [Shot 1]): fully_preserved - Kept consistent with the gold-uniformed captain on the floor in the opening frame.\n<Subject 3> (appears in [Shot 2], [Shot 3], [Shot 4]): attribute_transfer - Visual UI elements originate from <Picture 1>.\n\ndetailed_description:\nThe video maintains a 1960s retro sci-fi television aesthetic, featuring visible 35mm film grain, warm set lighting, and vibrant primary-color uniforms.\n\n[Shot 1] The shot begins on the opening frame. Shake Strongly with small amplitude. The bridge shudders violently under red alert lighting. Background crew in red tunics desperately grip the perimeter handrails. On the lower deck, <Subject 2> lies dazed on the gray carpet, while <Subject 1> firmly grips the helm console to stay upright amid camera shakes and sparks.\n\n[Shot 2] At 00:02.000, Push In at medium speed to the central console. The bridge rattles violently as <Subject 3> slides rapidly across the metal deck surface, coming to rest squarely on the helm station. The screen clearly displays the clean white UI from <Picture 1>, showcasing the spiral logo, \"Granola - the AI notepad\" header, and a dark pill-shaped recorder with a thin green audio waveform.\n\n[Shot 3] At 00:04.000, medium close-up of <Subject 1> (S1). Tilt Down slightly at fast speed as <Subject 1> (S1) reaches down, picks up <Subject 3>, and taps the recorder icon. A clean meeting summary swiftly formats onto the display. <Subject 1> (S1) looks forward with a flat, stoic expression and states: <d>[English] Three meetings, zero notes\u2014Granola filed them.</d>\n\n[Shot 4] At 00:05.500, Static Shot lingering on <Subject 3> held steadily in frame. The bridge tremors cease, red emergency alerts switch back to calm standard bridge illumination, and the screen UI rests crisp and centered.\n\noverall_soundscape:\nDeep spaceship rumble, heavy metallic hull creaks, rattling deck hardware, and low ambient bridge alarms that smoothly fade into quiet console hums.\n\nnon_diegetic_music:\nA brief, dramatic orchestral television sting that cuts cleanly at 00:05.600 to a soft, modern electronic chime."
+            "video_url": "https://v3b.fal.media/files/b/0ab448e7/xTOtlYp1mjD2ICETWM3vc_minimax-h3.mp4",
+            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/take-01.mp4",
+            "seed": 2145161290,
+            "expanded_prompt": "subject_definitions:\n<Subject 1> is the digital note-taking user interface from <Picture 1>, featuring a minimalist white layout, dark typography, a left navigation sidebar, and structured summary formatting.\n\nsummary:\n[keyframe completion + reference generation] The video begins on the attached retro sci-fi bridge frame, pushing toward the central console where <Subject 1> materializes to transcribe emergency commands, concluding with the captain's relieved remarks.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 1], [Shot 2], [Shot 3]): attribute_transfer - Screen layout, clean typography, and UI elements transfer onto the futuristic console display.\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - UI structure, white background, sidebar, and summary format remain consistent.\n\ndetailed_description:\nThe visual style matches the 1960s sci-fi film aesthetic, vintage color grading, and film grain established in the opening frame.\n[Shot 1] Starting precisely on the opening frame, the camera performs a Push In at fast speed toward the red central console amidst chaotic crew movement. Above the console, a crisp display screen activates, rendering <Subject 1> derived from <Picture 1> with its clean sidebar and white document editor.\n[Shot 2] At 00:02.000, the shot cuts to a close-up of <Subject 1> as emergency bridge dialogue auto-types rapidly into the body text. A highlighted banner instantly renders reading \"Stabilize warp core, engage shields\". In the background, the science officer looks over with widening eyes.\n[Shot 3] At 00:03.800, the shot cuts to a medium shot of the bridge captain (S1) standing upright beside the command chair. Facing the console, the captain (S1) states, <d>[English] Three meetings, back to back, and I didn't write a single note. Granola wrote them all.</d> The surrounding crew visibly relaxes as the camera holds a brief Static Shot.\n\noverall_soundscape:\nBlaring bridge klaxons, electrical humming, and frantic shuffling transition into a soft digital completion chime, followed by the crew's audible collective sigh of relief.\n\nnon_diegetic_music:\nTense orchestral brass and strings rapidly swell during the crisis, resolving instantly into a calm, harmonious major chord as the notes complete."
           }
         }
       ],
       "outputs": {
         "video": "take-01.mp4",
-        "est_cost_usd": 0.4
+        "est_cost_usd": 0.3
       },
-      "duration_ms": 25000
+      "duration_ms": 61500
     },
     {
-      "id": "judge-4",
+      "id": "judge-5",
       "name": "judge",
-      "model": "qwen/qwen3.8-27b",
+      "model": "google/gemini-3-flash-preview",
       "inputs": {
         "images": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/take-01.sheet.jpg",
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/product.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/take-01.sheet.jpg",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/product.png"
         ],
         "temperature": 0.2,
         "take": "take-01",
         "transcript": "Three meetings, back to back, and I didn't write a single note. Granola wrote them all."
       },
       "prompt": {
-        "system": "You review a generated ad clip from a frame contact sheet (frames in time order, left to right,\ntop to bottom) and the transcript of its audio. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
-        "user": "Intended script:\n0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the blue\u2011shirt officer braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides across the trembling deck, stopping on the empty helm console; the Granola UI is visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.\n\nTranscript:\n[0, 3.7]: Three meetings, back to back, and I didn't write a single note.\n[4.1, 5.2]: Granola wrote them all.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
+        "system": "You review a generated ad clip from a frame contact sheet and the transcript of its audio. The\nsheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),\nso judge what happens, never the ordering. Cuts between wide shots and close-ups are intended. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
+        "user": "Intended script:\n0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s minimalist UI with sidebar and editor, while crew scramble.\n4-8s: Close\u2011up of the UI auto\u2011typing a transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". the science officer glances up, eyes widen.\n8-11s: the captain, now upright, looks at the console and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.\n\nTranscript:\n[0, 3.7]: Three meetings, back to back, and I didn't write a single note.\n[4.1, 5.2]: Granola wrote them all.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
       },
       "tool_calls": [],
       "outputs": {
         "scores": {
           "story": 7,
           "product": 8,
-          "fidelity": 8,
+          "fidelity": 6,
           "fun": 8,
-          "dialogue": 6
+          "dialogue": 5
         },
-        "overall": 7,
-        "what_works": "The visual narrative is strong and clearly reads as a Star Trek parody. The transition from the chaotic bridge scene to the calm presentation of the tablet is well-paced. The product (Granola UI) is highly visible, legible, and matches the reference image's branding (logo, layout, green waveform) very well. The 'fun' factor is high due to the recognizable pop-culture reference.",
+        "overall": 6.8,
+        "what_works": "The juxtaposition of a high-stakes sci-fi bridge with a minimalist productivity app is funny and clear. The UI materializes well and the 'Stabilize warp core' text is legible and follows the script's intent.",
         "issues": [
-          "The dialogue in the transcript ('Three meetings, back to back...') does not match the intended script ('Three meetings, zero notes...').",
-          "The tablet appears to be held by a character in a blue shirt (officer), but the script specified the officer was bracing against the chair while the captain was on the floor; the character holding the tablet in the final frames looks more like the captain (Kirk) than the officer (Spock), creating a slight continuity confusion regarding who is speaking.",
-          "The tablet slides across the deck in the script, but the frames show it already on the console or being picked up, missing the 'slide' action."
+          "Dialogue timing is completely off: the captain's long line starts at 0s over the action scene, rather than at 8s when he is actually on screen speaking.",
+          "Fidelity issues: the 'Captain' (yellow shirt) is lying on the floor the entire time, even when the script says he is 'upright' and speaking.",
+          "The UI text has significant AI gibberish/hallucinations ('Sammary', 'Ogleentees', 'Duccscion').",
+          "The final translucent overlay is missing."
         ],
-        "fix": "Regenerate audio to match the specific script lines: 'Three meetings, zero notes\u2014Granola filed them.' Ensure the character holding the tablet is consistent with the 'officer' description or clarify the character roles in the prompt to avoid confusion between the Captain and the Officer."
+        "fix": "Shift the audio track so the dialogue starts at 8 seconds. Use a 'character consistency' or 'image-to-video' prompt for the captain to ensure he stands up and speaks at the end. Improve UI rendering by using a higher-resolution static asset for the screen to avoid spelling errors."
       },
-      "duration_ms": 9478
+      "duration_ms": 13187
     },
     {
-      "id": "revise-5",
+      "id": "revise-6",
       "name": "revise",
       "model": "openai/gpt-oss-120b",
       "inputs": {
@@ -264,91 +304,115 @@
         "temperature": 0.6
       },
       "prompt": {
-        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
-        "user": "This prompt was rendered and reviewed.\n\nPROMPT\n0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the blue\u2011shirt officer braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides across the trembling deck, stopping on the empty helm console; the Granola UI is visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.\n\nREVIEW\n{\"scores\": {\"story\": 7, \"product\": 8, \"fidelity\": 8, \"fun\": 8, \"dialogue\": 6}, \"overall\": 7, \"what_works\": \"The visual narrative is strong and clearly reads as a Star Trek parody. The transition from the chaotic bridge scene to the calm presentation of the tablet is well-paced. The product (Granola UI) is highly visible, legible, and matches the reference image's branding (logo, layout, green waveform) very well. The 'fun' factor is high due to the recognizable pop-culture reference.\", \"issues\": [\"The dialogue in the transcript ('Three meetings, back to back...') does not match the intended script ('Three meetings, zero notes...').\", \"The tablet appears to be held by a character in a blue shirt (officer), but the script specified the officer was bracing against the chair while the captain was on the floor; the character holding the tablet in the final frames looks more like the captain (Kirk) than the officer (Spock), creating a slight continuity confusion regarding who is speaking.\", \"The tablet slides across the deck in the script, but the frames show it already on the console or being picked up, missing the 'slide' action.\"], \"fix\": \"Regenerate audio to match the specific script lines: 'Three meetings, zero notes\\u2014Granola filed them.' Ensure the character holding the tablet is consistent with the 'officer' description or clarify the character roles in the prompt to avoid confusion between the Captain and the Officer.\"}\n\nRewrite the prompt to fix the issues while keeping what works and the same starting frame. JSON: {\"prompt\": \"...\"}"
+        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- The product is a physical object in the scene that characters touch and use. Software runs on a device a character\n  holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nSkip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product\nsliding, rolling or dropping into frame).\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
+        "user": "This prompt was rendered and reviewed.\n\nPROMPT\n0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s minimalist UI with sidebar and editor, while crew scramble.\n4-8s: Close\u2011up of the UI auto\u2011typing a transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". the science officer glances up, eyes widen.\n8-11s: the captain, now upright, looks at the console and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.\n\nREVIEW\n{\"scores\": {\"story\": 7, \"product\": 8, \"fidelity\": 6, \"fun\": 8, \"dialogue\": 5}, \"overall\": 6.8, \"what_works\": \"The juxtaposition of a high-stakes sci-fi bridge with a minimalist productivity app is funny and clear. The UI materializes well and the 'Stabilize warp core' text is legible and follows the script's intent.\", \"issues\": [\"Dialogue timing is completely off: the captain's long line starts at 0s over the action scene, rather than at 8s when he is actually on screen speaking.\", \"Fidelity issues: the 'Captain' (yellow shirt) is lying on the floor the entire time, even when the script says he is 'upright' and speaking.\", \"The UI text has significant AI gibberish/hallucinations ('Sammary', 'Ogleentees', 'Duccscion').\", \"The final translucent overlay is missing.\"], \"fix\": \"Shift the audio track so the dialogue starts at 8 seconds. Use a 'character consistency' or 'image-to-video' prompt for the captain to ensure he stands up and speaks at the end. Improve UI rendering by using a higher-resolution static asset for the screen to avoid spelling errors.\"}\n\nRewrite the prompt to fix the issues while keeping what works and the same starting frame. JSON: {\"prompt\": \"...\"}"
       },
       "tool_calls": [],
       "outputs": {
-        "prompt": "0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the officer in blue braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides smoothly across the trembling deck, gliding past the console and stopping on the empty helm console; the Granola UI is clearly visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer in blue reaches down, picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies, the green waveform pulsing gently. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime."
+        "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s clean UI with a sidebar and code editor, all legible. Crew scramble around the console.\n4-8s: Close\u2011up of the UI auto\u2011typing a clear transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". The science officer glances up, eyes widen.\n8-11s: The captain, now upright from a quick roll, steps to the console, looks at the screen and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears."
       },
-      "duration_ms": 675
+      "duration_ms": 965
+    },
+    {
+      "id": "qa-7",
+      "name": "qa",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.1
+      },
+      "prompt": {
+        "system": "You check prompts for a video model against rules and fix violations with minimal edits, keeping everything else word for word. Reply as JSON.",
+        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; at most two short quoted lines, spoken by on-screen characters.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s clean UI with a sidebar and code editor, all legible. Crew scramble around the console.\n4-8s: Close\u2011up of the UI auto\u2011typing a clear transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". The science officer glances up, eyes widen.\n8-11s: The captain, now upright from a quick roll, steps to the console, looks at the screen and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "violations": [],
+        "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola's clean UI with a sidebar and code editor, all legible. Crew scramble around the console.\n4-8s: Close\u2011up of the UI auto\u2011typing a clear transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". The science officer glances up, eyes widen.\n8-11s: The captain, now upright from a quick roll, steps to the console, looks at the screen and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\"\nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears."
+      },
+      "duration_ms": 2136
     },
     {
       "id": "take-02",
       "name": "render",
       "model": "minimax/h3-max/reference-to-video",
       "inputs": {
-        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/1.png",
         "products": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/product.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/product.png"
         ],
         "audio": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/granola-with-voiceover/voiceover.mp3",
-        "prompt": "0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the officer in blue braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides smoothly across the trembling deck, gliding past the console and stopping on the empty helm console; the Granola UI is clearly visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer in blue reaches down, picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies, the green waveform pulsing gently. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
-        "duration": 8,
+        "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola's clean UI with a sidebar and code editor, all legible. Crew scramble around the console.\n4-8s: Close\u2011up of the UI auto\u2011typing a clear transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". The science officer glances up, eyes widen.\n8-11s: The captain, now upright from a quick roll, steps to the console, looks at the screen and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\"\nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.",
+        "duration": 6,
         "resolution": "480P"
       },
-      "prompt": "0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the officer in blue braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides smoothly across the trembling deck, gliding past the console and stopping on the empty helm console; the Granola UI is clearly visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer in blue reaches down, picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies, the green waveform pulsing gently. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
+      "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola's clean UI with a sidebar and code editor, all legible. Crew scramble around the console.\n4-8s: Close\u2011up of the UI auto\u2011typing a clear transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". The science officer glances up, eyes widen.\n8-11s: The captain, now upright from a quick roll, steps to the console, looks at the screen and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\"\nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.",
       "tool_calls": [
         {
           "tool": "fal.submit",
           "arguments": {
-            "image_url": "https://v3b.fal.media/files/b/0ab4471e/H4AsfJgM31GuhOzP7bwIz_1.png",
+            "image_url": "https://v3b.fal.media/files/b/0ab448e9/fK3OQRwaH_Vp-n2L9TJHu_1.png",
             "reference_image_urls": [
-              "https://v3b.fal.media/files/b/0ab4471e/zkMSEbb-fWbSJn8Qzyp15_product.png"
+              "https://v3b.fal.media/files/b/0ab448ea/6f97_e86QRSZMz5mftHeH_product.png"
             ],
-            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the officer in blue braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides smoothly across the trembling deck, gliding past the console and stopping on the empty helm console; the Granola UI is clearly visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer in blue reaches down, picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies, the green waveform pulsing gently. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
-            "duration": 8,
+            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola's clean UI with a sidebar and code editor, all legible. Crew scramble around the console.\n4-8s: Close\u2011up of the UI auto\u2011typing a clear transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". The science officer glances up, eyes widen.\n8-11s: The captain, now upright from a quick roll, steps to the console, looks at the screen and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\"\nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.",
+            "duration": 6,
             "resolution": "480P",
             "prompt_expansion_mode": "quality",
-            "target_audio_url": "https://v3b.fal.media/files/b/0ab4471e/uomTQbbgu5ZzjAFsLmhZa_voiceover.mp3",
-            "seed": 56592404
+            "target_audio_url": "https://v3b.fal.media/files/b/0ab448ea/0jXWuUD-YZpal5jAwG8fB_voiceover.mp3",
+            "aspect_ratio": "9:16",
+            "seed": 1484605395
           },
           "result": {
-            "video_url": "https://v3b.fal.media/files/b/0ab44721/D6B8UmOOEacZLaCjJOEfj_minimax-h3.mp4",
-            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/take-02.mp4",
-            "seed": 56592404,
-            "expanded_prompt": "subject_definitions:\n<Subject 1> is the tablet displaying the software interface from <Picture 1>, featuring a minimalist white layout, black spiral logo, the text \"Granola - the AI notepad\", bulleted notes, and an oval recorder icon with a green waveform.\n<Subject 2> is the science officer in the blue uniform (S1) from the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video opens on the shuddering starship bridge from the opening frame, where a tablet displaying <Subject 1> slides across the deck to <Subject 2>, who picks it up and speaks as the ship stabilizes.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 2], [Shot 3], [Shot 4]): fully_preserved - maintains UI layout, typography, and recorder icon from <Picture 1>.\n<Subject 2> (appears in [Shot 1], [Shot 3]): fully_preserved - preserves character appearance and blue uniform from the opening frame.\n<Picture 1> (appears in [Shot 2], [Shot 3], [Shot 4]): attribute_transfer - software layout applied to a portable tablet screen.\n\ndetailed_description:\nVintage 1960s sci-fi television aesthetic with saturated primary colors and film grain.\n[Shot 1] Static Shot with small amplitude camera shake. Crew members in red uniforms clutch bridge railings as the deck shudders. The captain in gold lies on the floor while <Subject 2> braces against the command chair.\n[Shot 2] At 00:02.000, Tracking Shot at moderate speed. A sleek white tablet showing <Subject 1> slides smoothly across the trembling deck floor and stops against the helm console, showing the spiral logo, serif title, and green waveform.\n[Shot 3] At 00:04.000, Medium Shot tilting down slightly at slow speed. <Subject 2> (S1) crouches, picks up the tablet displaying <Subject 1>, and taps the screen to display summary notes. Looking straight ahead, he delivers the line, <d>[English] \"Three meetings, zero notes\u2014Granola filed them.\"</d>\n[Shot 4] At 00:05.500, Push In at slow speed. The frame centers on the tablet as bridge tremors cease, highlighting the pulsing green waveform on <Subject 1>.\n\noverall_soundscape:\nDeep mechanical bridge vibrations, sliding plastic on metal, screen tap click, and a concluding soft electronic chime.\n\nnon_diegetic_music:\nN/A"
+            "video_url": "https://v3b.fal.media/files/b/0ab448eb/IPnyCrgseBr1CIiiyWNqn_minimax-h3.mp4",
+            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/take-02.mp4",
+            "seed": 1484605395,
+            "expanded_prompt": "subject_definitions:\n<Subject 1> is the Granola UI interface from <Picture 1>, featuring a clean white layout, left sidebar, and structured digital notes.\n<Subject 2> is the starship captain in the gold tunic shown on the floor in the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video continues from the opening bridge shot as crew scramble, zooming into a console displaying <Subject 1> from <Picture 1> before <Subject 2> recovers to praise the tool.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 1], [Shot 2]): attribute_transfer - visual interface styling transferred to the starship console screen.\n<Subject 1> (appears in [Shot 1], [Shot 2]): fully_preserved - clean UI hierarchy and auto-generating text format are retained.\n\ndetailed_description:\nVintage 1960s science fiction film aesthetic with noticeable film grain, saturated technicolor lighting, and retro-futuristic bridge sets matching the opening frame.\n\n[Shot 1] Starting directly from the opening frame, the camera performs a Push In at moderate speed toward the bridge console as crew members scramble in chaos. A sleek monitor powers on at the central station, rendering the clean white note-taking UI of <Subject 1> derived from <Picture 1>.\n\n[Shot 2] At 00:02.500, the shot cuts to a close-up of <Subject 1> on the console screen. Text rapidly types itself out in real time under emergency shouts, instantly forming a bold banner reading \"Stabilize warp core, engage shields\". In the background, the blue-shirted science officer looks down with wide, astonished eyes.\n\n[Shot 3] At 00:04.200, the shot cuts to a medium shot as <Subject 2> (S1) stands up, straightens his uniform, and steps toward the console. Looking at the screen with calm relief, <Subject 2> (S1) says, <d>[English] \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\"</d> As the crew visibly relaxes, a translucent text overlay appears reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\"\n\noverall_soundscape:\nUrgent red-alert klaxons, ambient starship engine hums, and scrambling crew footsteps give way to a crisp digital confirmation chime when the summary completes.\n\nnon_diegetic_music:\nA tense, dramatic mid-century orchestral brass fanfare that swiftly resolves into a warm, harmonious comedic sting."
           }
         }
       ],
       "outputs": {
         "video": "take-02.mp4",
-        "est_cost_usd": 0.4
+        "est_cost_usd": 0.3
       },
-      "duration_ms": 38100
+      "duration_ms": 27100
     },
     {
-      "id": "judge-6",
+      "id": "judge-8",
       "name": "judge",
-      "model": "qwen/qwen3.8-27b",
+      "model": "google/gemini-3-flash-preview",
       "inputs": {
         "images": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/take-02.sheet.jpg",
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/product.png"
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/take-02.sheet.jpg",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-133508-s911731/inputs/product.png"
         ],
         "temperature": 0.2,
         "take": "take-02",
         "transcript": "Three meetings, back to back, and I didn't write a single note. Granola wrote them all."
       },
       "prompt": {
-        "system": "You review a generated ad clip from a frame contact sheet (frames in time order, left to right,\ntop to bottom) and the transcript of its audio. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
-        "user": "Intended script:\n0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the officer in blue braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides smoothly across the trembling deck, gliding past the console and stopping on the empty helm console; the Granola UI is clearly visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer in blue reaches down, picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies, the green waveform pulsing gently. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.\n\nTranscript:\n[0, 3.7]: Three meetings, back to back, and I didn't write a single note.\n[4.1, 5.2]: Granola wrote them all.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
+        "system": "You review a generated ad clip from a frame contact sheet and the transcript of its audio. The\nsheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),\nso judge what happens, never the ordering. Cuts between wide shots and close-ups are intended. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
+        "user": "Intended script:\n0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola's clean UI with a sidebar and code editor, all legible. Crew scramble around the console.\n4-8s: Close\u2011up of the UI auto\u2011typing a clear transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". The science officer glances up, eyes widen.\n8-11s: The captain, now upright from a quick roll, steps to the console, looks at the screen and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\"\nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.\n\nTranscript:\n[0, 3.7]: Three meetings, back to back, and I didn't write a single note.\n[4.1, 5.2]: Granola wrote them all.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
       },
       "tool_calls": [],
       "outputs": {
         "scores": {
           "story": 9,
-          "product": 9,
-          "fidelity": 8,
+          "product": 8,
+          "fidelity": 7,
           "fun": 9,
-          "dialogue": 9
+          "dialogue": 6
         },
-        "overall": 9,
-        "what_works": "The video successfully recreates the iconic 'Enterprise shakes' scene from Star Trek, providing a high-fidelity, nostalgic setting for the product. The tablet slides smoothly across the deck, and the UI is clearly legible, matching the reference image perfectly. The dialogue is punchy, relevant, and delivered clearly by the character (Spock), creating a strong comedic hook that fits the brand's 'AI notepad' value proposition.",
-        "issues": [],
-        "fix": "No changes needed; the clip is a strong, coherent, and funny advertisement."
+        "overall": 7.8,
+        "what_works": "The narrative arc is excellent; the transition from the chaotic bridge to the calm UI works perfectly for the 'Star Trek' parody. The UI auto-typing 'Stabilize warp core' is a clever touch that bridges the product and the setting. The final overlay is clean and readable.",
+        "issues": [
+          "The dialogue timing is off: the transcript shows the Captain speaking his lines from 0-5s, which is during the wide shot and UI close-up, rather than at the 8-11s mark when he is actually on screen and 'speaking'.",
+          "Character fidelity is a bit shaky; the Captain's face changes significantly between frames 8 and 12, looking more like a generic AI face than a consistent character.",
+          "The product is a modern laptop placed on a 60s sci-fi console, which is funny but slightly breaks the 'sleek white screen materializes' instruction from the script."
+        ],
+        "fix": "Shift the audio transcript to start at 8.5s to match the Captain's mouth movements. Use a consistent character reference for the Captain to prevent facial morphing. To better match the script, replace the laptop with a floating holographic screen or a screen integrated into the console desk."
       },
-      "duration_ms": 1425
+      "duration_ms": 5824
     }
   ],
   "brief_media": {
@@ -357,25 +421,29 @@
       "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/granola-with-voiceover/voiceover.mp3"
     ]
   },
-  "est_total_cost_usd": 0.895,
+  "est_total_cost_usd": 0.695,
+  "scenes_offered": [
+    "startrek/1",
+    "startrek/4"
+  ],
   "concept": {
     "scene_id": "startrek/1",
-    "title": "Calm in the Chaos",
-    "logline": "During a bridge crisis, a lone Granola tablet glides across the floor, delivering order while everyone else scrambles.",
-    "duration": 8,
-    "prompt": "0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the blue\u2011shirt officer braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides across the trembling deck, stopping on the empty helm console; the Granola UI is visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
-    "reason": "Concept\u202f2 offers the strongest surprise (a tablet gliding calmly through a chaotic bridge), displays Granola clearly, uses simple, repeatable actions suitable for an image\u2011to\u2011video model, and ends with a concise, character\u2011driven line that fits the 5.6\u202fs audio. It stays under 15\u202fs."
+    "title": "Bridge Rescue",
+    "logline": "In the chaotic bridge, Granola materializes on a console, instantly transcribes the frantic commands and flashes a clear action plan, turning panic into a heroic solution.",
+    "duration": 6,
+    "prompt": "0-4s: Camera pushes from the wide bridge view into a medium shot of the central console; a sleek white screen materializes, displaying Granola\u2019s minimalist UI with sidebar and editor, while crew scramble.\n4-8s: Close\u2011up of the UI auto\u2011typing a transcript of shouted commands; a bold summary banner flashes \"Stabilize warp core, engage shields\". the science officer glances up, eyes widen.\n8-11s: the captain, now upright, looks at the console and says \"Three meetings, back to back, and I didn't write a single note. Granola wrote them all.\" Crew collectively exhales in relief.\n11-12s: A translucent overlay appears over the console reading \"The captain's secret weapon? Not a phaser\u2014it's Granola.\" \nSound: Bridge alarm beeps, clattering consoles, rising orchestral tension resolving with a soft digital chime as the summary appears.",
+    "reason": "Concept 0 combines chaotic Star Trek action with a surprising tech rescue, clearly showcases Granola\u2019s UI, is doable for an image\u2011to\u2011video model, and ends with a visual punchline that feels specific to the scene."
   },
   "chosen_take": "take-02",
   "takes": [
     {
       "take": "take-01",
-      "overall": 7
+      "overall": 6.8
     },
     {
       "take": "take-02",
-      "overall": 9
+      "overall": 7.8
     }
   ],
-  "llm_calls": 6
+  "llm_calls": 8
 }

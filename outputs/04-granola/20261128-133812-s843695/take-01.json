@@ -1,0 +1,36 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a22261-9ffa-7870-9603-cceff19c0bc3",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/3.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/inputs/product.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: Medium two\u2011shot of the medical officer (arms crossed, skeptical) and the science officer (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows the medical officer\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The medical officer looks at the science officer, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears.",
+    "duration": 12,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab448f3/wJbr4he4ECfhff9jO21WK_3.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab448f3/WDbm9bt4wgYg3KGZ5xpJM_product.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Medium two\u2011shot of the medical officer (arms crossed, skeptical) and the science officer (gazing at an empty bridge console). Ambient bridge hum.\n4-8s: A sleek tablet slides onto the console; its screen lights up with Granola\u2019s clean split\u2011view UI \u2013 left pane shows the medical officer\u2019s handwritten notes, right pane auto\u2011generates a summary.\n8-12s: The summary flashes, \"Sarcasm level: 92%. Recommend coffee.\" The medical officer looks at the science officer, then at the camera and says, \"Finally, my sarcasm just got a performance review.\"\nSound: subtle bridge ambience, soft beeps, gentle chime when the summary appears.",
+    "duration": 12,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "aspect_ratio": "9:16",
+    "seed": 2028760959
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab448f6/kse5ajN--OR45NgmQVNuT_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-133812-s843695/take-01.mp4",
+    "seed": 2028760959,
+    "expanded_prompt": "subject_definitions:\n<Picture 1> is the reference image showing the clean digital notepad software UI with a split-view layout.\n<Subject 1> is the medical officer (S1) in the light blue uniform from the opening frame.\n<Subject 2> is the science officer standing beside the console from the opening frame.\n<Subject 3> is the sleek tablet device displaying the software interface adapted from <Picture 1>.\n\nsummary:\n[keyframe completion + reference generation] The video begins directly on the opening frame aboard the vintage bridge set with <Subject 1> and <Subject 2>, transitioning to a console interaction with <Subject 3> displaying the UI of <Picture 1> before <Subject 1> (S1) delivers a dry remark.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2], [Shot 3]): attribute_transfer - UI design, clean typography, and split-pane layout applied to <Subject 3>.\n<Subject 1> (appears in [Shot 1], [Shot 3]): fully_preserved - facial features, posture, and uniform preserved from the opening frame.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - physical traits and costume preserved from the opening frame.\n<Subject 3> (appears in [Shot 2], [Shot 3]): attribute_transfer - tablet device adopting the interface styling of <Picture 1>.\n\ndetailed_description:\nThe video maintains a 1960s technicolor sci-fi aesthetic with visible film grain, matte metallic sets, and saturated studio lighting matching the opening frame.\n\n[Shot 1] The video opens on the exact opening frame in a static medium two-shot. <Subject 1> (S1) stands skeptically with folded arms, while <Subject 2> observes the console. Subtle warm bridge lighting catches their uniforms amid an idling background hum.\n\n[Shot 2] At 00:04.000, the shot cuts to an over-the-shoulder close-up tilting down toward the console at medium speed. <Subject 3> slides smoothly across the metal desk into view. Its screen wakes up, presenting the clean split-screen UI from <Picture 1>, with handwritten notes filling the left pane while the right pane auto-generates text.\n\n[Shot 3] At 00:08.000, the camera cuts to a medium shot pushing in slowly on <Subject 1> (S1). On <Subject 3>, the summary field updates to show \"Sarcasm level: 92%. Recommend coffee.\" with an alert ping. <Subject 1> deadpans a glance toward <Subject 2>, turns squarely to the lens, and speaks: <d>[English] Finally, my sarcasm just got a performance review.</d>\n\noverall_soundscape:\nContinuous low-frequency starship engine hum layered with rhythmic electronic chirps, the tactile slide of hardware on metal, and a crisp UI completion chime.\n\nnon_diegetic_music:\nN/A"
+  },
+  "est_cost_usd": 0.6,
+  "seconds": 39.1
+}

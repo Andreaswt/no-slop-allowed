@@ -1,15 +1,15 @@
 {
   "brief": "briefs/examples/minor-figures-with-photo",
-  "run_id": "20261128-122231-s963137",
-  "run_seed": 963137,
-  "output_video": "outputs/minor-figures-with-photo/20261128-122231-s963137/final.mp4",
-  "started_at": "2026-11-28T12:22:31Z",
-  "finished_at": "2026-11-28T12:23:16Z",
+  "run_id": "20261128-133616-s180343",
+  "run_seed": 180343,
+  "output_video": "outputs/minor-figures-with-photo/20261128-133616-s180343/final.mp4",
+  "started_at": "2026-11-28T13:36:16Z",
+  "finished_at": "2026-11-28T13:38:01Z",
   "steps": [
     {
       "id": "product_reference-1",
       "name": "product_reference",
-      "model": "qwen/qwen3.8-27b",
+      "model": "google/gemini-3-flash-preview",
       "inputs": {
         "images": [
           "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/minor-figures-with-photo/product.png"
@@ -23,9 +23,9 @@
       },
       "tool_calls": [],
       "outputs": {
-        "description": "The packaging features a minimalist aesthetic, including a 1-litre off-white cardboard carton with a white screw cap and a smaller 200ml matte brown can with silver metallic rims. Both items display the 'Minor Figures' name in a bold black serif font, with the carton additionally featuring a simple black line-art illustration of a person wearing sunglasses."
+        "description": "A tall, off-white matte carton of Barista Oat M*lk featuring a minimalist black line-art illustration of a person in sunglasses, paired with a slim, matte brown aluminum can of Nitro Cold Brew with bold black serif typography."
       },
-      "duration_ms": 1105
+      "duration_ms": 2564
     },
     {
       "id": "plan_concepts-2",
@@ -36,43 +36,43 @@
         "temperature": 1.0,
         "angles": [
           "fish out of water: the product is wildly out of place in this era and nobody questions it",
-          "ridiculous ritual: the characters handle the product with ceremonial reverence"
+          "heroic slow-motion moment: the product saves the day like a blockbuster climax"
         ]
       },
       "prompt": {
-        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
-        "user": "BRIEF\n# Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nPRODUCT LOOK\nThe packaging features a minimalist aesthetic, including a 1-litre off-white cardboard carton with a white screw cap and a smaller 200ml matte brown can with silver metallic rims. Both items display the 'Minor Figures' name in a bold black serif font, with the carton additionally featuring a simple black line-art illustration of a person wearing sunglasses.\n\nAVAILABLE MOVIE FRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action. Product slot: an object that slides across the floor toward Kirk or sits on the empty helm console; the one thing that stays calm while everything shakes.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites. Product slot: the item rests on the console between them or in Spock's hand while McCoy eyes it doubtfully. Good for a \"debate\" or comparison beat.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward. Product slot: swap the product onto the counter by the coffee maker or into the man's hands as he offers it. The scene already contains real product placement, so this is the most natural fit.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- fish out of water: the product is wildly out of place in this era and nobody questions it\n- ridiculous ritual: the characters handle the product with ceremonial reverence\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
+        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- The product is a physical object in the scene that characters touch and use. Software runs on a device a character\n  holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nSkip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product\nsliding, rolling or dropping into frame).\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
+        "user": "BRIEF\n# Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nPRODUCT LOOK\nA tall, off-white matte carton of Barista Oat M*lk featuring a minimalist black line-art illustration of a person in sunglasses, paired with a slim, matte brown aluminum can of Nitro Cold Brew with bold black serif typography.\n\nAVAILABLE MOVIE FRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- fish out of water: the product is wildly out of place in this era and nobody questions it\n- heroic slow-motion moment: the product saves the day like a blockbuster climax\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
       },
       "tool_calls": [],
       "outputs": {
         "concepts": [
           {
             "scene_id": "startrek/1",
-            "title": "Calm in the Chaos",
-            "logline": "When the bridge is shaking, a carton of oat milk rolls in like a Zen master and the captain finally gets his coffee fix.",
-            "why_it_works": "The product stays perfectly still while everything else tumbles, visually showing how Minor Figures brings a moment of calm to a crisis without breaking the original slapstick tone.",
+            "title": "Oat Milk Calm in Chaos",
+            "logline": "During a bridge emergency, a crew member whips out a Barista Oat Milk carton, and the whole crisis cools down with a sip.",
+            "why_it_works": "The absurdity of a dairy\u2011free carton solving a starship crisis flips the slapstick mood, making the product the unexpected peace\u2011keeper.",
             "duration": 12,
-            "script": "0-4s: The bridge rattles, red rails wobble, the man in the gold shirt lies on the floor, the officer in blue braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain. 4-8s: The carton stops inches from the gold\u2011shirted man, he reaches out, lifts it, and takes a slow sip. The chaos around him pauses for a beat as the oat milk steadies him. 8-12s: He looks up, dead\u2011pan, and says, \"Now that's what I call steady\". The crew erupts back into panic, but the carton remains unmoved on the console. Sound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord."
+            "script": "0-4s: The bridge shudders; the gold\u2011shirt figure lies sprawled, the blue\u2011shirt officer braces, red\u2011shirted crew cling to railings. A crew member in a red uniform slides a locker open and pulls out the tall off\u2011white matte Barista Oat Milk carton (illustration of a person in sunglasses) and holds it up. 4-8s: Close\u2011up of the carton as the gold\u2011shirt figure grabs it, tilts, and pours a splash into his mouth; the ship\u2019s alarm beeps slow down. Medium shot shows the blue\u2011shirt officer taking a swig, eyes widening. 8-12s: The crew collectively relaxes, laughing. The gold\u2011shirt figure looks at the camera and says, \"I guess the universe runs on oat.\" Sound: bridge alarm fading to a soft hum, subtle clink of glass, retro synth underscore."
           },
           {
-            "scene_id": "startrek/3",
-            "title": "Logical Drink",
-            "logline": "Spock offers a can of nitro brew as evidence in a heated debate with the skeptical doctor.",
-            "why_it_works": "The product becomes the literal point of contention, turning a philosophical spat into a visual gag that highlights the drink\u2019s bold, unexpected presence.",
+            "scene_id": "startrek/1",
+            "title": "Nitro Boost Save",
+            "logline": "A slim Nitro Cold Brew can is hurled into the console, its caffeine burst powering the ship out of danger in dramatic slow\u2011motion.",
+            "why_it_works": "Turning a caffeine can into a literal power source creates a heroic, over\u2011the\u2011top climax that visualizes the product\u2019s energizing promise.",
             "duration": 13,
-            "script": "0-4s: The man in the blue uniform and the man in the red coat stand at a blinking console, arms crossed, eyes locked. The matte brown can with silver rim sits in the middle of the console. 4-8s: The man in blue picks up the can, tilts it, and the nitro cold brew sprays a tiny plume of foam. The man in red raises an eyebrow, eyes the can skeptically. 8-12s: He mutters, \"I still don't see the logic in that\", while the man in blue calmly replies, \"It's the only thing that stays cool under pressure\". The camera closes on the can as a soft fizz echo fills the bridge. Sound: Low hum of starship engines, occasional console beeps, and a crisp fizz of nitro brew."
+            "script": "0-4s: The bridge is in turmoil; consoles flash red, the gold\u2011shirt figure flails. The blue\u2011shirt officer spots a matte brown aluminum Nitro Cold Brew can on a console shelf and flicks it toward the main control panel. 4-8s: Slow\u2011motion close\u2011up of the can spinning, the sleek black serif label glinting, then landing with a soft thunk. A bright surge of energy ripples across the console, lights stabilizing. 8-13s: The ship steadies; the crew exhales. The blue\u2011shirt officer looks at the can, smirks, and says, \"Now that's what I call a boost.\" Sound: dramatic orchestral swell, metallic clang of the can, low\u2011frequency ship thruster hum resolving into calm."
           },
           {
             "scene_id": "startrek/4",
-            "title": "Office Ritual",
-            "logline": "In a drab 80s office, the crew treats a Minor Figures oat\u2011milk carton like a sacred artifact before the daily coffee grind.",
-            "why_it_works": "Fish\u2011out\u2011of\u2011water humor: futuristic characters perform a solemn ritual with a mundane modern product, emphasizing its everyday appeal while staying true to the scene\u2019s awkward vibe.",
-            "duration": 14,
-            "script": "0-4s: Wood\u2011panelled office, venetian blinds half\u2011closed. The man in a brown suede jacket sits at a cluttered desk, the man in orange overalls stands with hands behind his back, and a man in a beige sweater faces away, holding a coffee mug. The off\u2011white carton with a black line\u2011art sunglasses figure sits beside the old coffee maker. 4-8s: The man in orange steps forward, lifts the carton reverently, unscrews the white cap, and pours a stream of oat milk into the mug, the steam swirling like a ceremonial offering. 8-12s: The man in brown suedes watches, then whispers, \"Now that's a proper brew\", while the man in beige turns, puzzled, as the oat\u2011milk splash lands perfectly. 12-14s: He shrugs, takes a sip, and smiles dead\u2011pan. Sound: Hum of fluorescent lights, low office chatter, the gentle pour of milk, and a faint, upbeat 80s synth chime."
+            "title": "Office Oat Surprise",
+            "logline": "In a 1980s office, a Barista Oat Milk carton appears on the coffee maker, turning a stale break room into a trendy caffeine haven.",
+            "why_it_works": "Placing a modern plant\u2011based drink in a dated office creates a fish\u2011out\u2011of\u2011water visual joke while highlighting the product\u2019s everyday convenience.",
+            "duration": 11,
+            "script": "0-4s: The wood\u2011panelled office hums; the man in a beige sweater faces away, speaking. The coffee maker gurgles, the water cooler drips. The brown\u2011suede\u2011jacket figure reaches for a coffee mug, but the top drawer of the desk opens to reveal the tall off\u2011white Barista Oat Milk carton. 4-8s: Close\u2011up of the carton being poured into the mug, creating a creamy swirl. The beige\u2011sweater figure turns, eyes widening, while the other two glance curiously. 8-11s: Everyone raises their mugs in a toast. The beige\u2011sweater figure deadpans, \"Finally, something not from the 70s.\" Sound: soft office chatter, coffee machine hiss, faint 80s synth pop riff."
           }
         ]
       },
-      "duration_ms": 2829
+      "duration_ms": 21134
     },
     {
       "id": "plan_director-3",
@@ -84,107 +84,155 @@
       },
       "prompt": {
         "system": "You are the creative director. Pick the concept that will make the best video and polish it\ninto the final prompt for the video model. Judge on: (1) fun and surprise, (2) product clearly shown and true to the\nbrief, (3) feasibility for an image-to-video model (simple clear actions that start from the given frame,\nno crowds doing complex choreography, no readable text required), (4) a clean story with a punchline.\nScore every concept 1-10 on those, pick the best, then make its joke sharper: cut anything that sounds like\nadvertising copy and keep the product clearly shown. Brainstorm 5 alternative final lines (in character, specific to\nwhat just happened on screen, surprising, short) and use the funniest one; a line that could appear in any ad for\nany product is a failure.\nKeep the timed-beat format, quoted dialogue and the closing \"Sound:\" line. People are described by appearance only\n(no actor or character names) and there is no voice-over.",
-        "user": "BRIEF\n# Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nPRODUCT LOOK\nThe packaging features a minimalist aesthetic, including a 1-litre off-white cardboard carton with a white screw cap and a smaller 200ml matte brown can with silver metallic rims. Both items display the 'Minor Figures' name in a bold black serif font, with the carton additionally featuring a simple black line-art illustration of a person wearing sunglasses.\n\nFRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action. Product slot: an object that slides across the floor toward Kirk or sits on the empty helm console; the one thing that stays calm while everything shakes.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites. Product slot: the item rests on the console between them or in Spock's hand while McCoy eyes it doubtfully. Good for a \"debate\" or comparison beat.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward. Product slot: swap the product onto the counter by the coffee maker or into the man's hands as he offers it. The scene already contains real product placement, so this is the most natural fit.\n\nCONCEPTS\n[0] Calm in the Chaos (startrek/1, 12s)\nWhen the bridge is shaking, a carton of oat milk rolls in like a Zen master and the captain finally gets his coffee fix.\n0-4s: The bridge rattles, red rails wobble, the man in the gold shirt lies on the floor, the officer in blue braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain. 4-8s: The carton stops inches from the gold\u2011shirted man, he reaches out, lifts it, and takes a slow sip. The chaos around him pauses for a beat as the oat milk steadies him. 8-12s: He looks up, dead\u2011pan, and says, \"Now that's what I call steady\". The crew erupts back into panic, but the carton remains unmoved on the console. Sound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord.\n\n[1] Logical Drink (startrek/3, 13s)\nSpock offers a can of nitro brew as evidence in a heated debate with the skeptical doctor.\n0-4s: The man in the blue uniform and the man in the red coat stand at a blinking console, arms crossed, eyes locked. The matte brown can with silver rim sits in the middle of the console. 4-8s: The man in blue picks up the can, tilts it, and the nitro cold brew sprays a tiny plume of foam. The man in red raises an eyebrow, eyes the can skeptically. 8-12s: He mutters, \"I still don't see the logic in that\", while the man in blue calmly replies, \"It's the only thing that stays cool under pressure\". The camera closes on the can as a soft fizz echo fills the bridge. Sound: Low hum of starship engines, occasional console beeps, and a crisp fizz of nitro brew.\n\n[2] Office Ritual (startrek/4, 14s)\nIn a drab 80s office, the crew treats a Minor Figures oat\u2011milk carton like a sacred artifact before the daily coffee grind.\n0-4s: Wood\u2011panelled office, venetian blinds half\u2011closed. The man in a brown suede jacket sits at a cluttered desk, the man in orange overalls stands with hands behind his back, and a man in a beige sweater faces away, holding a coffee mug. The off\u2011white carton with a black line\u2011art sunglasses figure sits beside the old coffee maker. 4-8s: The man in orange steps forward, lifts the carton reverently, unscrews the white cap, and pours a stream of oat milk into the mug, the steam swirling like a ceremonial offering. 8-12s: The man in brown suedes watches, then whispers, \"Now that's a proper brew\", while the man in beige turns, puzzled, as the oat\u2011milk splash lands perfectly. 12-14s: He shrugs, takes a sip, and smiles dead\u2011pan. Sound: Hum of fluorescent lights, low office chatter, the gentle pour of milk, and a faint, upbeat 80s synth chime.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
+        "user": "BRIEF\n# Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nPRODUCT LOOK\nA tall, off-white matte carton of Barista Oat M*lk featuring a minimalist black line-art illustration of a person in sunglasses, paired with a slim, matte brown aluminum can of Nitro Cold Brew with bold black serif typography.\n\nFRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The original frame sits in the middle of a taller canvas with extra set above and below, so open on the wide view and push the camera in toward the action; favour medium shots and close-ups that fill a phone screen.\n\nCONCEPTS\n[0] Oat Milk Calm in Chaos (startrek/1, 12s)\nDuring a bridge emergency, a crew member whips out a Barista Oat Milk carton, and the whole crisis cools down with a sip.\n0-4s: The bridge shudders; the gold\u2011shirt figure lies sprawled, the blue\u2011shirt officer braces, red\u2011shirted crew cling to railings. A crew member in a red uniform slides a locker open and pulls out the tall off\u2011white matte Barista Oat Milk carton (illustration of a person in sunglasses) and holds it up. 4-8s: Close\u2011up of the carton as the gold\u2011shirt figure grabs it, tilts, and pours a splash into his mouth; the ship\u2019s alarm beeps slow down. Medium shot shows the blue\u2011shirt officer taking a swig, eyes widening. 8-12s: The crew collectively relaxes, laughing. The gold\u2011shirt figure looks at the camera and says, \"I guess the universe runs on oat.\" Sound: bridge alarm fading to a soft hum, subtle clink of glass, retro synth underscore.\n\n[1] Nitro Boost Save (startrek/1, 13s)\nA slim Nitro Cold Brew can is hurled into the console, its caffeine burst powering the ship out of danger in dramatic slow\u2011motion.\n0-4s: The bridge is in turmoil; consoles flash red, the gold\u2011shirt figure flails. The blue\u2011shirt officer spots a matte brown aluminum Nitro Cold Brew can on a console shelf and flicks it toward the main control panel. 4-8s: Slow\u2011motion close\u2011up of the can spinning, the sleek black serif label glinting, then landing with a soft thunk. A bright surge of energy ripples across the console, lights stabilizing. 8-13s: The ship steadies; the crew exhales. The blue\u2011shirt officer looks at the can, smirks, and says, \"Now that's what I call a boost.\" Sound: dramatic orchestral swell, metallic clang of the can, low\u2011frequency ship thruster hum resolving into calm.\n\n[2] Office Oat Surprise (startrek/4, 11s)\nIn a 1980s office, a Barista Oat Milk carton appears on the coffee maker, turning a stale break room into a trendy caffeine haven.\n0-4s: The wood\u2011panelled office hums; the man in a beige sweater faces away, speaking. The coffee maker gurgles, the water cooler drips. The brown\u2011suede\u2011jacket figure reaches for a coffee mug, but the top drawer of the desk opens to reveal the tall off\u2011white Barista Oat Milk carton. 4-8s: Close\u2011up of the carton being poured into the mug, creating a creamy swirl. The beige\u2011sweater figure turns, eyes widening, while the other two glance curiously. 8-11s: Everyone raises their mugs in a toast. The beige\u2011sweater figure deadpans, \"Finally, something not from the 70s.\" Sound: soft office chatter, coffee machine hiss, faint 80s synth pop riff.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
       },
       "tool_calls": [],
       "outputs": {
         "scores": [
           8,
           7,
-          7
+          9
         ],
-        "chosen": 0,
-        "reason": "Concept 0 delivers the strongest visual surprise (a calm carton rolling through a chaotic bridge), showcases the oat\u2011milk carton clearly, uses simple actions that an image\u2011to\u2011video model can render, and has a clean story that ends with a punchy, character\u2011specific line. The joke can be sharpened for more impact while keeping the product front\u2011and\u2011center.",
+        "chosen": 2,
+        "reason": "Concept 2 uses a simple, office\u2011setting action that\u2019s easy for an image\u2011to\u2011video model: a drawer opens, a carton appears, it\u2019s poured into a mug, and the characters react. The surprise of oat milk showing up in a bland 80s break room is fun, the product is front\u2011and\u2011center, and the story ends with a clear, character\u2011driven punchline. It fits the vertical TikTok format and stays within the 10\u201115\u202fs window.",
         "punchline_options": [
-          "Finally, something that doesn't wobble.",
-          "Steady as the stars.",
-          "Now that's a steady pour.",
-          "At last, a drink that holds its own.",
-          "Oat milk: the only thing calm in this storm."
+          "Well, that\u2019s a milk upgrade.",
+          "Guess the break room finally got its act together.",
+          "Who knew oat could beat the coffee machine?",
+          "Now that\u2019s a latte with attitude.",
+          "Looks like someone\u2019s finally on the right side of the milk aisle."
         ],
-        "duration": 12,
-        "prompt": "0-4s: The bridge rattles, red rails wobble, Kirk (gold shirt) lies on the floor, Spock (blue) braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain.\n4-8s: The carton stops inches from Kirk; he reaches, lifts it, and takes a slow sip of his coffee. The surrounding chaos pauses for a beat as the oat milk steadies him.\n8-12s: He looks up, dead\u2011pan, and says, \"Finally, something that doesn't wobble.\" The crew erupts back into panic, but the carton remains unmoved on the console.\nSound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord."
+        "duration": 11,
+        "prompt": "0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to a scientist in a brown suede jacket and an engineer standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast.\nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline."
       },
-      "duration_ms": 2919
+      "duration_ms": 6525
+    },
+    {
+      "id": "qa-4",
+      "name": "qa",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.1
+      },
+      "prompt": {
+        "system": "You check prompts for a video model against rules and fix violations with minimal edits, keeping everything else word for word. Reply as JSON.",
+        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; at most two short quoted lines, spoken by on-screen characters.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to Dr. McCoy in a brown suede jacket and Scotty standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast. \nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "violations": [
+          "Improper use of proper names (Dr. McCoy, Scotty)"
+        ],
+        "prompt": "0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to a scientist in a brown suede jacket and an engineer standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast.\nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline."
+      },
+      "duration_ms": 2242
+    },
+    {
+      "id": "vertical_frame",
+      "name": "vertical_frame",
+      "model": "bria/fibo-edit-1.5/expand",
+      "prompt": null,
+      "inputs": {
+        "frame": "movies/startrek/4.png"
+      },
+      "tool_calls": [
+        {
+          "tool": "fal.subscribe",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab448e5/qAoPv-3aU9wuq2Wl3GTz2_4.png",
+            "aspect_ratio": "9:16"
+          },
+          "result": {
+            "image_url": "https://v3b.fal.media/files/b/0ab448e6/IRVcdQReNHaMXgx2TH5Tu_293652d837bb4252a4689b48f95a9437.png"
+          }
+        }
+      ],
+      "outputs": {
+        "image": "movies/startrek/vertical/4.png",
+        "est_cost_usd": 0.04
+      }
     },
     {
       "id": "take-01",
       "name": "render",
       "model": "minimax/h3-max/reference-to-video",
       "inputs": {
-        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/vertical/4.png",
         "products": [
           "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/minor-figures-with-photo/product.png"
         ],
         "audio": null,
-        "prompt": "0-4s: The bridge rattles, red rails wobble, Kirk (gold shirt) lies on the floor, Spock (blue) braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain.\n4-8s: The carton stops inches from Kirk; he reaches, lifts it, and takes a slow sip of his coffee. The surrounding chaos pauses for a beat as the oat milk steadies him.\n8-12s: He looks up, dead\u2011pan, and says, \"Finally, something that doesn't wobble.\" The crew erupts back into panic, but the carton remains unmoved on the console.\nSound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord.",
-        "duration": 12,
+        "prompt": "0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to a scientist in a brown suede jacket and an engineer standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast.\nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline.",
+        "duration": 11,
         "resolution": "480P"
       },
-      "prompt": "0-4s: The bridge rattles, red rails wobble, Kirk (gold shirt) lies on the floor, Spock (blue) braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain.\n4-8s: The carton stops inches from Kirk; he reaches, lifts it, and takes a slow sip of his coffee. The surrounding chaos pauses for a beat as the oat milk steadies him.\n8-12s: He looks up, dead\u2011pan, and says, \"Finally, something that doesn't wobble.\" The crew erupts back into panic, but the carton remains unmoved on the console.\nSound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord.",
+      "prompt": "0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to a scientist in a brown suede jacket and an engineer standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast.\nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline.",
       "tool_calls": [
         {
           "tool": "fal.submit",
           "arguments": {
-            "image_url": "https://v3b.fal.media/files/b/0ab44727/RDeERMFfbkYRYPAAg_cxp_1.png",
+            "image_url": "https://v3b.fal.media/files/b/0ab448e7/iOo3nhDtGqTLRZ6Bv3BxP_4.png",
             "reference_image_urls": [
-              "https://v3b.fal.media/files/b/0ab44728/xfUHyNRDOu56wLNDQ3EYF_product.png"
+              "https://v3b.fal.media/files/b/0ab448e7/jXZpx034l6T1sCjIV8R-2_product.png"
             ],
-            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: The bridge rattles, red rails wobble, Kirk (gold shirt) lies on the floor, Spock (blue) braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain.\n4-8s: The carton stops inches from Kirk; he reaches, lifts it, and takes a slow sip of his coffee. The surrounding chaos pauses for a beat as the oat milk steadies him.\n8-12s: He looks up, dead\u2011pan, and says, \"Finally, something that doesn't wobble.\" The crew erupts back into panic, but the carton remains unmoved on the console.\nSound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord.",
-            "duration": 12,
+            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to a scientist in a brown suede jacket and an engineer standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast.\nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline.",
+            "duration": 11,
             "resolution": "480P",
             "prompt_expansion_mode": "quality",
-            "seed": 116476750
+            "aspect_ratio": "9:16",
+            "seed": 401203581
           },
           "result": {
-            "video_url": "https://v3b.fal.media/files/b/0ab44729/9OrSwPHJiOKtmKwib9Tw9_minimax-h3.mp4",
-            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/minor-figures-with-photo/20261128-122231-s963137/take-01.mp4",
-            "seed": 116476750,
-            "expanded_prompt": "subject_definitions:\n<Subject 1> is the 1-litre off-white Minor Figures Barista Oat M*lk carton with a white screw cap and black line-art illustration from <Picture 1>.\n<Subject 2> is the captain in the gold tunic lying on the bridge floor from the opening frame.\n<Subject 3> is the science officer in the blue tunic bracing the command chair from the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video continues from the opening frame of a retro sci-fi bridge in crisis, where <Subject 1> slides across the deck to <Subject 2>, who takes a sip and delivers a deadpan remark amidst the renewed chaos.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - <Subject 1> maintains its exact packaging, typography, and illustration.\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Identical branding, cap, and proportions as seen in <Picture 1>.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Retains appearance, hair, and gold tunic from the opening frame.\n<Subject 3> (appears in [Shot 1], [Shot 3]): fully_preserved - Retains appearance, blue tunic, and position from the opening frame.\n\ndetailed_description:\nThe video features 1960s technicolor television aesthetics with vintage film grain, high saturation, and theatrical lighting.\n\n[Shot 1] The video opens on the exact first frame. The starship bridge shakes violently, causing red railings to vibrate as <Subject 3> braces against the command chair. On the metal floor, <Subject 1> glides smoothly across the deck toward the fallen <Subject 2>, stopping inches from his hand. The camera performs a slow Push In with small amplitude.\n\n[Shot 2] At 00:04.000, the shot cuts to a medium angle of <Subject 2> (S1) on the floor. The bridge tremors briefly subside. <Subject 2> reaches over, picks up <Subject 1>, and takes a deliberate, tranquil sip. The camera maintains a Static Shot.\n\n[Shot 3] At 00:08.000, the shot cuts to a wider view of the bridge. <Subject 2> sets <Subject 1> onto the central console, stares ahead deadpan, and delivers his line: <d>[English] Finally, something that doesn't wobble.</d> The set immediately erupts back into violent shaking with crew members tumbling, while <Subject 1> rests perfectly still on the console. The camera executes a slow Zoom Out with small amplitude.\n\noverall_soundscape:\nDeep rumble of vintage sci-fi engines, pulsing red alert klaxons, and bridge metal groaning, punctuated by a gentle hiss of escaping steam during the calm moment.\n\nnon_diegetic_music:\nA brief, warm analog synthesizer chord enters softly around four seconds and fades as the klaxons resume."
+            "video_url": "https://v3b.fal.media/files/b/0ab448ea/GOtKR7Vvwof5EH8OHCM89_minimax-h3.mp4",
+            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/minor-figures-with-photo/20261128-133616-s180343/take-01.mp4",
+            "seed": 401203581,
+            "expanded_prompt": "subject_definitions:\n<Subject 1> is the Minor Figures Barista Oat M*lk carton from <Picture 1>, an off-white matte carton featuring the black minimalist sunglasses line art.\n<Subject 2> is the man in the beige sweater from the opening frame, acting as speaker (S1).\n<Subject 3> is the scientist in the brown jacket seated on the desk from the opening frame.\n<Subject 4> is the engineer in the red-brown jacket standing on the right from the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video opens on the exact opening frame in a vintage 1980s office, pushing toward the desk where <Subject 1> from <Picture 1> is poured into coffee before <Subject 2> delivers a deadpan line to the camera.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2]): fully_preserved - <Subject 1> replicates the oat milk carton design from the image.\n<Subject 1> (appears in [Shot 2]): fully_preserved - preserves the exact label, text, and artwork from <Picture 1>.\n<Subject 2> (appears in [Shot 1], [Shot 3]): fully_preserved - retains the clothing, hair, and build from the opening frame.\n<Subject 3> (appears in [Shot 1], [Shot 3]): fully_preserved - maintains the posture, suede jacket, and likeness from the opening frame.\n<Subject 4> (appears in [Shot 1], [Shot 3]): fully_preserved - retains the jacket, posture, and appearance from the opening frame.\n\ndetailed_description:\nThe scene features authentic 1980s film grain, warm fluorescent interior lighting, and retro office styling.\n\n[Shot 1] Starting precisely from the opening frame, <Subject 2> stands with his back to the camera conversing with <Subject 3> and <Subject 4> across the cluttered desk. The camera executes a Push In at slow speed toward the desk surface as the background office hums.\n\n[Shot 2] At 00:04.000, the shot cuts to a close-up of a metal desk drawer sliding open. A hand reaches in and retrieves <Subject 1> (<Picture 1>), tilting it to pour creamy oat milk into a ceramic mug of dark coffee. The liquid swirls smoothly while the nearby coffee maker releases an exaggerated hiss.\n\n[Shot 3] At 00:08.000, the shot cuts to a medium shot of <Subject 2> (S1), <Subject 3>, and <Subject 4>. <Subject 2> turns his head toward the camera, eyes the mug, and delivers deadpan: <d>[English] Guess the break room finally got its act together.</d> The camera remains static as <Subject 3> and <Subject 4> raise their mugs in a tentative toast.\n\noverall_soundscape:\nAmbient room tone with fluorescent hum, low background murmur, sliding drawer squeaks, liquid pouring, and an emphatic drip-machine steam hiss.\n\nnon_diegetic_music:\nA subtle 1980s analog synth melody that swells gently and punctuates the punchline with an upbeat, bright synthesizer chord."
           }
         }
       ],
       "outputs": {
         "video": "take-01.mp4",
-        "est_cost_usd": 0.6
+        "est_cost_usd": 0.55
       },
-      "duration_ms": 29200
+      "duration_ms": 43400
     },
     {
-      "id": "judge-4",
+      "id": "judge-5",
       "name": "judge",
-      "model": "qwen/qwen3.8-27b",
+      "model": "google/gemini-3-flash-preview",
       "inputs": {
         "images": [
-          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/minor-figures-with-photo/20261128-122231-s963137/take-01.sheet.jpg",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/minor-figures-with-photo/20261128-133616-s180343/take-01.sheet.jpg",
           "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/minor-figures-with-photo/product.png"
         ],
         "temperature": 0.2,
         "take": "take-01",
-        "transcript": "Finally, something that doesn't wobble."
+        "transcript": "I guess the break room finally got its act together."
       },
       "prompt": {
-        "system": "You review a generated ad clip from a frame contact sheet (frames in time order, left to right,\ntop to bottom) and the transcript of its audio. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
-        "user": "Intended script:\n0-4s: The bridge rattles, red rails wobble, Kirk (gold shirt) lies on the floor, Spock (blue) braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain.\n4-8s: The carton stops inches from Kirk; he reaches, lifts it, and takes a slow sip of his coffee. The surrounding chaos pauses for a beat as the oat milk steadies him.\n8-12s: He looks up, dead\u2011pan, and says, \"Finally, something that doesn't wobble.\" The crew erupts back into panic, but the carton remains unmoved on the console.\nSound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord.\n\nTranscript:\n[0, 12.3]: Finally, something that doesn't wobble.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
+        "system": "You review a generated ad clip from a frame contact sheet and the transcript of its audio. The\nsheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),\nso judge what happens, never the ordering. Cuts between wide shots and close-ups are intended. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
+        "user": "Intended script:\n0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to a scientist in a brown suede jacket and an engineer standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast.\nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline.\n\nTranscript:\n[0, 11.5]: I guess the break room finally got its act together.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
       },
       "tool_calls": [],
       "outputs": {
         "scores": {
-          "story": 7,
+          "story": 9,
           "product": 9,
           "fidelity": 8,
-          "fun": 9,
-          "dialogue": 10
+          "fun": 7,
+          "dialogue": 8
         },
-        "overall": 8,
-        "what_works": "The product integration is seamless and highly effective. The 'Minor Figures' carton is clearly visible, matches the reference perfectly, and is the focal point of the action. The visual gags\u2014Kirk calmly sipping oat milk while the bridge shakes and crew members panic\u2014are hilarious and perfectly capture the intended tone. The dialogue is delivered clearly and at the right moment. The fidelity to the original Star Trek aesthetic is excellent, with accurate costumes and set design.",
+        "overall": 8.2,
+        "what_works": "The narrative flow is excellent, following the script beats perfectly from the wide office shot to the close-up pour and the final toast. The product is highly recognizable, featuring the correct 'Minor Figures' branding and the iconic sunglasses illustration. The 1980s office aesthetic (wood paneling, beige tones, old tech) is very consistent.",
         "issues": [
-          "The 'sliding' motion of the carton in the first few seconds is a bit abrupt; it appears to teleport into position rather than slide smoothly across the floor.",
-          "In the final frames, the crew's reaction is a bit static; they are just standing there looking at him rather than 'erupting back into panic' as scripted."
+          "The text on the carton is slightly garbled/hallucinated in the close-up shots ('Minor Figures' is legible, but the subtext is messy).",
+          "The man in the beige sweater changes from having his back to the camera to facing the camera in the wide shots, though the character design remains consistent.",
+          "The 'Coke can' mentioned in the script appears more like a generic brown canister on the desk."
         ],
-        "fix": "Add a specific instruction for the carton to 'slide smoothly across the metal floor' to ensure a continuous motion rather than a jump cut. For the ending, prompt the crew to 'frantically run around the console' or 'gesture wildly' to better convey the return to chaos."
+        "fix": "Use a high-resolution image-to-video pass for the product close-up to ensure the 'Barista Oat M*lk' text is crisp and matches the reference exactly. Ensure the character in the beige sweater starts with his back to the camera in the first frame to match the 'push in' logic."
       },
-      "duration_ms": 8044
+      "duration_ms": 5298
     }
   ],
   "brief_media": {
@@ -193,21 +241,25 @@
     ],
     "audio": []
   },
-  "est_total_cost_usd": 0.6,
+  "est_total_cost_usd": 0.59,
+  "scenes_offered": [
+    "startrek/1",
+    "startrek/4"
+  ],
   "concept": {
-    "scene_id": "startrek/1",
-    "title": "Calm in the Chaos",
-    "logline": "When the bridge is shaking, a carton of oat milk rolls in like a Zen master and the captain finally gets his coffee fix.",
-    "duration": 12,
-    "prompt": "0-4s: The bridge rattles, red rails wobble, Kirk (gold shirt) lies on the floor, Spock (blue) braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain.\n4-8s: The carton stops inches from Kirk; he reaches, lifts it, and takes a slow sip of his coffee. The surrounding chaos pauses for a beat as the oat milk steadies him.\n8-12s: He looks up, dead\u2011pan, and says, \"Finally, something that doesn't wobble.\" The crew erupts back into panic, but the carton remains unmoved on the console.\nSound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord.",
-    "reason": "Concept 0 delivers the strongest visual surprise (a calm carton rolling through a chaotic bridge), showcases the oat\u2011milk carton clearly, uses simple actions that an image\u2011to\u2011video model can render, and has a clean story that ends with a punchy, character\u2011specific line. The joke can be sharpened for more impact while keeping the product front\u2011and\u2011center."
+    "scene_id": "startrek/4",
+    "title": "Office Oat Surprise",
+    "logline": "In a 1980s office, a Barista Oat Milk carton appears on the coffee maker, turning a stale break room into a trendy caffeine haven.",
+    "duration": 11,
+    "prompt": "0-4s: Wide shot of a cluttered 1980s office \u2013 wood paneling, venetian blinds, a humming coffee maker, water cooler, and a Coke can on a shelf. A man in a beige sweater (back to camera) talks to a scientist in a brown suede jacket and an engineer standing nearby. The camera pushes in toward the desk.\n4-8s: Close\u2011up on the desk drawer as it slides open to reveal the tall off\u2011white matte Barista Oat Milk carton with the minimalist sunglasses illustration. A hand reaches in, lifts the carton, and tips it into a plain white mug on the desk. The oat milk swirls creamy into the mug; the coffee maker hisses louder as if impressed.\n8-11s: Medium shot of the three characters turning toward the mug. The beige\u2011sweater man eyes the mug, deadpans to the camera, \"Guess the break room finally got its act together.\" The others raise their mugs in a tentative toast.\nSound: low office chatter, coffee machine gurgle, faint 80s synth pop riff building to a brief, upbeat chord at the punchline.",
+    "reason": "Concept 2 uses a simple, office\u2011setting action that\u2019s easy for an image\u2011to\u2011video model: a drawer opens, a carton appears, it\u2019s poured into a mug, and the characters react. The surprise of oat milk showing up in a bland 80s break room is fun, the product is front\u2011and\u2011center, and the story ends with a clear, character\u2011driven punchline. It fits the vertical TikTok format and stays within the 10\u201115\u202fs window."
   },
   "chosen_take": "take-01",
   "takes": [
     {
       "take": "take-01",
-      "overall": 8
+      "overall": 8.2
     }
   ],
-  "llm_calls": 4
+  "llm_calls": 5
 }
