@@ -25,7 +25,7 @@ TEXT_MODEL = "openai/gpt-oss-120b"
 VISION_MODEL = "qwen/qwen3.8-27b"
 WHISPER_MODEL = "whisper-large-v3-turbo"
 
-FAL_CHAT = "https://fal.run/openrouter/router/openai/v1/chat/completions"
+FAL_CHAT_ENDPOINT = "openrouter/router/openai/v1/chat/completions"
 FALLBACK = {TEXT_MODEL: "openai/gpt-oss-120b", VISION_MODEL: "google/gemini-3-flash-preview"}
 
 CALLS: list[dict] = []
@@ -132,11 +132,12 @@ def chat_json(purpose: str, system: str, user: str, images: list[str | Path] | N
 
 
 def _fal_chat(body: dict) -> dict:
-    key = os.environ.get("FAL_KEY") or os.environ.get("FAL_API_KEY")
-    r = httpx.post(FAL_CHAT, json=body, timeout=180, headers={"Authorization": f"Key {key}"})
-    if r.status_code >= 400:
-        raise RuntimeError(f"fal chat {r.status_code}: {r.text[:500]}")
-    return r.json()
+    """OpenAI-style chat completion on fal, through fal's queue (the same route video renders use; the sync host
+    fal.run is not reachable from every network)."""
+    import fal_client
+
+    os.environ.setdefault("FAL_KEY", os.environ.get("FAL_API_KEY", ""))
+    return fal_client.subscribe(FAL_CHAT_ENDPOINT, arguments=body)
 
 
 def _fal_transcribe(audio_path: str | Path) -> dict:

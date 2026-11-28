@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Back to the Future",
+    "year": 1985,
+    "description": "Teenager Marty McFly is sent back to 1955 in Doc Brown's DeLorean time machine and must get his parents together."
+  },
+  {
+    "title": "Ghostbusters",
+    "year": 1984,
+    "description": "Three parapsychologists start a ghost-catching business in New York City, with proton packs and the Ecto-1."
+  },
+  {
+    "title": "E.T. the Extra-Terrestrial",
+    "year": 1982,
+    "description": "A boy named Elliott befriends a stranded alien and helps him get home, hiding him from the government."
+  },
+  {
+    "title": "Jurassic Park",
+    "year": 1993,
+    "description": "Visitors to an island theme park of cloned dinosaurs fight to survive when the security systems fail."
+  },
+  {
+    "title": "Home Alone",
+    "year": 1990,
+    "description": "Eight-year-old Kevin is accidentally left behind at Christmas and defends the family house from two burglars."
+  },
+  {
+    "title": "The Goonies",
+    "year": 1985,
+    "description": "A group of kids follow a treasure map through booby-trapped caves to find a pirate's lost fortune."
+  },
+  {
+    "title": "Top Gun",
+    "year": 1986,
+    "description": "Hotshot naval aviator Maverick trains at the elite Top Gun fighter-pilot school."
+  },
+  {
+    "title": "Grease",
+    "year": 1978,
+    "description": "1950s high-school musical romance between greaser Danny and new girl Sandy."
+  },
+  {
+    "title": "Star Wars",
+    "year": 1977,
+    "description": "Farm boy Luke Skywalker joins a princess, a smuggler and two droids to fight the Galactic Empire."
+  },
+  {
+    "title": "Raiders of the Lost Ark",
+    "year": 1981,
+    "description": "Archaeologist Indiana Jones races the Nazis to find the Ark of the Covenant."
+  },
+  {
+    "title": "Ferris Bueller's Day Off",
+    "year": 1986,
+    "description": "A charismatic high-schooler skips school for a day of adventures in Chicago with his friends."
+  },
+  {
+    "title": "The Breakfast Club",
+    "year": 1985,
+    "description": "Five very different teenagers spend a Saturday detention together in the school library."
+  },
+  {
+    "title": "Jaws",
+    "year": 1975,
+    "description": "A police chief, a marine biologist and a shark hunter go after a great white terrorising a beach town."
+  },
+  {
+    "title": "The Karate Kid",
+    "year": 1984,
+    "description": "A bullied teenager learns karate and life lessons from handyman Mr. Miyagi."
+  },
+  {
+    "title": "Dirty Dancing",
+    "year": 1987,
+    "description": "At a 1960s Catskills holiday resort, Baby falls for the resort's dance instructor Johnny."
+  }
+]

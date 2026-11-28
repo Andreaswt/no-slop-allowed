@@ -111,31 +111,41 @@
   @keyframes dash { to { stroke-dashoffset: -32; } }
 
   /* ---------- slide 3: self-correction (pipeline + timeline) ---------- */
-  .f-strip { position: relative; display: flex; align-items: stretch; padding-top: 34px; }
-  .f-loop { position: absolute; left: 0; top: 0; width: 100%; height: 32px; overflow: visible; pointer-events: none; }
+  #s-fix { flex-direction: row; gap: 5vw; }
+  .fix-left { display: flex; flex-direction: column; align-items: flex-start; gap: 2.2vh; max-width: 470px; }
+  .fix-left h2 { text-align: left; }
+  .f-strip { position: relative; display: flex; flex-direction: column; align-items: stretch; padding-left: 38px; }
+  .f-loop { position: absolute; left: 0; top: 0; width: 38px; height: 100%; overflow: visible; pointer-events: none; }
   .f-loop path { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 5; transition: stroke .3s; }
   .f-loop.on path { stroke: var(--accent); animation: dash 1s linear infinite; }
   .f-loop text { fill: var(--muted); font-size: 11px; }
   .f-loop.on text { fill: var(--accent); }
-  .fnode { position: relative; width: 138px; display: flex; flex-direction: column; gap: 3px; padding: 11px 12px 12px; border: 1px solid var(--line);
+  .fnode { position: relative; width: 420px; display: grid; grid-template-columns: 26px auto 1fr; column-gap: 10px; row-gap: 2px; align-items: baseline;
+           padding: 8px 12px; border: 1px solid var(--line);
            border-radius: 12px; background: var(--panel); transition: all .25s; }
-  .fnode .ico { font-size: 20px; line-height: 1; }
-  .fnode .nm { font-weight: 700; font-size: 14.5px; margin-top: 4px; }
-  .fnode .tool { font: 10.5px ui-monospace, Menlo, monospace; color: var(--accent); }
-  .fnode .does { font-size: 11.5px; line-height: 1.3; color: var(--muted); margin-top: 3px; }
-  .fnode.live { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,181,71,.14); transform: translateY(-3px); }
+  .fnode .ico { font-size: 18px; line-height: 1; grid-row: span 2; align-self: center; }
+  .fnode .nm { font-weight: 700; font-size: 14.5px; }
+  .fnode .tool { font: 10.5px ui-monospace, Menlo, monospace; color: var(--accent); justify-self: end; }
+  .fnode .does { font-size: 11.5px; line-height: 1.3; color: var(--muted); grid-column: 2 / 4; }
+  .fnode.live { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,181,71,.14); transform: translateX(4px); }
   .fnode.watch { border-color: rgba(255,181,71,.5); }
   .fnode.hit { border-color: var(--bad); background: rgba(255,93,82,.08); }
   .fnode.ok { border-color: var(--good); background: rgba(95,224,138,.08); }
   .fnode .badge { position: absolute; top: -9px; right: -9px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; font-size: 11.5px; font-weight: 800;
                   display: grid; place-items: center; }
   .fnode.hit .badge { background: var(--bad); color: #fff; } .fnode.ok .badge { background: var(--good); color: #062; }
-  .fcon { width: 12px; height: 1px; background: var(--line); align-self: center; }
-  .f-status { height: 24px; margin-top: 16px; font-size: 15px; color: var(--muted); text-align: center; }
+  .fcon { width: 1px; height: 7px; background: var(--line); margin-left: 25px; }
+  .f-status { min-height: 24px; font-size: 15px; color: var(--muted); text-align: left; }
   .f-status b { color: var(--text); }
   .f-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .f-stage .frame { height: 36vh; aspect-ratio: 9/16; transition: border-color .4s; }
-  .f-stage .track { width: calc(36vh * 9 / 16); }
+  .f-stage .frame { height: 74vh; aspect-ratio: 9/16; transition: border-color .4s; }
+  .f-stage .track { width: calc(74vh * 9 / 16); }
+  @media (max-height: 820px) {
+    .fnode .does { display: none; }
+    .fnode { padding: 7px 12px; }
+    .fix-left { gap: 1.6vh; }
+    .fix-left h2 { font-size: 38px; }
+  }
   .track { position: relative; height: 34px; }
   .track .rail { position: absolute; left: 0; right: 0; top: 15px; height: 4px; border-radius: 2px; background: var(--line); }
   .track .prog { position: absolute; left: 0; top: 15px; height: 4px; border-radius: 2px; background: var(--text); width: 0; }
@@ -146,7 +156,7 @@
             transform: translate(-50%,-50%); pointer-events: none; animation: ring 1.4s ease-in-out infinite; }
   @keyframes ring { 0%,100% { box-shadow: 0 0 0 0 rgba(255,93,82,.45); } 50% { box-shadow: 0 0 0 14px rgba(255,93,82,0); } }
   .callout { position: absolute; z-index: 5; background: rgba(12,11,10,.88); backdrop-filter: blur(8px); border: 1px solid rgba(255,93,82,.5);
-             border-radius: 10px; padding: 8px 11px; font-size: 14px; font-weight: 600; left: 5% !important; right: 5%; }
+             border-radius: 10px; padding: 10px 13px; font-size: 16px; font-weight: 600; left: 5% !important; right: 5%; }
   .callout small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 3px; }
   .b-score { position: absolute; right: 12px; bottom: 12px; z-index: 5; font-size: 34px; font-weight: 800; letter-spacing: -.03em;
              background: rgba(0,0,0,.6); padding: 2px 14px; border-radius: 12px; }
@@ -177,16 +187,92 @@
   nav { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 50; }
   nav a { width: 8px; height: 8px; border-radius: 50%; background: #3a352f; display: block; transition: all .2s; }
   nav a.on { background: var(--accent); transform: scale(1.4); }
+
+  /* ---------- slide 6: how we built it ---------- */
+  .build { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: min(1240px, 100%); }
+  .bcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 20px;
+           display: flex; flex-direction: column; gap: 14px; opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .bcard .num { font-size: 13px; font-weight: 800; letter-spacing: .14em; color: var(--accent); }
+  .bcard h3 { font-size: 23px; letter-spacing: -.02em; margin-top: -6px; line-height: 1.15; }
+  .bcard ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .bcard li { font-size: 15px; line-height: 1.4; color: #d8d0c4; padding-left: 17px; position: relative; opacity: 0; transform: translateX(-6px); transition: opacity .5s, transform .5s; }
+  .bcard li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .bcard .cap { font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .loopd { width: 100%; max-width: 330px; height: auto; overflow: visible; align-self: center; }
+  @media (max-height: 820px) {
+    #s-build { gap: 2vh !important; }
+    #s-build h2 { font-size: 38px; }
+    .bcard { padding: 16px 18px; gap: 10px; }
+    .bcard h3 { font-size: 20px; }
+    .bcard li { font-size: 13.5px; }
+    .bcard ul { gap: 7px; }
+    .loopd { max-width: 250px; }
+    .crit { gap: 5px; }
+    .cc { font-size: 10.5px; padding: 2px 7px; }
+  }
+  .loopd rect { fill: var(--panel-2, #1d1a17); stroke: var(--line); stroke-width: 1.2; }
+  .loopd rect.judge { stroke: var(--accent); }
+  .loopd rect.ship { stroke: var(--good); }
+  .loopd text { fill: var(--text); font-size: 12.5px; font-weight: 650; text-anchor: middle; dominant-baseline: middle; }
+  .loopd text.small { font-size: 11px; font-weight: 600; }
+  .loopd .arrow { fill: none; stroke: #6a6359; stroke-width: 1.5; }
+  .loopd .pass { stroke: var(--good); }
+  .loopd .fail { fill: none; stroke: var(--bad); stroke-width: 1.6; stroke-dasharray: 5 6; animation: dash 1.1s linear infinite; }
+  .crit { display: flex; flex-direction: column; gap: 7px; margin-top: -4px; }
+  .crit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .crit-row > span:first-child { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #5a544c; width: 70px; flex: none; white-space: nowrap; }
+  .cc { font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted);
+        opacity: 0; transform: scale(.85); transition: opacity .35s, transform .35s cubic-bezier(.2,1.4,.4,1); }
+  .cc.must { border-color: rgba(255,181,71,.45); color: var(--text); }
+  .cc.gate { border-style: dashed; }
+  #s-build.in .cc { opacity: 1; transform: none; }
+  .cc { cursor: help; }
+  .cc:hover { border-color: var(--accent); color: var(--text); background: rgba(255,181,71,.08); }
+  .bcard { position: relative; }
+  .tip { position: absolute; z-index: 6; width: 250px; padding: 10px 12px; border-radius: 11px; pointer-events: none;
+         background: rgba(12,11,10,.96); backdrop-filter: blur(8px); border: 1px solid #3a352f; box-shadow: 0 16px 40px -12px rgba(0,0,0,.8);
+         font-size: 12.5px; line-height: 1.42; color: var(--text); opacity: 0; transform: translateY(5px); transition: opacity .18s, transform .18s; }
+  .tip.on { opacity: 1; transform: none; }
+  .tip.must { border-color: rgba(255,181,71,.5); }
+  .tip small { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .02em; color: var(--muted); }
+  .tip.must small { color: var(--accent); }
+  #s-build.in .cc.must { animation: scan 4.8s ease-in-out infinite; }
+  @keyframes scan { 0%, 12%, 100% { box-shadow: none; background: transparent; } 6% { box-shadow: 0 0 0 3px rgba(255,181,71,.18); background: rgba(255,181,71,.10); } }
+  #s-build.in .bcard, #s-build.in li { opacity: 1; transform: none; }
+  #s-build.in .bcard:nth-child(2) { transition-delay: .15s; } #s-build.in .bcard:nth-child(3) { transition-delay: .3s; }
+
+  /* global sound toggle */
+  .sound-btn {
+    position: fixed; left: 18px; bottom: 18px; z-index: 60; display: flex; align-items: center; gap: 9px;
+    background: rgba(22,20,18,.85); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 999px;
+    padding: 9px 16px 9px 13px; color: var(--muted); font: inherit; font-size: 13.5px; cursor: pointer; transition: all .25s;
+  }
+  .sound-btn:hover { color: var(--text); border-color: #4a443d; }
+  .sound-btn.on { color: var(--text); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,181,71,.10); }
+  .sound-btn kbd { font: 11px ui-monospace, Menlo, monospace; color: #5a544c; border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; }
+  .eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; width: 16px; }
+  .eq i { width: 3px; height: 3px; border-radius: 1px; background: currentColor; transition: height .2s; }
+  .sound-btn.on .eq i { background: var(--accent); animation: eq .8s ease-in-out infinite alternate; }
+  .sound-btn.on .eq i:nth-child(2) { animation-delay: .2s; } .sound-btn.on .eq i:nth-child(3) { animation-delay: .4s; } .sound-btn.on .eq i:nth-child(4) { animation-delay: .1s; }
+  @keyframes eq { from { height: 3px; } to { height: 14px; } }
 </style>
 </head>
 <body>
 
 <nav id="dots"></nav>
+<button class="sound-btn" id="soundBtn" title="Sound for the videos (M)"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="soundLbl">Sound off</span><kbd>M</kbd></button>
 
 <!-- 0 · VSL: recorded 2-minute walkthrough (drop the recording in as media/vsl.mp4) -->
 <section id="s-vsl">
   <div class="kicker">No Slop Allowed · the 2-minute walkthrough</div>
   <div class="frame vsl" id="vsl"></div>
+</section>
+
+<!-- 0b · HOW WE BUILT IT -->
+<section id="s-build" style="gap:3.2vh">
+  <div class="kicker">How we built it</div>
+  <h2>Three steps.</h2>
+  <div class="build" id="build"></div>
 </section>
 
 <!-- 1 · TITLE -->
@@ -226,19 +312,19 @@
 </section>
 
 <!-- 3 · SELF-CORRECTION -->
-<section id="s-fix" style="gap:2vh">
-  <div class="kicker">The self-correcting harness</div>
-  <h2 id="fTitle">It watches the whole clip.</h2>
-  <div class="tabs" id="fixTabs"></div>
-  <div>
+<section id="s-fix">
+  <div class="fix-left">
+    <div class="kicker">The self-correcting harness</div>
+    <h2 id="fTitle">It watches the whole clip.</h2>
+    <div class="tabs" id="fixTabs"></div>
     <div class="f-strip" id="fStrip"><svg class="f-loop" id="fLoop"></svg></div>
     <div class="f-status" id="fStatus"></div>
+    <div style="display:flex;gap:12px;align-items:center"><span class="demo-badge" id="demoBadge">placeholder footage</span><button class="replay" id="replay">↺ replay</button></div>
   </div>
   <div class="f-stage">
     <div class="frame" id="fFrame"><span class="tag" id="fTag">Take 1</span></div>
     <div class="track" id="fTrack"><div class="rail"></div><div class="prog" id="fProg"></div></div>
   </div>
-  <div style="display:flex;gap:12px;align-items:center"><span class="demo-badge" id="demoBadge">placeholder footage</span><button class="replay" id="replay">↺ replay</button></div>
 </section>
 
 <!-- 4 · GALLERY -->
@@ -246,7 +332,7 @@
   <div class="kicker">Every run is different · vertical, ready to post</div>
   <h2>Same harness. Different films.</h2>
   <div class="gallery" id="gallery"></div>
-  <p class="sub" style="font-size:14px">Hover to play with sound</p>
+  <p class="sub" style="font-size:14px">Turn sound on, then hover a film to hear it</p>
 </section>
 
 <!-- 5 · CLOSE -->
@@ -254,6 +340,7 @@
   <h1 style="font-size:clamp(40px,6vw,96px)">No slop.<br><span style="color:var(--accent)">Only takes that pass the critic.</span></h1>
   <div class="stats" id="stats"></div>
 </section>
+
 
 <script>
 /* =====================================================================
@@ -331,6 +418,70 @@ const GALLERY = [
   { src: M + "vertical-granola.mp4",          brand: "Granola",       title: "Bridge Rescue" },
 ];
 
+/* "How we built it": three steps, plain bullets; the harness card gets a small loop diagram. */
+const BUILD = [
+  { title: "Pull tons of frames from YouTube", bullets: [
+      "yt-dlp grabs clips from classic films",
+      "Keyframes are cut out and described by a vision LLM",
+      "16 films so far: Back to the Future, Jaws, Top Gun, Star Wars…",
+  ] },
+  { title: "Turn them into a little reel", bullets: [
+      "An LLM writes a scene around the brief and picks a frame",
+      "The product goes in as a reference image",
+      "fal renders a 10–15s vertical clip with sound",
+  ] },
+  { title: "Wrap it in a harness that improves itself", diagram: true, bullets: [
+      "Every take is checked: a free ffmpeg gate, then Gemini watches the whole clip",
+      "Any must-pass fail → the prompt is rewritten (or the seed changed) and it re-shoots",
+      "Up to 4 takes per brief; if none pass, the take that passed the most checks ships",
+  ] },
+];
+/* The judge's checks, from pipeline/judge.py: a free ffmpeg gate, must-pass checks that trigger a re-shoot, and logged ones.
+   Each chip: [label, the question the judge answers, what happens when it fails]. */
+const REWRITE = "fail → rewrite the prompt and re-shoot", RESEED = "fail → re-shoot with a new seed", LOGGED = "logged in traces.json, doesn't block";
+const CRITERIA = [
+  ["gate", "free", [
+    ["broken clip", "Does the file play, with picture and sound, at the length we asked for? Checked by ffmpeg before any AI looks.", "free check · fail → re-shoot"],
+    ["black / frozen", "Are there black or frozen stretches in the clip? Also caught by ffmpeg, at no cost.", "free check · fail → re-shoot"],
+  ]],
+  ["must", "must pass", [
+    ["product missing", "Is the product clearly visible for at least one full second?", REWRITE],
+    ["product wrong", "Does the product match the reference image: shape, colours and logo?", REWRITE],
+    ["garbled text", "Is every piece of visible text, logo or caption readable and correct, with no nonsense letters?", REWRITE],
+    ["face drift", "Do the characters keep the same faces and identity from start to end?", RESEED],
+    ["dead air", "Does something meaningful happen throughout, with no 3+ second stretch where nothing moves?", REWRITE],
+    ["point unclear", "Would a viewer understand what the product is or does, given the brief?", REWRITE],
+  ]],
+  ["info", "logged", [
+    ["style break", "Does every shot look like the same old film, with no glossy modern-ad look?", LOGGED],
+    ["continuity", "Do objects stay consistent, with nothing appearing, vanishing or duplicating?", LOGGED],
+    ["anatomy", "Are hands, bodies and physics natural: no extra fingers, melting or passing through things?", LOGGED],
+    ["off-script", "Do the beats of the planned script happen, in order?", LOGGED],
+    ["audio", "Is the audio fitting, with any spoken lines clear and sensible?", LOGGED],
+    ["occlusion", "Where hair, clothes or objects overlap limbs, do they stay separate?", LOGGED],
+    ["fine detail", "Do teeth, eyes and small details stay intact?", LOGGED],
+    ["set drift", "Does the set stay stable, with no warping, flicker or changing geometry?", LOGGED],
+    ["costume drift", "Do costumes and props stay the same throughout?", LOGGED],
+  ]],
+];
+const LOOP_SVG = `<svg class="loopd" viewBox="0 0 340 168">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a6359"/></marker>
+        <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--good)"/></marker>
+        <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--bad)"/></marker></defs>
+  <rect x="0" y="22" width="66" height="38" rx="10"/><text x="33" y="41">Plan</text>
+  <rect x="91" y="22" width="66" height="38" rx="10"/><text x="124" y="41">Shoot</text>
+  <rect class="judge" x="182" y="22" width="66" height="38" rx="10"/><text x="215" y="41">Judge</text>
+  <rect class="ship" x="274" y="22" width="66" height="38" rx="10"/><text x="307" y="41">Ship ✓</text>
+  <rect x="137" y="118" width="66" height="38" rx="10"/><text x="170" y="137">Rewrite</text>
+  <path class="arrow" d="M66 41 L89 41" marker-end="url(#ah)"/>
+  <path class="arrow" d="M157 41 L180 41" marker-end="url(#ah)"/>
+  <path class="arrow pass" d="M248 41 L272 41" marker-end="url(#ahg)"/>
+  <text class="small" x="261" y="13" style="fill:var(--good)">pass</text>
+  <path class="fail" d="M215 61 C215 105, 215 137, 205 137" marker-end="url(#ahr)"/>
+  <path class="fail" d="M136 137 C124 137, 124 105, 124 63" marker-end="url(#ahr)"/>
+  <text class="small" x="234" y="98" style="fill:var(--bad)">fail</text>
+</svg>`;
+
 const STATS = [
   { v: "~$0.70", l: "per video" },
   { v: "< 2 min", l: "brief → final" },
@@ -353,6 +504,20 @@ const vid = (src, opts = {}) => el("video", { src, muted: true, loop: true, play
   v.onerror = empty;
   box.append(v);
 })();
+
+/* ---------- sound: one global switch; only the main video of the slide on screen plays audio ---------- */
+let soundOn = false, activeSlide = "";
+const PRIMARY = { "s-title": "#titleReel .frame:nth-child(2) video", "s-flow": "#final video", "s-fix": "#fFrame video" };
+function applySound() {
+  document.querySelectorAll("video").forEach(v => { if (!v.closest("#vsl")) v.muted = true; });   // the VSL has its own controls
+  const v = soundOn && PRIMARY[activeSlide] ? $(PRIMARY[activeSlide]) : null;
+  if (v) { v.muted = false; if (v.paused && v.autoplay) v.play(); }
+  $("#soundBtn").classList.toggle("on", soundOn);
+  $("#soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  const icon = $("#final .snd"); if (icon) icon.textContent = soundOn ? "♪" : "♪̸";
+}
+function toggleSound() { soundOn = !soundOn; applySound(); }
+$("#soundBtn").onclick = toggleSound;
 
 /* ---------- title ---------- */
 [GALLERY[0], GALLERY[2], GALLERY[1]].forEach(g => {
@@ -385,11 +550,11 @@ function renderBrief(i) {
   const fin = $("#final"); fin.innerHTML = "";
   const ff = el("div", { className: "frame" }); ff.append(el("span", { className: "tag" }, "final.mp4"));
   const v = vid(b.final.src); ff.append(v);
-  ff.onclick = () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } };
   ff.style.cursor = "pointer";
-  const snd = el("span", { className: "snd" }, "♪̸"); ff.append(snd);
-  ff.onclick = () => { v.muted = !v.muted; snd.textContent = v.muted ? "♪̸" : "♪"; if (!v.muted) { v.currentTime = 0; v.play(); } };
+  ff.append(el("span", { className: "snd" }, "♪̸"));
+  ff.onclick = () => { toggleSound(); if (soundOn) { v.currentTime = 0; v.play(); } };
   fin.append(ff, el("div", { className: "ttl" }, b.final.title));
+  applySound();
 
   requestAnimationFrame(drawWires);
 }
@@ -441,9 +606,9 @@ function buildStrip() {
   });
   requestAnimationFrame(() => {
     const r0 = strip.getBoundingClientRect(), a = strip.querySelector('[data-k="revise"]').getBoundingClientRect(), b = strip.querySelector('[data-k="render"]').getBoundingClientRect();
-    const x1 = a.left - r0.left + a.width / 2, x2 = b.left - r0.left + b.width / 2;
-    $("#fLoop").setAttribute("viewBox", `0 0 ${r0.width} 32`);
-    $("#fLoop").innerHTML = `<path d="M${x1} 32 C${x1} 4, ${x2} 4, ${x2} 30"/><path d="M${x2 - 5} 23 L${x2} 31 L${x2 + 5} 23" style="stroke-dasharray:none;animation:none"/><text x="${(x1 + x2) / 2}" y="10" text-anchor="middle">retry with the new prompt</text>`;
+    const y1 = a.top - r0.top + a.height / 2, y2 = b.top - r0.top + b.height / 2, mid = (y1 + y2) / 2;
+    $("#fLoop").setAttribute("viewBox", `0 0 38 ${r0.height}`);
+    $("#fLoop").innerHTML = `<path d="M38 ${y1} C6 ${y1}, 6 ${y2}, 36 ${y2}"/><path d="M29 ${y2 - 5} L37 ${y2} L29 ${y2 + 5}" style="stroke-dasharray:none;animation:none"/><text transform="translate(9 ${mid}) rotate(-90)" text-anchor="middle">retry with the new prompt</text>`;
   });
 }
 
@@ -469,7 +634,7 @@ async function runFix(C) {
   $("#fTitle").textContent = "It watches the whole clip."; $("#fTag").textContent = "Take 1"; status("");
   $("#fLoop").classList.remove("on");
 
-  const load = async src => { frame.querySelector("video")?.remove(); const v = vid(src, { loop: false, autoplay: false }); frame.append(v);
+  const load = async src => { frame.querySelector("video")?.remove(); const v = vid(src, { loop: false, autoplay: false }); frame.append(v); applySound();
     await new Promise(r => (v.readyState >= 1 ? r() : v.addEventListener("loadedmetadata", r, { once: true }))); return v; };
   const playTo = async (v, until) => { v.play(); while (!v.ended && v.currentTime < until) { prog.style.width = (v.currentTime / v.duration) * 100 + "%"; await sleep(40); } v.pause(); prog.style.width = (Math.min(until, v.duration) / v.duration) * 100 + "%"; };
 
@@ -533,9 +698,32 @@ GALLERY.forEach(g => {
   const f = el("div", { className: "frame" });
   const v = vid(g.src);
   f.append(v, el("span", { className: "snd" }, "♪̸"), el("div", { className: "cap" }, `<b>${g.title}</b>${g.brand}`));
-  f.onmouseenter = () => { v.muted = false; v.currentTime = 0; v.play(); f.querySelector(".snd").textContent = "♪"; };
+  f.onmouseenter = () => { if (!soundOn) return; applySound(); v.muted = false; v.currentTime = 0; v.play(); f.querySelector(".snd").textContent = "♪"; };
   f.onmouseleave = () => { v.muted = true; f.querySelector(".snd").textContent = "♪̸"; };
   $("#gallery").append(f);
+});
+
+/* ---------- how we built it ---------- */
+BUILD.forEach((b, i) => {
+  let k = 0;
+  const crit = `<div class="crit">${CRITERIA.map(([cls, label, items]) => `<div class="crit-row"><span>${label}</span>${items.map(([t, q, f]) =>
+    `<span class="cc ${cls}" data-q="${q}" data-f="${f}" style="transition-delay:${0.9 + 0.05 * k}s;animation-delay:${0.8 * k++}s">${t}</span>`).join("")}</div>`).join("")}</div><div class="tip"></div>`;
+  const list = `<ul>${b.bullets.map((t, j) => `<li style="transition-delay:${0.35 + i * 0.15 + j * 0.12}s">${t}</li>`).join("")}</ul>`;
+  const body = b.diagram ? `${list}${LOOP_SVG}${crit}` : list;
+  $("#build").append(el("div", { className: "bcard" }, `<div class="num">0${i + 1}</div><h3>${b.title}</h3>${body}`));
+});
+// hover a criterion: a small bubble with the judge's question, kept inside the card
+document.querySelectorAll("#build .cc").forEach(c => {
+  const card = c.closest(".bcard"), tip = card.querySelector(".tip");
+  c.onmouseenter = () => {
+    tip.innerHTML = `${c.dataset.q}<small>${c.dataset.f}</small>`;
+    tip.className = "tip " + (c.classList.contains("must") ? "must" : "");
+    const cr = card.getBoundingClientRect(), r = c.getBoundingClientRect();
+    const left = Math.max(10, Math.min(r.left - cr.left + r.width / 2 - tip.offsetWidth / 2, cr.width - tip.offsetWidth - 10));
+    tip.style.left = left + "px"; tip.style.top = (r.top - cr.top - tip.offsetHeight - 8) + "px";
+    tip.classList.add("on");
+  };
+  c.onmouseleave = () => tip.classList.remove("on");
 });
 
 /* ---------- stats ---------- */
@@ -548,6 +736,8 @@ let current = 0;
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) { if (e.target.id === "s-fix") fixTok = null; return; }   // leaving the slide stops its animation
   current = sections.indexOf(e.target);
+  activeSlide = e.target.id; applySound();
+  if (e.target.id === "s-build") e.target.classList.add("in");
   [...$("#dots").children].forEach((d, j) => d.classList.toggle("on", j === current));
   if (e.target.id === "s-fix") renderFix(fixIdx);
   if (e.target.id === "s-flow") drawWires();
@@ -558,6 +748,7 @@ sections.forEach(s => io.observe(s));
 if (location.hash) addEventListener("load", () => { document.documentElement.style.scrollBehavior = "auto"; $(location.hash)?.scrollIntoView(); document.documentElement.style.scrollBehavior = ""; });
 
 addEventListener("keydown", e => {
+  if (e.key === "m" || e.key === "M") { toggleSound(); return; }
   if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); sections[Math.min(current + 1, sections.length - 1)].scrollIntoView(); }
   if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); sections[Math.max(current - 1, 0)].scrollIntoView(); }
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") {

@@ -14,6 +14,7 @@ const BRIEFS_DIR = path.join(process.cwd(), ".runs"); // gitignored; one folder 
 export type Take = {
   name: string; video: string; passed?: boolean; issue?: string; chosen?: boolean;
   checksPassed?: number; checksTotal?: number; score?: number;
+  unjudged?: boolean; // the harness kept the take without a verdict (every judge was down)
 };
 export type Job = {
   id: string;
@@ -27,6 +28,7 @@ export type Job = {
   product?: string;
   frame?: string;
   concept?: { title: string; logline: string; scene: string; duration: number };
+  library?: { frames: number; films: number }; // the slice of the movie library offered to the planner
   takes: Take[];
   final?: string;
   cost?: number;
@@ -126,6 +128,8 @@ function onLine(job: Job, raw: string) {
   else if ((m = h.match(/^product reference: \['([^']+)'/))) {
     job.product = rel(m[1]);
     job.stage = Math.max(job.stage, 1);
+  } else if ((m = h.match(/^scenes: (\d+) frames from (\d+) films/))) {
+    job.library = { frames: +m[1], films: +m[2] };
   } else if ((m = h.match(/^concept: (.+?) @ (\S+) \((\d+)s\): (.*)$/))) {
     job.concept = { title: m[1], scene: m[2], duration: +m[3], logline: m[4] };
     job.stage = Math.max(job.stage, 2);
@@ -135,8 +139,8 @@ function onLine(job: Job, raw: string) {
   } else if ((m = h.match(/^(take-\d+) rendered/))) {
     job.takes.push({ name: m[1], video: `${job.runDir}/${m[1]}.mp4` });
     job.stage = Math.max(job.stage, 4);
-  } else if ((m = h.match(/^(take-\d+) judged (PASS|FAIL|[\d.]+\/10)(?: \([^)]*\))?:?\s*(.*)$/))) {
-    // Current judge logs PASS/FAIL; older versions logged a score like 7.8/10.
+  } else if ((m = h.match(/^(take-\d+) judged (PASS|FAIL|[\d.]+\/10)(?: \(([^)]*)\))?:?\s*(.*)$/))) {
+    // Current judge logs "PASS|FAIL (backend): issues"; older versions logged a score like 7.8/10.
     const t = job.takes.find((x) => x.name === m![1]);
     if (t) {
       const v = m[2];
@@ -144,7 +148,8 @@ function onLine(job: Job, raw: string) {
         t.score = parseFloat(v);
         t.passed = t.score >= 7.5;
       } else t.passed = v === "PASS";
-      t.issue = cleanIssue(m[3].split(";")[0]);
+      t.unjudged = m[3] === "none";
+      t.issue = t.unjudged ? "Not judged: the critic was unavailable" : cleanIssue(m[4].split(";")[0]);
     }
     job.stage = Math.max(job.stage, 4);
   }
@@ -160,7 +165,7 @@ type Check = { pass: boolean; reason?: string };
 type Step = {
   name: string;
   inputs?: { take?: string; products?: string[] };
-  outputs?: { gate?: Record<string, Check>; checks?: Record<string, Check>; passed?: boolean; issues?: string[]; overall?: number; image?: string; video?: string };
+  outputs?: { gate?: Record<string, Check>; checks?: Record<string, Check>; passed?: boolean; issues?: string[]; overall?: number; image?: string; video?: string; judge?: string };
 };
 
 /** Fill a job's takes, verdicts, concept and cost from the run's traces.json (the source of truth). */
@@ -184,7 +189,8 @@ async function readTraces(job: Job) {
       video: `${job.runDir}/${name}.mp4`,
       chosen: name === t.chosen_take,
       passed: v?.passed ?? (v?.overall !== undefined ? v.overall >= 7.5 : undefined),
-      issue: cleanIssue(v?.issues?.[0]),
+      unjudged: v?.judge === "none",
+      issue: v?.judge === "none" ? "Not judged: the critic was unavailable" : cleanIssue(v?.issues?.[0]),
       checksTotal: all.length || undefined,
       checksPassed: all.length ? all.filter((c) => c.pass).length : undefined,
     };

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Take = { name: string; video: string; passed?: boolean; issue?: string; chosen?: boolean; checksPassed?: number; checksTotal?: number };
+type Take = { name: string; video: string; passed?: boolean; issue?: string; chosen?: boolean; checksPassed?: number; checksTotal?: number; unjudged?: boolean };
 type Job = {
   id: string;
   status: "running" | "done" | "error";
@@ -14,6 +14,7 @@ type Job = {
   product?: string;
   frame?: string;
   concept?: { title: string; logline: string; scene: string; duration: number };
+  library?: { frames: number; films: number };
   takes: Take[];
   final?: string;
   cost?: number;
@@ -191,7 +192,9 @@ function Run({ job, onReset }: { job: Job; onReset: () => void }) {
       : live === 0
         ? "Reading the brief and finding the product…"
         : live === 1
-          ? "Writing three scenes, picking the funniest…"
+          ? job.library
+            ? `Writing three scenes from ${job.library.frames} frames across ${job.library.films} films…`
+            : "Writing three scenes, picking the funniest…"
           : live === 2
             ? retry || job.takes.length > 1
               ? `Take ${job.takes.length} failed${last?.issue ? `: ${last.issue.slice(0, 60)}` : ""}. Reshooting…`
@@ -357,6 +360,7 @@ function Result({ job, secs, onReset }: { job: Job; secs: number; onReset: () =>
 }
 
 function Verdict({ take }: { take: Take }) {
+  if (take.unjudged) return <span className="score pop" title="not judged">?</span>;
   if (take.passed === undefined) return null;
   return <span className={`score pop ${take.passed ? "good" : "bad"}`}>{take.passed ? "✓" : "✕"}</span>;
 }

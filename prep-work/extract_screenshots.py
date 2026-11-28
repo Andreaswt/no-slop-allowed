@@ -1,16 +1,18 @@
 """Build the movie frame library: movies/<slug>/<id>.jpg + description.md.
 
 Usage:
-    python prep-work/extract_screenshots.py                 # 20 movies x 25 frames = 500
+    python prep-work/extract_screenshots.py                  # 20 movies x 25 frames = 500
     python prep-work/extract_screenshots.py --movies 20 --frames 25 --llm-list
+    python prep-work/extract_screenshots.py --no-describe    # frames only (no LLM calls)
 
 Steps per movie:
-  1. search YouTube (yt-dlp) for a full-length upload of the film
-  2. seek straight into the stream with ffmpeg and grab evenly spaced frames
-     (no full download), skipping black frames, title cards and near-duplicates
-  3. describe each frame with a Groq vision model and write description.md
+  1. search YouTube (yt-dlp) for scene clips of the film
+  2. download a few clips at <=480p and grab evenly spaced frames from each,
+     skipping black frames, flat title cards and near-duplicates
+  3. describe each frame with a Groq vision model (fal fallback) and write description.md
 
-Re-running resumes: frames and descriptions already on disk are kept.
+Re-running resumes: movies with enough frames are not re-downloaded, and
+descriptions already in descriptions.json are kept.
 """
 
 from __future__ import annotations
@@ -27,58 +29,68 @@ import time
 from pathlib import Path
 
 from dotenv import load_dotenv
-from groq import Groq, RateLimitError, APIStatusError
+from groq import APIStatusError, Groq, RateLimitError
 from PIL import Image, ImageStat
 
 REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "movies"
 TEXT_MODEL = "openai/gpt-oss-120b"
 VISION_MODEL = os.environ.get("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")  # same as pipeline/llm.py
-MIN_FILM_SECONDS = 40 * 60      # treat anything shorter as a clip/trailer, not the film
-SHORT_FILM_SECONDS = 8 * 60     # silent shorts (A Trip to the Moon etc.)
+CLIPS_PER_MOVIE = 4
+CLIP_MIN_SECONDS, CLIP_MAX_SECONDS = 60, 20 * 60
+SKIP_EXISTING = {"startrek"}  # hand-curated folders the script must not touch
 
-# Films whose US public-domain status is well established (verify per edition/jurisdiction).
+# Colourful, nostalgic, instantly recognisable films (Star Trek is already in movies/startrek).
 CURATED = [
-    {"title": "A Trip to the Moon", "year": 1902, "short": True,
-     "description": "Georges Méliès' fantasy in which astronomers fire a capsule from a cannon to the Moon, meet Selenites and escape back to Earth."},
-    {"title": "The Great Train Robbery", "year": 1903, "short": True,
-     "description": "Edwin S. Porter's early western: bandits hold up a steam train, rob the passengers and are pursued by a posse."},
-    {"title": "The Cabinet of Dr. Caligari", "year": 1920,
-     "description": "German Expressionist horror about a sinister showman and the somnambulist he uses to commit murders, set in painted, angular sets."},
-    {"title": "The Kid", "year": 1921,
-     "description": "Charlie Chaplin's Tramp raises an abandoned baby in the slums, mixing slapstick with sentiment."},
-    {"title": "Nosferatu", "year": 1922,
-     "description": "F. W. Murnau's silent vampire film: estate agent Hutter visits Count Orlok, who follows him home bringing plague."},
-    {"title": "Safety Last!", "year": 1923,
-     "description": "Harold Lloyd comedy about a department-store clerk who ends up climbing the outside of a skyscraper, famously hanging from a clock."},
-    {"title": "Sherlock Jr.", "year": 1924,
-     "description": "Buster Keaton plays a projectionist who dreams himself into the movie he is screening as a dashing detective."},
-    {"title": "The Phantom of the Opera", "year": 1925,
-     "description": "Lon Chaney as the disfigured Phantom haunting the Paris Opera House and obsessed with the singer Christine."},
-    {"title": "Battleship Potemkin", "year": 1925,
-     "description": "Sergei Eisenstein's dramatisation of the 1905 mutiny aboard a Russian battleship, including the Odessa Steps massacre."},
-    {"title": "The Gold Rush", "year": 1925,
-     "description": "Chaplin's Lone Prospector seeks fortune in the Klondike, battling cold, hunger and a rival prospector in a snowbound cabin."},
-    {"title": "The General", "year": 1926,
-     "description": "Buster Keaton as a Southern train engineer who chases Union spies who stole his locomotive during the Civil War."},
-    {"title": "Metropolis", "year": 1927,
-     "description": "Fritz Lang's sci-fi epic of a futuristic city split between wealthy planners and underground workers, with a robot double."},
-    {"title": "Steamboat Bill, Jr.", "year": 1928,
-     "description": "Buster Keaton comedy about a college boy helping his riverboat-captain father, ending in a town-wrecking cyclone."},
-    {"title": "The Most Dangerous Game", "year": 1932,
-     "description": "Shipwreck survivors on a remote island are hunted for sport by the aristocratic Count Zaroff."},
-    {"title": "Reefer Madness", "year": 1936,
-     "description": "Over-the-top anti-marijuana propaganda film following teenagers whose lives spiral after trying 'reefer'."},
-    {"title": "His Girl Friday", "year": 1940,
-     "description": "Fast-talking screwball comedy: editor Walter Burns tries to win back his ex-wife, star reporter Hildy Johnson, during a big story."},
-    {"title": "Detour", "year": 1945,
-     "description": "Low-budget film noir about a hitchhiking pianist whose trip to Los Angeles turns into a nightmare of chance and blackmail."},
-    {"title": "D.O.A.", "year": 1950,
-     "description": "Film noir in which a poisoned accountant has days to live and races to find out who murdered him."},
-    {"title": "Plan 9 from Outer Space", "year": 1957,
-     "description": "Ed Wood's infamous low-budget sci-fi: aliens resurrect the dead to stop humanity from building a doomsday weapon."},
-    {"title": "Night of the Living Dead", "year": 1968,
-     "description": "George A. Romero's black-and-white horror: strangers barricade themselves in a farmhouse against reanimated corpses."},
+    {"title": "Back to the Future", "year": 1985,
+     "description": "Teenager Marty McFly is sent back to 1955 in Doc Brown's DeLorean time machine and must get his parents together."},
+    {"title": "Ghostbusters", "year": 1984,
+     "description": "Three parapsychologists start a ghost-catching business in New York City, with proton packs and the Ecto-1."},
+    {"title": "E.T. the Extra-Terrestrial", "year": 1982,
+     "description": "A boy named Elliott befriends a stranded alien and helps him get home, hiding him from the government."},
+    {"title": "Jurassic Park", "year": 1993,
+     "description": "Visitors to an island theme park of cloned dinosaurs fight to survive when the security systems fail."},
+    {"title": "Home Alone", "year": 1990,
+     "description": "Eight-year-old Kevin is accidentally left behind at Christmas and defends the family house from two burglars."},
+    {"title": "The Goonies", "year": 1985,
+     "description": "A group of kids follow a treasure map through booby-trapped caves to find a pirate's lost fortune."},
+    {"title": "Top Gun", "year": 1986,
+     "description": "Hotshot naval aviator Maverick trains at the elite Top Gun fighter-pilot school."},
+    {"title": "Grease", "year": 1978,
+     "description": "1950s high-school musical romance between greaser Danny and new girl Sandy."},
+    {"title": "Star Wars", "year": 1977,
+     "description": "Farm boy Luke Skywalker joins a princess, a smuggler and two droids to fight the Galactic Empire."},
+    {"title": "Raiders of the Lost Ark", "year": 1981,
+     "description": "Archaeologist Indiana Jones races the Nazis to find the Ark of the Covenant."},
+    {"title": "Ferris Bueller's Day Off", "year": 1986,
+     "description": "A charismatic high-schooler skips school for a day of adventures in Chicago with his friends."},
+    {"title": "The Breakfast Club", "year": 1985,
+     "description": "Five very different teenagers spend a Saturday detention together in the school library."},
+    {"title": "Jaws", "year": 1975,
+     "description": "A police chief, a marine biologist and a shark hunter go after a great white terrorising a beach town."},
+    {"title": "The Karate Kid", "year": 1984,
+     "description": "A bullied teenager learns karate and life lessons from handyman Mr. Miyagi."},
+    {"title": "Dirty Dancing", "year": 1987,
+     "description": "At a 1960s Catskills holiday resort, Baby falls for the resort's dance instructor Johnny."},
+    {"title": "Gremlins", "year": 1984,
+     "description": "A cute creature called a mogwai spawns destructive gremlins in a small town at Christmas."},
+    {"title": "Beetlejuice", "year": 1988,
+     "description": "A recently deceased couple hire a chaotic bio-exorcist to scare the new family out of their house."},
+    {"title": "Mrs. Doubtfire", "year": 1993,
+     "description": "A divorced father disguises himself as an elderly British nanny to spend time with his children."},
+    {"title": "The Wizard of Oz", "year": 1939,
+     "description": "Dorothy is swept from Kansas to the Technicolor land of Oz and follows the yellow brick road."},
+    {"title": "Mary Poppins", "year": 1964,
+     "description": "A magical nanny brings fun and order to the Banks family in Edwardian London."},
+    # backups, used when one above can't be sourced
+    {"title": "Ghostbusters II", "year": 1989,
+     "description": "The Ghostbusters reunite to fight a river of slime under New York and an evil painting."},
+    {"title": "Honey, I Shrunk the Kids", "year": 1989,
+     "description": "An inventor accidentally shrinks his kids, who must cross the backyard jungle to get home."},
+    {"title": "Big", "year": 1988,
+     "description": "A boy wishes to be big and wakes up as an adult, landing a job at a toy company."},
+    {"title": "Hook", "year": 1991,
+     "description": "A grown-up Peter Pan returns to Neverland to rescue his children from Captain Hook."},
 ]
 
 
@@ -93,6 +105,10 @@ def groq_client() -> Groq:
     if not os.environ.get("GROQ_API_KEY"):
         sys.exit("GROQ_API_KEY missing (set it in .env)")
     return Groq(api_key=os.environ["GROQ_API_KEY"], max_retries=0)
+
+
+FAL_CHAT = "https://fal.run/openrouter/router/openai/v1/chat/completions"
+FAL_FALLBACK = {VISION_MODEL: "google/gemini-3-flash-preview", TEXT_MODEL: "openai/gpt-oss-120b"}
 
 
 def chat(client, model, messages, json_mode=False, max_tokens=None, attempts=8):
@@ -125,24 +141,22 @@ def chat(client, model, messages, json_mode=False, max_tokens=None, attempts=8):
     raise RuntimeError("Groq: too many rate-limit retries")
 
 
-FAL_CHAT = "https://fal.run/openrouter/router/openai/v1/chat/completions"
-FAL_FALLBACK = {VISION_MODEL: "google/gemini-3-flash-preview", TEXT_MODEL: "openai/gpt-oss-120b"}
-
-
 def fal_chat(model, messages, max_tokens=None):
-    import httpx
+    """Chat completion on fal through its queue (the sync host fal.run is not reachable from every network)."""
+    import fal_client
     key = os.environ.get("FAL_KEY") or os.environ.get("FAL_API_KEY")
     if not key:
         raise RuntimeError("Groq quota exhausted and no FAL_API_KEY for fallback")
+    os.environ.setdefault("FAL_KEY", key)
     body = {"model": model, "messages": messages, "max_tokens": max_tokens or 2000}
     for attempt in range(4):
-        r = httpx.post(FAL_CHAT, json=body, timeout=180, headers={"Authorization": f"Key {key}"})
-        if r.status_code < 400:
-            return (r.json()["choices"][0]["message"].get("content") or "").strip()
-        if r.status_code not in (429, 500, 502, 503):
-            break
-        time.sleep(5 * (attempt + 1))
-    raise RuntimeError(f"fal chat {r.status_code}: {r.text[:300]}")
+        try:
+            r = fal_client.subscribe("openrouter/router/openai/v1/chat/completions", arguments=body)
+            return (r["choices"][0]["message"].get("content") or "").strip()
+        except Exception as e:
+            err = e
+            time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"fal chat failed: {err}")
 
 
 def _retry_after(err) -> float | None:
@@ -154,9 +168,8 @@ def _retry_after(err) -> float | None:
 
 
 def list_movies_llm(client, n):
-    prompt = (f"List {n} nostalgic classic films that are in the public domain in the United States "
-              "(released before 1929, or later films whose copyright was never renewed, e.g. Night of the Living Dead). "
-              "Only include films you are certain about. Prefer visually iconic films with full versions widely available online. "
+    prompt = (f"List {n} nostalgic, colourful, instantly recognisable classic films (1960s-1990s blockbusters and "
+              "cult favourites, in the spirit of Star Trek; no black-and-white films, not Star Trek itself). "
               'Return JSON: {"movies": [{"title": str, "year": int, "description": str}]}. '
               "description = 1-2 factual sentences about the film. JSON only.")
     text = chat(client, TEXT_MODEL, [{"role": "user", "content": prompt}], json_mode=True)
@@ -169,7 +182,8 @@ def describe_frame(client, path, movie):
         {"type": "text", "text": f"This is a frame from the film '{movie['title']}' ({movie['year']}). "
                                  "In 1-2 sentences describe the setting, people, action, mood and framing (shot type), "
                                  "plus any empty surface or hand where a product could plausibly be placed. "
-                                 "Do not guess plot facts or character names. Plain text only."},
+                                 "If the frame is a title card, mostly text, black, very blurry, or an extreme "
+                                 "close-up of a face, start your answer with 'UNUSABLE:'. Plain text only."},
         {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
     ]}]
     return " ".join(chat(client, VISION_MODEL, msg, max_tokens=160).split())
@@ -181,143 +195,140 @@ def slugify(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
-def find_source(movie):
-    """Return the best YouTube upload of the full film as a dict from yt-dlp."""
-    short = movie.get("short", False)
-    query = f"ytsearch10:{movie['title']} {movie['year']} {'' if short else 'full movie'}"
-    out = subprocess.run(["yt-dlp", "--flat-playlist", "-J", query],
-                         capture_output=True, text=True, timeout=120)
-    if out.returncode != 0:
-        log("    search failed:", out.stderr.strip()[-300:])
-        return None
-    entries = [e for e in json.loads(out.stdout).get("entries", []) if e and e.get("duration")]
-    min_len = SHORT_FILM_SECONDS if short else MIN_FILM_SECONDS
-    bad = re.compile(r"trailer|review|reaction|explained|analysis|scene|clip|remake|colori[sz]ed|ai\b|edit\b|#shorts",
-                     re.I)
-    title_words = [w for w in re.findall(r"[a-z0-9]+", movie["title"].lower()) if len(w) > 2] or \
-                  re.findall(r"[a-z0-9]+", movie["title"].lower())
-    good = []
-    for e in entries:
-        name = (e.get("title") or "").lower()
-        if e["duration"] < min_len or e["duration"] > 4 * 3600 or bad.search(name):
-            continue
-        if not all(w in name for w in title_words):
-            continue
-        good.append(e)
-    if not good:
-        return None
-    # prefer results whose title mentions the year, then keep search ranking
-    good.sort(key=lambda e: str(movie["year"]) not in (e.get("title") or ""))
-    return good[0]
+BAD_TITLE = re.compile(r"trailer|teaser|review|reaction|react|explained|analysis|breakdown|behind the scenes|"
+                       r"interview|\bcast\b|then and now|honest|pitch meeting|cinemasins|everything wrong|ranking|"
+                       r"top \d+|lego|remake|reboot|parody|fan ?made|\bai\b|\bgame\b|\btoys?\b|unboxing|#shorts|"
+                       r"music video|lyrics|soundtrack|\bost\b|cover|piano|guitar|documentary|making of|deleted|"
+                       r"podcast|4k vs|comparison", re.I)
 
 
-def download_video(video_url, work: Path) -> Path:
-    """Download the film at <=480p (video only) into work/; seeking a remote YouTube
-    stream with ffmpeg directly gets 403s, so a local copy is the reliable path."""
-    work.mkdir(parents=True, exist_ok=True)
+def find_clips(movie, k=CLIPS_PER_MOVIE):
+    """Return up to k YouTube scene clips of the film (yt-dlp flat search entries)."""
+    title_words = [w for w in re.findall(r"[a-z0-9]+", movie["title"].lower()) if len(w) > 2 and w != "the"]
+    seen, picked = set(), []
+    for query in (f"{movie['title']} {movie['year']} movie scene", f"{movie['title']} movie clip"):
+        out = subprocess.run(["yt-dlp", "--flat-playlist", "-J", f"ytsearch15:{query}"],
+                             capture_output=True, text=True, timeout=180)
+        if out.returncode != 0:
+            log("    search failed:", out.stderr.strip()[-200:])
+            continue
+        for e in json.loads(out.stdout).get("entries", []):
+            if not e or e["id"] in seen or not e.get("duration"):
+                continue
+            seen.add(e["id"])
+            name = (e.get("title") or "").lower()
+            if not CLIP_MIN_SECONDS <= e["duration"] <= CLIP_MAX_SECONDS or BAD_TITLE.search(name):
+                continue
+            if not all(w in name for w in title_words[:2]):
+                continue
+            picked.append(e)
+            if len(picked) >= k:
+                return picked
+    return picked
+
+
+def download_video(video_url, dest_stem: Path) -> Path | None:
     subprocess.run(["yt-dlp", "-q", "--no-warnings", "--no-playlist", "-N", "8",
                     "-f", "bv*[height<=480][ext=mp4]/bv*[height<=480]/b[height<=480]/b",
-                    "-o", str(work / "video.%(ext)s"), video_url],
-                   capture_output=True, text=True, timeout=1800)
-    files = [f for f in work.glob("video.*") if not f.name.endswith((".part", ".ytdl"))]
-    if not files:
-        raise RuntimeError("download failed")
-    return files[0]
+                    "-o", f"{dest_stem}.%(ext)s", video_url],
+                   capture_output=True, text=True, timeout=900)
+    files = [f for f in dest_stem.parent.glob(dest_stem.name + ".*") if not f.name.endswith((".part", ".ytdl"))]
+    return files[0] if files else None
 
 
-def grab_frame(url, t, dest):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", url,
-                    "-frames:v", "1", "-q:v", "3", str(dest)],
-                   capture_output=True, timeout=90)
+def grab_frame(video, t, dest):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(video),
+                    "-frames:v", "1", "-q:v", "3", str(dest)], capture_output=True, timeout=90)
     return dest.exists() and dest.stat().st_size > 0
 
 
 def frame_quality(path):
-    """Return (ok, thumbnail) — rejects black/blank frames and flat title cards."""
+    """Return (ok, thumbnail): rejects black/blank frames and flat title cards."""
     img = Image.open(path).convert("L")
     stat = ImageStat.Stat(img)
     mean, std = stat.mean[0], stat.stddev[0]
-    # title cards / intertitles: mostly dark with a little bright text => few mid-tones
     hist = img.histogram()
-    total = sum(hist)
-    midtones = sum(hist[40:200]) / total
-    ok = 25 < mean < 235 and std > 20 and midtones > 0.35
+    midtones = sum(hist[40:200]) / sum(hist)
+    ok = 30 < mean < 230 and std > 25 and midtones > 0.4
     return ok, img.resize((16, 16))
 
 
-def too_similar(thumb, others, threshold=10):
-    a = list(thumb.getdata())
+def too_similar(thumb, others, threshold=12):
+    a = thumb.tobytes()
     for o in others:
-        b = list(o.getdata())
+        b = o.tobytes()
         if sum(abs(x - y) for x, y in zip(a, b)) / len(a) < threshold:
             return True
     return False
 
 
 def extract_frames(movie, folder, n):
-    existing = sorted(folder.glob("[0-9][0-9][0-9].jpg"))
-    if len(existing) >= n:
-        return existing[:n]
-    src = find_source(movie)
-    if not src:
-        raise RuntimeError("no full-length upload found")
-    video_url = src.get("url") or f"https://www.youtube.com/watch?v={src['id']}"
-    log(f"    source: {src.get('title')} ({src['duration'] / 60:.0f} min) {video_url}")
-    work = folder / "_work"
-    url = str(download_video(video_url, work))
-    duration = float(src["duration"])
-    # skip opening credits / closing credits
-    start, end = duration * 0.05, duration * 0.95
-    thumbs = [frame_quality(p)[1] for p in existing]
-    kept = list(existing)
-    slots = n - len(kept)
-    # try more timestamps than needed, interleaved so every part of the film is covered
-    candidates = [start + (end - start) * (i + 0.5) / (n * 3) for i in range(n * 3)]
-    order = candidates[1::3] + candidates[0::3] + candidates[2::3]
-    tmp = folder / "_tmp.jpg"
-    for t in order:
-        if slots == 0:
-            break
-        tmp.unlink(missing_ok=True)
-        if not grab_frame(url, t, tmp):
-            continue
-        ok, thumb = frame_quality(tmp)
-        if not ok or too_similar(thumb, thumbs):
-            continue
-        thumbs.append(thumb)
-        dest = folder / f"t{int(t):06d}.jpg"
-        tmp.rename(dest)
-        kept.append(dest)
-        slots -= 1
-    tmp.unlink(missing_ok=True)
-    shutil.rmtree(work, ignore_errors=True)
-    # renumber chronologically: 001.jpg ... (two-phase rename avoids collisions)
+    """Download clips and save n frames as 001.jpg... Writes frames.json with each frame's source."""
     meta_file = folder / "frames.json"
-    meta = json.loads(meta_file.read_text()) if meta_file.exists() else {}
-    timed = [(meta.get(p.stem, {}).get("t", 0), p) for p in existing] + \
-            [(int(p.stem[1:]), p) for p in kept if p.name.startswith("t")]
-    timed.sort(key=lambda x: x[0])
-    staged = []
-    for i, (t, p) in enumerate(timed, 1):
-        s = folder / f"_stage{i:03d}.jpg"
-        p.rename(s)
-        staged.append((f"{i:03d}", t, s))
-    new_meta = {"source": video_url, "source_title": src.get("title")}
-    for fid, t, s in staged:
-        s.rename(folder / f"{fid}.jpg")
-        new_meta[fid] = {"t": t}
-    meta_file.write_text(json.dumps(new_meta, indent=2))
-    if existing:  # ids shifted, so old descriptions no longer line up
-        (folder / "descriptions.json").unlink(missing_ok=True)
+    existing = sorted(folder.glob("[0-9][0-9][0-9].jpg"))
+    if len(existing) >= n and meta_file.exists():
+        return existing[:n]
+    for f in existing:
+        f.unlink()
+    (folder / "descriptions.json").unlink(missing_ok=True)
+
+    clips = find_clips(movie, CLIPS_PER_MOVIE + 1)  # one reserve clip covers any shortfall
+    if not clips:
+        raise RuntimeError("no clips found")
+    work = folder / "_work"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    kept, thumbs, meta = [], [], {}
+    per_clip = -(-n // min(len(clips), CLIPS_PER_MOVIE))  # ceil
+    try:
+        for ci, clip in enumerate(clips):
+            if len(kept) >= n:
+                break
+            url = clip.get("url") or f"https://www.youtube.com/watch?v={clip['id']}"
+            video = download_video(url, work / f"clip{ci}")
+            if not video:
+                log(f"    download failed: {clip.get('title')}")
+                continue
+            log(f"    clip: {clip.get('title')} ({clip['duration']:.0f}s)")
+            # this clip's share, plus whatever earlier clips fell short by
+            want = min(n - len(kept), (ci + 1) * per_clip - len(kept))
+            dur = float(clip["duration"])
+            start, end = min(5.0, dur * 0.05), min(dur * 0.93, dur - 25)  # skip channel intros / end-card screens
+            cands = [start + (end - start) * (i + 0.5) / (want * 3) for i in range(want * 3)]
+            order = cands[1::3] + cands[0::3] + cands[2::3]  # spread first, then fill in
+            got = []
+            for t in order:
+                if len(got) >= want:
+                    break
+                tmp = work / "tmp.jpg"
+                tmp.unlink(missing_ok=True)
+                if not grab_frame(video, t, tmp):
+                    continue
+                ok, thumb = frame_quality(tmp)
+                if not ok or too_similar(thumb, thumbs):
+                    continue
+                thumbs.append(thumb)
+                dest = work / f"c{ci}_{t:08.2f}.jpg"
+                tmp.rename(dest)
+                got.append((t, dest, url, clip.get("title")))
+            kept.extend(sorted(got, key=lambda g: g[0]))
+            video.unlink(missing_ok=True)
+        for i, (t, path, url, title) in enumerate(kept[:n], 1):
+            fid = f"{i:03d}"
+            shutil.move(str(path), folder / f"{fid}.jpg")
+            meta[fid] = {"source": url, "source_title": title, "t": round(t, 1)}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    meta_file.write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     return sorted(folder.glob("[0-9][0-9][0-9].jpg"))
 
 
 def write_description(movie, folder, descriptions, meta):
-    lines = [f"# {movie['title']} ({movie['year']})", "", movie["description"], "",
-             f"Source: {meta.get('source', 'unknown')}", "", "## Keyframes", ""]
-    for fid in sorted(descriptions):
-        t = int(meta.get(fid, {}).get("t", 0))
-        lines.append(f"- **{fid}** ({t // 60:02d}:{t % 60:02d}): {descriptions[fid]}")
+    lines = [f"# {movie['title']} ({movie['year']})", "", movie["description"], "", "## Keyframes", ""]
+    for fid in sorted(meta):
+        t = int(meta[fid].get("t", 0))
+        desc = descriptions.get(fid, "Description pending (rerun without --no-describe).")
+        lines.append(f"- **{fid}** ({meta[fid].get('source_title')} @ {t // 60}:{t % 60:02d}): {desc}")
     (folder / "description.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -325,18 +336,45 @@ def process_movie(client, movie, n, describe=True):
     folder = ROOT / slugify(movie["title"])
     folder.mkdir(parents=True, exist_ok=True)
     frames = extract_frames(movie, folder, n)
-    meta = json.loads((folder / "frames.json").read_text()) if (folder / "frames.json").exists() else {}
+    if len(frames) < n * 0.8:
+        shutil.rmtree(folder, ignore_errors=True)
+        raise RuntimeError(f"only {len(frames)} usable frames")
+    meta = json.loads((folder / "frames.json").read_text())
     desc_file = folder / "descriptions.json"
     descriptions = json.loads(desc_file.read_text()) if desc_file.exists() else {}
     if describe:
         for f in frames:
-            if f.stem in descriptions:
-                continue
-            descriptions[f.stem] = describe_frame(client, f, movie)
-            desc_file.write_text(json.dumps(descriptions, indent=2))
+            if f.stem not in descriptions:
+                descriptions[f.stem] = describe_frame(client, f, movie)
+                desc_file.write_text(json.dumps(descriptions, indent=2, ensure_ascii=False))
     write_description(movie, folder, descriptions, meta)
     log(f"    saved {len(frames)} frames, {len(descriptions)} descriptions -> {folder.relative_to(REPO)}")
     return len(frames)
+
+
+def describe_existing(client):
+    """Describe frames already on disk (no downloads): fills descriptions.json and rewrites description.md."""
+    movies = json.loads((ROOT / "movies.json").read_text())
+    for i, movie in enumerate(movies, 1):
+        folder = ROOT / slugify(movie["title"])
+        meta_file = folder / "frames.json"
+        if not meta_file.exists():
+            continue
+        meta = json.loads(meta_file.read_text())
+        desc_file = folder / "descriptions.json"
+        descriptions = json.loads(desc_file.read_text()) if desc_file.exists() else {}
+        frames = sorted(folder.glob("[0-9][0-9][0-9].jpg"))
+        log(f"[{i}/{len(movies)}] {movie['title']}: {sum(f.stem not in descriptions for f in frames)} to describe")
+        for f in frames:
+            if f.stem in descriptions:
+                continue
+            try:
+                descriptions[f.stem] = describe_frame(client, f, movie)
+            except Exception as e:
+                log(f"    {f.name} failed: {e}")
+                continue
+            desc_file.write_text(json.dumps(descriptions, indent=2, ensure_ascii=False))
+        write_description(movie, folder, descriptions, meta)
 
 
 def main():
@@ -344,10 +382,13 @@ def main():
     ap.add_argument("--movies", type=int, default=20)
     ap.add_argument("--frames", type=int, default=25, help="frames per movie")
     ap.add_argument("--llm-list", action="store_true", help="ask the LLM for the movie list instead of the curated one")
-    ap.add_argument("--no-describe", action="store_true", help="skip Groq frame descriptions")
+    ap.add_argument("--no-describe", action="store_true", help="skip frame descriptions (no LLM calls)")
+    ap.add_argument("--describe-only", action="store_true", help="only describe frames already downloaded")
     args = ap.parse_args()
 
     client = groq_client()
+    if args.describe_only:
+        return describe_existing(client)
     ROOT.mkdir(exist_ok=True)
     list_file = ROOT / "movies.json"
     if args.llm_list:
@@ -356,8 +397,8 @@ def main():
         movies = json.loads(list_file.read_text())
     else:
         movies = CURATED
-    # backups beyond the requested count, used when a film can't be sourced
     pool = movies + [m for m in CURATED if m["title"] not in {x["title"] for x in movies}]
+    pool = [m for m in pool if slugify(m["title"]) not in SKIP_EXISTING]
 
     done, total = [], 0
     for movie in pool:
@@ -369,12 +410,9 @@ def main():
         except Exception as e:
             log("    FAILED:", e)
             continue
-        if count < args.frames // 2:
-            log("    too few usable frames, skipping")
-            continue
         done.append(movie)
         total += count
-    list_file.write_text(json.dumps(done, indent=2, ensure_ascii=False))
+        list_file.write_text(json.dumps(done, indent=2, ensure_ascii=False))
     log(f"Done: {len(done)} movies, {total} frames")
 
 

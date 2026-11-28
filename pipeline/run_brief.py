@@ -192,18 +192,43 @@ def load_brief(src: Path, images: list[str], audio: list[str], inputs_dir: Path)
 
 
 def scene_catalog() -> list[dict]:
-    """Every movie frame described in movies/<movie>/INSTRUCTIONS.md as '<id>: description'."""
+    """Every usable movie frame in the library. Two formats are read:
+    - movies/<movie>/INSTRUCTIONS.md with '<id>: description' lines (hand-written, e.g. startrek)
+    - movies/<movie>/description.md from prep-work/extract_screenshots.py with '- **<id>** (clip @ t): description'
+      lines; frames whose description is still pending or starts with 'UNUSABLE' are skipped."""
     scenes = []
-    for instr in sorted((ROOT / "movies").glob("*/INSTRUCTIONS.md")):
-        movie = instr.parent
-        for m in re.finditer(r"^\s*([\w-]+):\s*(.+)$", instr.read_text(), flags=re.M):
-            frame = next((p for p in movie.glob(f"{m.group(1)}.*") if p.suffix.lower() in IMAGE_EXT), None)
-            if frame:
-                scenes.append({"scene_id": f"{movie.name}/{m.group(1)}", "movie": movie.name,
-                               "frame": str(frame.relative_to(ROOT)), "description": m.group(2).strip()})
+    for movie in sorted(p for p in (ROOT / "movies").iterdir() if p.is_dir()):
+        def add(fid: str, desc: str, title: str = "") -> None:
+            frame = next((f for f in movie.glob(f"{fid}.*") if f.suffix.lower() in IMAGE_EXT), None)
+            desc = desc.strip()
+            if frame and desc and not desc.lower().startswith(("unusable", "description pending")):
+                scenes.append({"scene_id": f"{movie.name}/{fid}", "movie": movie.name, "frame": str(frame.relative_to(ROOT)),
+                               "description": f"{title}: {desc}" if title else desc})
+
+        if (movie / "INSTRUCTIONS.md").exists():
+            for m in re.finditer(r"^\s*([\w-]+):\s*(.+)$", (movie / "INSTRUCTIONS.md").read_text(), flags=re.M):
+                add(m.group(1), m.group(2))
+        elif (movie / "description.md").exists():
+            text = (movie / "description.md").read_text()
+            title = next((ln.lstrip("# ").strip() for ln in text.splitlines() if ln.startswith("# ")), movie.name)
+            # the clip label can contain brackets itself; it always ends with "@ m:ss)"
+            for m in re.finditer(r"^- \*\*(\w+)\*\*(?: \(.*?@ \d+:\d\d\))?:\s*(.+)$", text, flags=re.M):
+                add(m.group(1), m.group(2), title)
     if not scenes:
-        raise SystemExit("no scenes found: add movies/<movie>/<id>.png plus '<id>: description' in INSTRUCTIONS.md")
+        raise SystemExit("no scenes found: run prep-work/extract_screenshots.py or add movies/<movie>/INSTRUCTIONS.md")
     return scenes
+
+
+def offer_scenes(scenes: list[dict], rng: random.Random, movies: int = 6, per_movie: int = 3) -> list[dict]:
+    """A small random slice of the library for the planner: a few films, a few frames each. Keeps the prompt within
+    the LLM's token limits and makes every run look at different films."""
+    by_movie: dict[str, list[dict]] = {}
+    for sc in scenes:
+        by_movie.setdefault(sc["movie"], []).append(sc)
+    picked = rng.sample(sorted(by_movie), min(movies, len(by_movie)))
+    offer = [sc for m in picked for sc in rng.sample(by_movie[m], min(per_movie, len(by_movie[m])))]
+    rng.shuffle(offer)
+    return offer
 
 
 # ---------------------------------------------------------------- product reference
@@ -522,11 +547,11 @@ def main() -> None:
         log(f"product reference: {refs} ({product_desc[:80]})")
         save()
 
-        scenes = scene_catalog()
-        rng.shuffle(scenes)
-        if len(scenes) > 2:  # offer a random subset so runs don't all gravitate to the same "best" frame
-            scenes = scenes[:max(2, round(len(scenes) * 0.67))]
+        library = scene_catalog()
+        scenes = offer_scenes(library, rng)  # a different slice of the library every run
         traces["scenes_offered"] = [s["scene_id"] for s in scenes]
+        log(f"scenes: {len(scenes)} frames from {len({s['movie'] for s in scenes})} films "
+            f"(library: {len(library)} frames, {len({s['movie'] for s in library})} films)")
         angles = rng.sample(CREATIVE_ANGLES, 2)
         concept = plan(brief, scenes, product_desc, soundtrack, angles, steps)
         scene = next(s for s in scenes if s["scene_id"] == concept["scene_id"])

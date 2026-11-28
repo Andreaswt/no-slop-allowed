@@ -1,0 +1,31 @@
+# Ghostbusters (1984)
+
+Three parapsychologists start a ghost-catching business in New York City, with proton packs and the Ecto-1.
+
+## Keyframes
+
+- **001** (He Slimed Me | Ghostbusters 1984 | Ghostbusters @ 0:14): Ornate hotel corridor, wide: a Ghostbuster in a beige jumpsuit with a proton pack creeps forward, wand raised. Mood: spooky, comic suspense. Product slot: on the hallway bench.
+- **002** (He Slimed Me | Ghostbusters 1984 | Ghostbusters @ 0:33): Hotel corridor floor littered with toilet rolls, cups and debris next to a room-service linen cart. Mood: aftermath of a ghost attack. Product slot: among the debris on the floor or on the cart.
+- **003** (He Slimed Me | Ghostbusters 1984 | Ghostbusters @ 1:31): Close-up of Ray (goggles on his head, proton pack straps) staring off-screen, startled, in a dim hallway. Mood: alarmed. Product slot: reaction shot (he stares at it).
+- **004** (He Slimed Me | Ghostbusters 1984 | Ghostbusters @ 2:29): Close-up of Venkman holding a proton wand to his face as he talks, deadpan. Mood: dry humour. Product slot: swap the wand for the product, held up like a mic.
+- **005** (He Slimed Me | Ghostbusters 1984 | Ghostbusters @ 3:27): Medium shot from behind: a hotel manager in a dark suit stands at tall wooden double doors. Mood: nervous anticipation. Product slot: a hotel 'do not disturb' sign or held behind his back.
+- **006** (He Slimed Me | Ghostbusters 1984 | Ghostbusters @ 5:22): Medium close-up: Ray in goggles and proton pack, singed wallpaper and small flames around him. Mood: dazed after a blast. Product slot: on his shoulder strap.
+- **007** (He Slimed Me | Ghostbusters 1984 | Ghostbusters @ 6:20): Dark floor, close: a ghost trap sparks and glows pink-purple as it snaps shut. Mood: triumph, sci-fi energy. Product slot: replace the trap with the product glowing.
+- **008** (Stay Puft Showdown | Ghostbusters 1984 | Ghostbusters @ 0:55): Night rooftop of a skyscraper temple: stone obelisks and stairs amid the city lights. Mood: ominous climax set. Product slot: on the altar stones.
+- **009** (Stay Puft Showdown | Ghostbusters 1984 | Ghostbusters @ 1:35): Close group shot bathed in pink light: three Ghostbusters stare up in awe and horror. Mood: 'what is that?!'. Product slot: reaction shot to a giant product looming above.
+- **010** (Stay Puft Showdown | Ghostbusters 1984 | Ghostbusters @ 2:35): Night city street: cars and taxis in traffic outside lit apartment buildings. Mood: urban 1980s NYC. Product slot: billboard or bus-side ad.
+- **011** (Stay Puft Showdown | Ghostbusters 1984 | Ghostbusters @ 3:55): High angle at night: Ghostbusters fire proton streams at the giant marshmallow mascot towering between buildings. Mood: epic finale. Product slot: swap the giant mascot for a giant product.
+- **012** (Stay Puft Showdown | Ghostbusters 1984 | Ghostbusters @ 4:35): Close-up of Egon (round glasses) peering intently against a stone wall at night. Mood: scientific concentration. Product slot: he examines it.
+- **013** (Stay Puft Showdown | Ghostbusters 1984 | Ghostbusters @ 5:35): Rooftop at night: three Ghostbusters fire orange crossing proton streams at the huge marshmallow figure. Mood: heroic, explosive. Product slot: the target of the streams.
+- **014** (ghostbusters (1984) - the mayor of new york summons the ghostbusters @ 0:13): Mayor's office: a fire chief, cop and officials argue around a desk, with portraits on the walls. Letterboxed, with a small channel watermark. Mood: bureaucratic chaos. Product slot: on the desk.
+- **015** (ghostbusters (1984) - the mayor of new york summons the ghostbusters @ 1:25): Office, two-shot: Winston (plaid shirt) and Venkman (tweed jacket) side by side looking toward the mayor. Watermark. Mood: deadpan pitch. Product slot: held up by Venkman.
+- **016** (ghostbusters (1984) - the mayor of new york summons the ghostbusters @ 2:53): Close-up of the mayor at his desk, flags behind him, looking unsure. Watermark. Mood: indecision. Product slot: on the desk in the foreground.
+- **017** (ghostbusters (1984) - the mayor of new york summons the ghostbusters @ 3:11): Over-the-shoulder close-up: the mayor listens with a worried frown. Watermark. Mood: being persuaded. Product slot: offered toward him.
+- **018** (ghostbusters (1984) - the mayor of new york summons the ghostbusters @ 4:04): Dusk, wide: the Central Park lawn with a skyscraper skyline under swirling storm clouds. Watermark. Mood: eerie calm. Product slot: floating above the skyline.
+- **019** (ghostbusters (1984) - the mayor of new york summons the ghostbusters @ 4:58): Street crowd cheering and pumping fists as the Ghostbusters walk through with police. Watermark. Mood: hero's welcome. Product slot: carried or waved by a fan.
+- **020** (ghostbusters (1984) - the mayor of new york summons the ghostbusters @ 5:51): Extreme low angle: an art-deco skyscraper rising into dark, roiling clouds. Watermark. Mood: apocalyptic. Product slot: on top of the tower.
+- **021** (ghostbusters (1984) - the mayor of new york summons the ghostbusters @ 6:44): Wide street: a police car flipped by a cracked, steaming road as a crowd and an ambulance look on. Watermark. Mood: disaster scene. Product slot: in the rubble.
+- **022** (Ghostbusters: Fighting Gozer Ending Scene (Bill Murray, Dan Aykroyd, Ernie Hudson, Harold Ramis) @ 1:16): Night rooftop, two-shot: Ray and Venkman in jumpsuits and proton packs exchange looks. Small channel watermark. Mood: wry banter before battle. Product slot: between them.
+- **023** (Ghostbusters: Fighting Gozer Ending Scene (Bill Murray, Dan Aykroyd, Ernie Hudson, Harold Ramis) @ 6:02): Dark medium close-up: Venkman in his jumpsuit looks down, unimpressed. Watermark. Mood: deadpan. Product slot: he looks at it.
+- **024** (Ghostbusters: Fighting Gozer Ending Scene (Bill Murray, Dan Aykroyd, Ernie Hudson, Harold Ramis) @ 9:13): Rooftop: Ghostbusters fire orange proton streams at the marshmallow giant, whose face looms left. Watermark. Mood: climax. Product slot: the target.
+- **025** (“If There’s a Steady Paycheck, I’ll Believe Anything You Say” | Ghostbusters (1984) | Now Playing @ 4:35): Street, daytime: Venkman in a red shirt talks to a curly-haired woman (back to camera). Mood: charming flirtation. Product slot: he offers it to her.

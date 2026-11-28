@@ -9,7 +9,10 @@
 ```bash
 FAL_API_KEY=your-fal-key
 GROQ_API_KEY=your-groq-key
+GEMINI_API_KEY=your-gemini-key   # recommended: the judge watches the whole clip with Gemini (free AI Studio key)
 ```
+
+Without `GEMINI_API_KEY` the judge falls back to Qwen on Groq (still frames plus transcript), then to fal.
 
 **3. Run a brief:**
 
