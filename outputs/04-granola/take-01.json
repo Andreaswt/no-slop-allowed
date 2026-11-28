@@ -1,0 +1,31 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a221fc-12f9-7170-96c3-3cbaf8d16b1a",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/3.png",
+    "product": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/assets/products/granola-og.png",
+    "prompt": "A scene from a 1960s sci-fi TV series on a starship bridge with blinking retro consoles. The doctor (left, arms crossed) and the Vulcan science officer (right) stand side by side. 0-4s: the intercom whistles and a voice announces: \"Next briefing in one minute. Then the one after that.\" The doctor groans and rubs his temples. 4-9s: the Vulcan holds up a slim retro tablet; close-up of its screen showing the Granola app from Image 1, the spiral granola logo at the top and neat meeting notes and bullet-point summaries typing themselves out automatically. 9-15s: the doctor reads the screen, uncrosses his arms, grins and says: \"Spock, it even took my notes.\" The Vulcan raises one eyebrow: \"Logical, Doctor.\" Sound: bridge ambience, intercom whistle, soft computer chirps, a light 1960s orchestral sting at the end.",
+    "duration": 15,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab44659/S0V0QNCPdTjaVGYuIoITj_3.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab44659/ikiRyQveDwE1S3USaiGbi_granola-og.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks in Image 1. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. A scene from a 1960s sci-fi TV series on a starship bridge with blinking retro consoles. The doctor (left, arms crossed) and the Vulcan science officer (right) stand side by side. 0-4s: the intercom whistles and a voice announces: \"Next briefing in one minute. Then the one after that.\" The doctor groans and rubs his temples. 4-9s: the Vulcan holds up a slim retro tablet; close-up of its screen showing the Granola app from Image 1, the spiral granola logo at the top and neat meeting notes and bullet-point summaries typing themselves out automatically. 9-15s: the doctor reads the screen, uncrosses his arms, grins and says: \"Spock, it even took my notes.\" The Vulcan raises one eyebrow: \"Logical, Doctor.\" Sound: bridge ambience, intercom whistle, soft computer chirps, a light 1960s orchestral sting at the end.",
+    "duration": 15,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality"
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab4465b/h2zlJbmClSooFN7pjYWBO_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/take-01.mp4",
+    "seed": 653177400,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the Granola notepad app interface from <Picture 1>, featuring the distinct spiral logo and clean digital typography.\n<Subject 2> is the ship's doctor shown on the left of the opening frame, wearing a blue 1960s-style uniform.\n<Subject 3> is the Vulcan science officer on the right of the opening frame, characterized by pointed ears, arched eyebrows, and a blue uniform.\n\nsummary:\n[keyframe completion + reference generation] The video begins on the attached opening frame aboard a 1960s sci-fi starship bridge, where <Subject 2> and <Subject 3> react to consecutive meeting announcements before <Subject 3> presents the automated meeting notes on a tablet running <Subject 1> from <Picture 1>.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2]): attribute_transfer - Screen layout, logo, and typography transfer onto a handheld futuristic tablet display.\n<Subject 1> (appears in [Shot 2]): fully_preserved - Displays the Granola branding, spiral icon, and automatic note formatting.\n<Subject 2> (appears in [Shot 1], [Shot 3]): fully_preserved - Maintains facial features, hairstyle, and blue uniform from the initial frame.\n<Subject 3> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Retains Vulcan facial structure, hairstyle, and uniform from the initial frame.\n\ndetailed_description:\nThe video adheres strictly to a 1960s color-broadcast television aesthetic, featuring visible 35mm film grain, stage lighting, and mid-century retro-futuristic consoles.\n\n[Shot 1] The scene opens exactly on the attached opening frame in a Static Shot. An intercom whistle chirps overhead, followed by an announcer's voice (S1) over the PA: <d>[English] Next briefing in one minute. Then the one after that.</d>. <Subject 2> (S2) grimaces, groaning softly as he lowers his arms from his chest and rubs his temples in frustration. Beside him, <Subject 3> turns slightly toward his console.\n\n[Shot 2] At 00:04.000, the shot cuts to an over-the-shoulder close-up with a Push In at slow speed with small amplitude. <Subject 3> raises a slim, metallic retro data tablet. The screen illuminates with <Subject 1> matching <Picture 1>, displaying the black spiral granola logo at the top. Beneath it, concise meeting summaries and bullet points rapidly type themselves out across the clean digital interface.\n\n[Shot 3] At 00:09.000, the shot cuts to a medium two-shot tracking slightly left at slow speed. <Subject 2> glances at the screen, his expression brightening into an amused smile as he uncrosses his arms and looks at <Subject 3>, saying: <d>[English] Spock, it even took my notes.</d>. <Subject 3> (S3) holds the tablet steady, raises his right eyebrow, and replies deadpan: <d>[English] Logical, Doctor.</d>.\n\noverall_soundscape:\nLow ambient starship engine rumble, rhythmic high-pitched electronic bridge chirps, and a sharp acoustic boatswain whistle preceding the speaker announcement.\n\nnon_diegetic_music:\nA brief, vintage 1960s dramatic orchestral brass and woodwind sting swells softly under the final spoken line and punctuate the closing beat."
+  },
+  "est_cost_usd": 0.75,
+  "seconds": 32.1
+}

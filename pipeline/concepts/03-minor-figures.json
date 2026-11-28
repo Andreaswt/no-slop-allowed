@@ -1,0 +1,10 @@
+{
+  "brief": "briefs/03-minor-figures.md",
+  "scene": "movies/startrek/4.png",
+  "product": "assets/products/minor-figures.png",
+  "model": "h3-ref",
+  "duration": 15,
+  "extra": {"prompt_expansion_mode": "quality"},
+  "concept": "Time travellers stuck in a 1980s office suffer burnt office coffee until the engineer produces Minor Figures oat milk.",
+  "prompt": "A scene from a 1980s sci-fi comedy film in a wood-panelled office with venetian blinds. 0-4s: the man in the beige sweater pours thick burnt black coffee from the glass carafe and hands a mug to the man in the brown jacket sitting on the desk; he sniffs it and grimaces in disgust. 4-9s: the moustached man in the red jacket brings his hands out from behind his back holding the Minor Figures Barista Oat M*lk carton from Image 1, and pours it into the mug; close-up of creamy oat milk swirling into the coffee, the carton's line-drawn logo clearly visible. 9-15s: the man on the desk takes a sip, his eyes widen, a slow smile spreads and he says: \"Now that is a proper cup of coffee.\" The three men clink mugs. Sound: office hum, coffee pouring, a warm jazzy 1980s comedy score."
+}

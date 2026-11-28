@@ -1,0 +1,31 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a221f5-1d64-7e32-92d0-6bd089a61df5",
+  "inputs": {
+    "scene": "movies/startrek/4.png",
+    "product": "/private/tmp/claude-501/-Users-andreastrolle-Documents-Repositories-no-slop-allowed/8a9a67b9-601f-4d8c-a583-a9e843feff10/scratchpad/product-zap.jpg",
+    "prompt": "The man in the beige sweater turns and hands Scotty the soda can from Image 1. Scotty takes it, studies the label suspiciously, then cracks it open.",
+    "duration": 5,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab4462b/rB8w9x7kJZjsjqzoTjgjD_4.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab4462c/OEs2rN7e1aZKZcsfDF0_v_product-zap.jpg"
+    ],
+    "prompt": "The product shown in Image 1 is physically present in this scene and looks exactly like Image 1. Keep the original set, characters, costumes, lighting and vintage film grain. The man in the beige sweater turns and hands Scotty the soda can from Image 1. Scotty takes it, studies the label suspiciously, then cracks it open.",
+    "duration": 5,
+    "resolution": "480P",
+    "prompt_expansion_mode": "balanced"
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab4462c/S9I-CP7AbZ1LobrF6YD9f_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/clips/test-office-zap.mp4",
+    "seed": 109381747,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the teal blue soda can from <Image 1>, featuring a bold orange \"ZAP\" logo with a blue outline.\n<Subject 2> is the man in the beige sweater from <Video 2>, seen from the back, wearing glasses.\n<Subject 3> is Scotty, the seated man in <Video 2>, wearing a brown work jacket and tan trousers, with a weary expression.\n<Subject 4> is the man in the red varsity jacket from <Video 2>, standing with a mustache and a mustache.\n\nsummary:\n[reference generation + video continuation] The target video shows the man in the beige sweater handing the ZAP soda can to Scotty, who inspects it before opening it.\n\nretention_analysis:\n<Subject 1 (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the teal color and \"ZAP\" logo are maintained exactly.\n<Subject 2 (appears in [Shot 1], [Shot 2]): fully_preserved - beige sweater and glasses are maintained.\n<Subject 3 (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - brown jacket and facial features are maintained.\n<Subject 4 (appears in [Shot 1]): fully_preserved - red varsity jacket and mustache are maintained.\n\ndetailed_description:\nThe video is captured in a vintage cinematic style with a heavy film grain and warm, muted indoor lighting reminiscent of a 1970s drama.\n[Shot 1] The shot begins on the first frame of <Video 2>. <Subject 2> stands with his back to the camera, facing <Subject 3> who sits on the desk and <Subject 4> who stands to the right. The setting is a wood-paneled office with blinds on the window. <Subject 2> turns his body slightly and extends <Subject 1> out toward <Subject 3>, offering it.\n[Shot 2] At 00:01.500, the camera cuts to a medium close-up as <Subject 3> reaches out and takes <Subject 1> from <Subject 2>. <Subject 3> holds the can up to his face, narrowing his eyes as he studies the orange \"ZAP\" label with a suspicious, skeptical expression. The lighting reflects off the metallic surface of the can.\n[Shot 3] At 00:03.200, the camera zooms in slightly on <Subject 3>'s hands. <Subject 3> uses his thumb to pull the tab of <Subject 1> upward. A sharp, metallic crack and hiss are heard as the can is opened. A small puff of carbonation escapes from the top as <Subject 3> sniffs it.\n\noverall_soundscape:\nAmbient hum of a busy office with distant chatter, the rustle of clothing as characters move, and the distinct sharp metallic crack and pressurized hiss of a soda can opening.\n\nnon_diegetic_music:\nN/A"
+  },
+  "est_cost_usd": 0.25,
+  "seconds": 16.2
+}

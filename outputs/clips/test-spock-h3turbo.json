@@ -1,0 +1,27 @@
+{
+  "step": "animate",
+  "model": "h3-turbo",
+  "endpoint": "minimax/h3-max-turbo/image-to-video",
+  "request_id": "01a221f4-ce3c-7ca0-8cb0-b00849a5139f",
+  "inputs": {
+    "scene": "movies/startrek/2.png",
+    "product": null,
+    "prompt": "Spock slowly raises one eyebrow, pauses, then says calmly: 'Fascinating.'",
+    "duration": 5,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab44629/DkWNa30XnAEDxi4AjjQjY_2.png",
+    "prompt": "Spock slowly raises one eyebrow, pauses, then says calmly: 'Fascinating.'",
+    "duration": 5,
+    "resolution": "480P",
+    "prompt_expansion_mode": "balanced"
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab4462a/SXlKcedsfzaq5H8sPhlh0_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/clips/test-spock-h3turbo.mp4",
+    "expanded_prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: <Picture 1> This is a cinematic live-action close-up of a Vulcan man (S1) with straight dark hair styled in a sharp bowl-cut and distinct pointed ears. He is wearing a light blue command division uniform with a high black turtleneck collar. The background is a soft-focus, minimalist grey interior corridor with neutral studio lighting that creates gentle shadows on his face. [Shot 1] The camera remains a Static close-up as (S1) very slowly and deliberately raises his left eyebrow, his expression remaining largely stoic and analytical. He pauses for a brief moment, looking slightly off-camera as if processing complex information. Then, (S1) speaks with a calm, resonant, and deeply logical voice: <d>[English] Fascinating.</d> His lips move with precision to articulate the word.\n\noverall_soundscape: The low, steady hum of a spaceship ventilation system provides a constant background drone. A faint intake of breath is heard just before he speaks, which is clear and vocalized.\n\nnon_diegetic_music: N/A"
+  },
+  "est_cost_usd": 0.125,
+  "seconds": 8.3
+}

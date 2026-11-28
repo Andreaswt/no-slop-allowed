@@ -1,0 +1,12 @@
+{
+  "brief": "briefs/01-ep-133.md",
+  "scene": "movies/startrek/3.png",
+  "product": "assets/products/ep-133.png",
+  "model": "h3-ref",
+  "duration": 15,
+  "extra": {
+    "prompt_expansion_mode": "quality"
+  },
+  "concept": "On the bridge the Vulcan samples the ship's bleeps into a beat on an EP-133; it takes over the whole bridge until even the grumpy doctor dances.",
+  "prompt": "A scene from a 1960s sci-fi TV series on a starship bridge with blinking retro consoles. The doctor (left, arms crossed) and the Vulcan science officer (right) stand side by side. 0-3s: the Vulcan calmly sets the small grey EP-133 sampler from Image 1 on the console and taps one pad; a crisp kick drum thumps. The doctor rolls his eyes. 3-7s: close-up of the Vulcan's fingers drumming the black and orange pads, the red segmented display flashing; the console beeps and computer chirps are chopped into a funky electronic beat. 7-11s: wide shot of the bridge: the console lights pulse in time with the beat, and the crew members in the background start bobbing and dancing at their stations in a stiff 1960s go-go style. 11-15s: the doctor finally cracks, uncrosses his arms and breaks into an enthusiastic twist dance; the Vulcan keeps playing with a perfectly straight face, raises one eyebrow and says: \"Fascinating.\" Sound: a groovy, punchy electronic beat built from starship bleeps, blips and console chirps, getting louder and fuller as it goes."
+}
