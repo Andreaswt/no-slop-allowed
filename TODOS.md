@@ -19,3 +19,24 @@ IDEA: old scenes from old nostalgic movies where we place the product or whateve
 - research how to evaluate good vs bad videos
 - idea 1: render videos in really low quality, and give maybe 10 variants to an "evaluator" llm so it can judge and improve
 - idea 2: any other ideas guys???
+
+prep for hidden brief:
+
+1 - audio/image only case
+2 - empty brief/no product to promote
+3 - abstract subjects, not products - i.e event
+4 - run brief multiple teams, see variance|
+
+
+tests:
+
+Brief 1: 
+URL: https://www.loogguitars.com
+Small guitars with three strings, designed to be easier for children to learn on. They are sold as simple, approachable first instruments.
+
+Brief 2:
+URL: https://getrocketbook.com
+A reusable notebook you write in with special pens, scan to the cloud with a phone app, then wipe clean with a damp cloth. It is aimed at people who take lots of handwritten notes and want less paper waste.
+
+
+
