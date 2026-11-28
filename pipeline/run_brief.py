@@ -1,0 +1,528 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["fal-client>=0.7", "python-dotenv>=1.0", "httpx>=0.27", "pillow>=10.3"]
+# ///
+"""Brief -> finished video. The harness: an LLM plans, a video model renders, a vision LLM judges and retries.
+
+    uv run pipeline/run_brief.py briefs/02-nike.md
+    uv run pipeline/run_brief.py briefs/my-brief/                 # folder: brief .md + any photos / audio in it
+    uv run pipeline/run_brief.py briefs/02-nike.md --image shoe.jpg --audio voiceover.mp3
+    uv run pipeline/run_brief.py briefs/02-nike.md --plan-only    # stop after planning (no video credits)
+
+Brief media: photos and audio are picked up from the brief folder, from links/paths inside the markdown, or from
+--image / --audio. Photos become the product reference; audio is transcribed, written around by the planner and
+pinned as the clip's soundtrack.
+
+Steps: load brief -> product reference (user photo, else the site's og:image, else a generated product shot)
+-> plan (LLM writes 3 concepts across the movie scene catalogue, then a director pass picks and polishes one)
+-> render (MiniMax H3 reference-to-video at 480P, opening on the exact movie frame)
+-> judge (vision LLM scores frames + transcript; below the bar it revises the prompt and re-renders)
+-> outputs/<brief>/<run-id>/final.mp4 + traces.json (also copied to outputs/<brief>/ as the latest run).
+
+Every run differs: a fresh random run seed drives the creative angles, scene order and video seed, and the
+planner samples at temperature 1.0. Pass --seed to make those choices repeatable (the LLM still varies).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import re
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import httpx
+
+sys.path.insert(0, str(Path(__file__).parent))
+import llm  # noqa: E402
+from animate import MODELS, ROOT, animate  # noqa: E402
+from inspect_clip import duration as media_duration  # noqa: E402
+from inspect_clip import inspect  # noqa: E402
+from product_image import product_image  # noqa: E402
+
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
+VIDEO_MODEL = "h3-ref"
+PASS_SCORE = 7.5
+
+# Variance driver: each run pushes the planner toward a different comedic/creative direction.
+CREATIVE_ANGLES = [
+    "deadpan understatement: the characters treat the product with total seriousness",
+    "slapstick escalation: one small action snowballs into chaos",
+    "fish out of water: the product is wildly out of place in this era and nobody questions it",
+    "heroic slow-motion moment: the product saves the day like a blockbuster climax",
+    "rivalry: two characters compete over the product",
+    "reverse expectation: the most sceptical character becomes the biggest fan",
+    "mystery reveal: the product is hidden at first and revealed with a dramatic sting",
+    "musical moment: rhythm, sound or music takes over the scene",
+    "ridiculous ritual: the characters handle the product with ceremonial reverence",
+    "calm in the storm: everything goes wrong except the person with the product",
+    "the product as a plot device that solves the scene's original problem",
+    "meta wink: a character briefly acknowledges the camera at the punchline",
+]
+
+PLANNER_SYSTEM = """You are the creative team for a video ad series that hijacks scenes from classic movies.
+A real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake
+scene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.
+
+Write for the video model (MiniMax H3 reference-to-video):
+- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.
+- The product is supplied as reference image(s) "Image 1" (and more). Call it by name and describe its look.
+- 10 to 15 seconds as 3 or 4 timed beats: "0-4s: ... 4-8s: ... 8-12s: ...". Setup -> product enters -> payoff.
+  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.
+- Refer to people ONLY by appearance (e.g. "the man in the gold shirt", "the officer in blue"). Never use actor
+  or character names, even when the frame descriptions use them.
+- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.
+- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.
+- The product is a physical object in the scene that characters touch and use. Software runs on a device a character
+  holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.
+- End with a "Sound:" line (ambience, effects, score) matching the film's era.
+
+Skip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product
+sliding, rolling or dropping into frame).
+
+What makes it good (this is a comedy sketch, not an ad):
+- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the
+  product actually does (from the brief). The gag only works with this product.
+- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product
+  collide with it.
+- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,
+  never a character explaining the product's benefits. Bad: "Nike. Logic in every stride." Good: a deadpan one-liner
+  that only makes sense because of what just happened on screen."""
+
+DIRECTOR_SYSTEM = """You are the creative director. Pick the concept that will make the best video and polish it
+into the final prompt for the video model. Judge on: (1) fun and surprise, (2) product clearly shown and true to the
+brief, (3) feasibility for an image-to-video model (simple clear actions that start from the given frame,
+no crowds doing complex choreography, no readable text required), (4) a clean story with a punchline.
+Score every concept 1-10 on those, pick the best, then make its joke sharper: cut anything that sounds like
+advertising copy and keep the product clearly shown. Brainstorm 5 alternative final lines (in character, specific to
+what just happened on screen, surprising, short) and use the funniest one; a line that could appear in any ad for
+any product is a failure.
+Keep the timed-beat format, quoted dialogue and the closing "Sound:" line. People are described by appearance only
+(no actor or character names) and there is no voice-over."""
+
+JUDGE_SYSTEM = """You review a generated ad clip from a frame contact sheet and the transcript of its audio. The
+sheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),
+so judge what happens, never the ordering. Cuts between wide shots and close-ups are intended. The second image is the product reference. Score 1-10 each:
+story (beats happen in order and read clearly), product (visible, recognisable, matches the reference),
+fidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),
+fun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good."""
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def log(msg: str) -> None:
+    print(f"[harness] {msg}", file=sys.stderr, flush=True)
+
+
+# ---------------------------------------------------------------- brief
+
+
+def _download(url: str, dest_dir: Path) -> Path | None:
+    try:
+        r = httpx.get(url, follow_redirects=True, timeout=60, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+    except httpx.HTTPError as e:
+        log(f"could not download {url}: {e}")
+        return None
+    name = re.sub(r"[^\w.-]", "_", Path(url.split("?")[0]).name) or "file"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    path = dest_dir / name
+    path.write_bytes(r.content)
+    return path
+
+
+def _as_png(path: Path) -> Path:
+    """Video/vision models and the judge want png/jpg; convert webp and friends."""
+    if path.suffix.lower() in {".png", ".jpg", ".jpeg"}:
+        return path
+    out = path.with_suffix(".png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), str(out)], check=True)
+    return out
+
+
+def load_brief(src: Path, images: list[str], audio: list[str], inputs_dir: Path) -> dict:
+    if src.is_dir():
+        md = sorted(src.glob("*.md"))
+        if not md:
+            raise SystemExit(f"no .md brief in {src}")
+        md_path, base = md[0], src
+        media = sorted(p for p in src.iterdir() if p.suffix.lower() in IMAGE_EXT | AUDIO_EXT)
+    else:
+        md_path, base, media = src, src.parent, []
+    text = md_path.read_text()
+
+    # Media referenced inside the markdown: ![](x.png), [voiceover](x.mp3), bare URLs or paths.
+    refs = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r"https?://\S+", text)
+    for ref in dict.fromkeys(r.rstrip(").,>") for r in refs):
+        ext = Path(ref.split("?")[0]).suffix.lower()
+        if ext not in IMAGE_EXT | AUDIO_EXT:
+            continue
+        p = _download(ref, inputs_dir) if ref.startswith("http") else (base / ref)
+        if p and p.exists():
+            media.append(p)
+    media += [Path(p) for p in images + audio]
+
+    urls = [u for u in re.findall(r"https?://[^\s)>\]]+", text)
+            if Path(u.split("?")[0]).suffix.lower() not in IMAGE_EXT | AUDIO_EXT]
+    title = next((ln.lstrip("# ").strip() for ln in text.splitlines() if ln.startswith("#")), md_path.stem)
+    imgs = [_as_png(p) for p in dict.fromkeys(media) if p.suffix.lower() in IMAGE_EXT]
+    auds = [p for p in dict.fromkeys(media) if p.suffix.lower() in AUDIO_EXT]
+    return {"path": str(md_path), "slug": (src if src.is_dir() else md_path).stem, "title": title, "text": text,
+            "url": urls[0] if urls else None, "images": [str(p) for p in imgs], "audio": [str(p) for p in auds]}
+
+
+# ---------------------------------------------------------------- scenes
+
+
+def scene_catalog() -> list[dict]:
+    """Every movie frame described in movies/<movie>/INSTRUCTIONS.md as '<id>: description'."""
+    scenes = []
+    for instr in sorted((ROOT / "movies").glob("*/INSTRUCTIONS.md")):
+        movie = instr.parent
+        for m in re.finditer(r"^\s*([\w-]+):\s*(.+)$", instr.read_text(), flags=re.M):
+            frame = next((p for p in movie.glob(f"{m.group(1)}.*") if p.suffix.lower() in IMAGE_EXT), None)
+            if frame:
+                scenes.append({"scene_id": f"{movie.name}/{m.group(1)}", "movie": movie.name,
+                               "frame": str(frame.relative_to(ROOT)), "description": m.group(2).strip()})
+    if not scenes:
+        raise SystemExit("no scenes found: add movies/<movie>/<id>.png plus '<id>: description' in INSTRUCTIONS.md")
+    return scenes
+
+
+# ---------------------------------------------------------------- product reference
+
+
+def _site_images(url: str) -> list[str]:
+    """Image URLs from the brand page: og/twitter share image first, then <img>/srcset images."""
+    try:
+        html = httpx.get(url, follow_redirects=True, timeout=30, headers={"User-Agent": "Mozilla/5.0"}).text
+    except httpx.HTTPError as e:
+        log(f"could not fetch {url}: {e}")
+        return []
+    found = []
+    for prop in ("og:image", "twitter:image"):
+        m = re.search(rf'<meta[^>]+(?:property|name)=["\']{prop}["\'][^>]*content=["\']([^"\']+)', html) or \
+            re.search(rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']{prop}["\']', html)
+        if m:
+            found.append(m.group(1))
+    for m in re.finditer(r'(?:src|data-src|srcset)=["\']([^"\']+)["\']', html, flags=re.I):
+        for part in m.group(1).split(","):
+            u = part.strip().split(" ")[0]
+            if re.search(r"\.(jpe?g|png|webp)(\?|$)", u, flags=re.I) and not re.search(
+                    r"logo|icon|favicon|sprite|avatar|badge|flag", u, flags=re.I):
+                found.append(u)
+    return [str(httpx.URL(url).join(u)) for u in dict.fromkeys(found)]
+
+
+def _candidate_grid(paths: list[Path], out: Path, cell: int = 360, cols: int = 4) -> Path:
+    from PIL import Image, ImageDraw
+
+    rows = -(-len(paths) // cols)
+    grid = Image.new("RGB", (cols * cell, rows * cell), "white")
+    draw = ImageDraw.Draw(grid)
+    for i, p in enumerate(paths):
+        im = Image.open(p).convert("RGB")
+        im.thumbnail((cell - 8, cell - 8))
+        x, y = (i % cols) * cell, (i // cols) * cell
+        grid.paste(im, (x + (cell - im.width) // 2, y + (cell - im.height) // 2))
+        draw.rectangle([x, y, x + 44, y + 34], fill="red")
+        draw.text((x + 8, y + 4), str(i), fill="white", font_size=26)
+    grid.save(out, quality=90)
+    return out
+
+
+def _usable_site_images(url: str, inputs: Path, limit: int = 12) -> list[Path]:
+    from PIL import Image
+
+    keep = []
+    for u in _site_images(url)[:40]:
+        p = _download(u, inputs / "site")
+        if not p:
+            continue
+        try:
+            with Image.open(p) as im:
+                if min(im.size) < 300:
+                    continue
+                png = p.with_suffix(".png")
+                im.convert("RGB").save(png)
+        except Exception:
+            continue
+        keep.append(png)
+        if len(keep) == limit:
+            break
+    return keep
+
+
+def product_reference(brief: dict, run_dir: Path, steps: list) -> tuple[list[str], str]:
+    """Returns (reference image paths, product description)."""
+    inputs = run_dir / "inputs"
+    if brief["images"]:
+        refs = brief["images"][:3]
+        v = llm.chat_json("describe_user_product_photo",
+                          "You describe products for a video model. Reply as JSON.",
+                          f"Brief:\n{brief['text']}\n\nDescribe the product in these photos in one or two sentences "
+                          'focused on how it looks (shape, colours, logo, materials). JSON: {"description": "..."}',
+                          images=refs[:1], temperature=0.2)
+        steps.append(_llm_step("product_reference", note="user supplied photo(s)"))
+        return refs, v["description"]
+
+    candidates = _usable_site_images(brief["url"], inputs) if brief["url"] else []
+    if candidates:
+        grid = _candidate_grid(candidates, inputs / "site-candidates.jpg")
+        v = llm.chat_json(
+            "pick_site_image",
+            "You prepare product references for a video ad. Reply as JSON.",
+            f"Brief:\n{brief['text']}\n\nThese numbered images come from the brand's website. Pick the ONE that best "
+            "shows the actual product large and clearly from its recognisable side, the way a customer sees it in "
+            "use (the front with its controls/label, the shoe from the side, the app open on a screen). Hands or "
+            "people are fine if the product dominates. Logos, back/underside views, packaging-only, banners, text "
+            "and lifestyle shots where the product is small do NOT count; answer -1 if none qualifies.\n"
+            "Also describe the product's real look in one or two sentences, and write a prompt for an image model "
+            "to create a clean studio reference shot of the product on a plain light background (used only if "
+            "you answer -1; for software show the app open on a laptop or phone screen).\n"
+            'JSON: {"best_index": n, "why": "...", "description": "...", "product_shot_prompt": "..."}',
+            images=[grid], temperature=0.2)
+        steps.append(_llm_step("product_reference", note=f"{len(candidates)} site images",
+                               candidates=[str(c) for c in candidates]))
+        idx = v.get("best_index", -1)
+        if isinstance(idx, int) and 0 <= idx < len(candidates):
+            return [str(candidates[idx])], v["description"]
+        # No usable photo: re-shoot, keeping the real branding from the share image (usually first).
+        prompt, refs = v["product_shot_prompt"], [candidates[0]]
+    else:
+        v = llm.chat_json("write_product_shot_prompt", "You prepare product references for a video ad. Reply as JSON.",
+                          f"Brief:\n{brief['text']}\n\nWrite a prompt for an image model to create a clean studio "
+                          "reference photo of this product as it really looks, plain light background. "
+                          'JSON: {"product_shot_prompt": "...", "description": "..."}', temperature=0.3)
+        steps.append(_llm_step("product_reference", note="no photo or site image; generating from text"))
+        prompt, refs = v["product_shot_prompt"], []
+
+    out = inputs / "product.png"
+    t = product_image(prompt, refs, out, web_search=True)
+    steps.append({"id": "product_image", "name": "product_image", "model": t["endpoint"], "prompt": prompt,
+                  "inputs": {"refs": [str(r) for r in refs]},
+                  "tool_calls": [{"tool": "fal.subscribe", "arguments": t["arguments"], "result": t["output"]}],
+                  "outputs": {"image": str(out), "est_cost_usd": t["est_cost_usd"]}})
+    return [str(out)], v["description"]
+
+
+# ---------------------------------------------------------------- planning
+
+
+def _llm_step(name: str, **extra) -> dict:
+    c = llm.CALLS[-1]
+    return {"id": f"{name}-{len(llm.CALLS)}", "name": name, "model": c["model"],
+            "inputs": {"images": c["images"], "temperature": c["temperature"], **extra},
+            "prompt": {"system": c["system"], "user": c["user"]}, "tool_calls": [],
+            "outputs": c["response"], "duration_ms": c["duration_ms"]}
+
+
+def plan(brief: dict, scenes: list[dict], product_desc: str, soundtrack: dict | None, angles: list[str],
+         steps: list) -> dict:
+    # "Product slot" hints anchor every concept on the same gag, so the planner only sees the scene itself.
+    catalogue = "\n".join(f"- {s['scene_id']}: {_scene_only(s['description'])}" for s in scenes)
+    audio_note = ""
+    if soundtrack:
+        audio_note = (f"\n\nThe client supplied a soundtrack ({soundtrack['duration']:.1f}s) that will play over the "
+                      f"video unchanged. Transcript: \"{soundtrack['text'] or '(no speech: music/sfx)'}\". Write the "
+                      "beats so the action syncs with it; do NOT add any extra spoken lines, and if it contains "
+                      "speech, have an on-screen character deliver it, quoting the transcript word for word in double quotes. "
+                      "Make the video about as long as the track (max 15s).")
+    user = (f"BRIEF\n{brief['text']}\n\nPRODUCT LOOK\n{product_desc}\n\nAVAILABLE MOVIE FRAMES\n{catalogue}\n\n"
+            f"CREATIVE ANGLES TO EXPLORE THIS TIME\n- " + "\n- ".join(angles) + audio_note +
+            "\n\nWrite 3 distinct concepts, using different frames where possible. JSON: "
+            '{"concepts": [{"scene_id": "...", "title": "...", "logline": "...", "why_it_works": "...", '
+            '"duration": 10-15, "script": "0-4s: ... Sound: ..."}]}')
+    ideas = llm.chat_json("concepts", PLANNER_SYSTEM, user, temperature=1.0)
+    steps.append(_llm_step("plan_concepts", angles=angles))
+
+    valid = {s["scene_id"] for s in scenes}
+    concepts = [c for c in ideas.get("concepts", []) if c.get("scene_id") in valid]
+    if not concepts:
+        raise RuntimeError(f"planner returned no usable concepts: {ideas}")
+    for c in concepts:
+        c.setdefault("title", "untitled")
+        c.setdefault("logline", c.get("why_it_works", ""))
+        c.setdefault("script", "")
+    listing = "\n\n".join(f"[{i}] {c['title']} ({c['scene_id']}, {c.get('duration')}s)\n{c['logline']}\n{c['script']}"
+                          for i, c in enumerate(concepts))
+    scene_desc = "\n".join(f"- {s['scene_id']}: {_scene_only(s['description'])}" for s in scenes if s["scene_id"] in
+                           {c["scene_id"] for c in concepts})
+    pick = llm.chat_json("director", DIRECTOR_SYSTEM,
+                         f"BRIEF\n{brief['text']}\n\nPRODUCT LOOK\n{product_desc}\n\nFRAMES\n{scene_desc}{audio_note}"
+                         f"\n\nCONCEPTS\n{listing}\n\nJSON: {{\"scores\": [<1-10 per concept>], "
+                         "\"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], "
+                         '"duration": 10-15, "prompt": "the final timed-beat prompt for the video model"}',
+                         temperature=0.7)
+    steps.append(_llm_step("plan_director"))
+    pick["prompt"] = qa(pick["prompt"], soundtrack, steps)
+    chosen = concepts[int(pick.get("chosen", 0)) % len(concepts)]
+    dur = int(pick.get("duration") or chosen.get("duration") or 12)
+    if soundtrack:
+        dur = round(soundtrack["duration"])
+    return {"scene_id": chosen["scene_id"], "title": chosen["title"], "logline": chosen["logline"],
+            "duration": max(5 if soundtrack else 8, min(15, dur)), "prompt": pick["prompt"], "reason": pick.get("reason")}
+
+
+def _scene_only(description: str) -> str:
+    return re.sub(r"\s*Product slot:.*$", "", description, flags=re.S).strip()
+
+
+def qa(prompt: str, soundtrack: dict | None, steps: list) -> str:
+    """Rule check on the final video prompt; fixes violations with minimal edits."""
+    speech = ("the supplied soundtrack's words are the only speech" if soundtrack
+              else "at most two short quoted lines, spoken by on-screen characters")
+    v = llm.chat_json("qa", "You check prompts for a video model against rules and fix violations with minimal "
+                      "edits, keeping everything else word for word. Reply as JSON.",
+                      f"RULES\n1. People are described only by appearance or role; no proper names of people "
+                      f"(actor or character names) anywhere.\n2. No voice-over or narrator; {speech}.\n"
+                      "3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n"
+                      "4. The product is named and clearly visible in at least one beat.\n\n"
+                      f"PROMPT\n{prompt}\n\n"
+                      'JSON: {"violations": ["..."], "prompt": "the fixed prompt, or the original if no violations"}',
+                      temperature=0.1)
+    steps.append(_llm_step("qa"))
+    return v.get("prompt") or prompt
+
+
+# ---------------------------------------------------------------- judge / revise
+
+
+def judge(insp: dict, product_ref: str, concept: dict, steps: list, take: str) -> dict:
+    tr = insp.get("transcript", {})
+    lines = "\n".join(f"{s['t']}: {s['text']}" for s in tr.get("segments", [])) or "(no speech detected)"
+    v = llm.chat_json("judge", JUDGE_SYSTEM,
+                      f"Intended script:\n{concept['prompt']}\n\nTranscript:\n{lines}\n\n"
+                      'JSON: {"scores": {"story": n, "product": n, "fidelity": n, "fun": n, "dialogue": n}, '
+                      '"overall": n, "what_works": "...", "issues": ["..."], "fix": "concrete prompt changes"}',
+                      images=[insp["sheet"], product_ref], temperature=0.2)
+    if not isinstance(v.get("overall"), (int, float)):
+        s = v.get("scores", {})
+        v["overall"] = round(sum(s.values()) / max(len(s), 1), 1) if s else 0
+    steps.append(_llm_step("judge", take=take, transcript=tr.get("text")))
+    return v
+
+
+def revise(concept: dict, verdict: dict, steps: list) -> str:
+    v = llm.chat_json("revise", PLANNER_SYSTEM,
+                      f"This prompt was rendered and reviewed.\n\nPROMPT\n{concept['prompt']}\n\nREVIEW\n"
+                      f"{json.dumps(verdict)}\n\nRewrite the prompt to fix the issues while keeping what works and "
+                      'the same starting frame. JSON: {"prompt": "..."}', temperature=0.6)
+    steps.append(_llm_step("revise"))
+    return qa(v["prompt"], None, steps)
+
+
+# ---------------------------------------------------------------- main
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("brief", help="brief .md file, or a folder with a brief .md plus photos/audio")
+    p.add_argument("--image", action="append", default=[], help="product photo (repeatable)")
+    p.add_argument("--audio", action="append", default=[], help="soundtrack / voiceover to use")
+    p.add_argument("--max-takes", type=int, default=2, help="renders allowed if the judge is unhappy (cost control)")
+    p.add_argument("--seed", type=int, help="run seed for the random choices (default: fresh each run)")
+    p.add_argument("--plan-only", action="store_true", help="stop after planning; spends no video credits")
+    p.add_argument("--hd", action="store_true", help="render at 768P instead of 480P")
+    a = p.parse_args()
+
+    seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1_000_000)
+    rng = random.Random(seed)
+    src = Path(a.brief).resolve()
+    slug = src.stem
+    run_id = f"{datetime.now():%Y%m%d-%H%M%S}-s{seed}"
+    run_dir = ROOT / "outputs" / slug / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    started = now()
+    steps: list[dict] = []
+    traces = {"brief": str(src.relative_to(ROOT)) if src.is_relative_to(ROOT) else str(src), "run_id": run_id,
+              "run_seed": seed, "output_video": None, "started_at": started, "finished_at": None, "steps": steps}
+
+    def save() -> None:
+        traces["est_total_cost_usd"] = round(sum(float(s.get("outputs", {}).get("est_cost_usd", 0) or 0)
+                                                 for s in steps if isinstance(s.get("outputs"), dict)), 3)
+        (run_dir / "traces.json").write_text(json.dumps(traces, indent=2))
+
+    try:
+        brief = load_brief(src, a.image, a.audio, run_dir / "inputs")
+        traces["brief_media"] = {"images": brief["images"], "audio": brief["audio"]}
+        log(f"brief '{brief['title']}' run {run_id}: {len(brief['images'])} photo(s), {len(brief['audio'])} audio")
+
+        soundtrack = None
+        if brief["audio"]:
+            track = Path(brief["audio"][0])
+            soundtrack = {"path": str(track), "duration": media_duration(track), **llm.transcribe(track)}
+            steps.append({"id": "soundtrack", "name": "transcribe_soundtrack", "model": llm.WHISPER_MODEL,
+                          "inputs": {"audio": str(track)}, "prompt": None, "tool_calls": [], "outputs": soundtrack})
+            log(f"soundtrack {soundtrack['duration']:.1f}s: {soundtrack['text'][:80]!r}")
+
+        refs, product_desc = product_reference(brief, run_dir, steps)
+        log(f"product reference: {refs} ({product_desc[:80]})")
+        save()
+
+        scenes = scene_catalog()
+        rng.shuffle(scenes)
+        if len(scenes) > 2:  # offer a random subset so runs don't all gravitate to the same "best" frame
+            scenes = scenes[:max(2, round(len(scenes) * 0.67))]
+        traces["scenes_offered"] = [s["scene_id"] for s in scenes]
+        angles = rng.sample(CREATIVE_ANGLES, 2)
+        concept = plan(brief, scenes, product_desc, soundtrack, angles, steps)
+        scene = next(s for s in scenes if s["scene_id"] == concept["scene_id"])
+        traces["concept"] = concept
+        log(f"concept: {concept['title']} @ {concept['scene_id']} ({concept['duration']}s): {concept['logline']}")
+        save()
+        if a.plan_only:
+            print(json.dumps(concept, indent=2))
+            return
+
+        takes = []
+        for n in range(1, a.max_takes + 1):
+            name = f"take-{n:02d}"
+            t = animate(ROOT / scene["frame"], concept["prompt"], refs, VIDEO_MODEL, concept["duration"], a.hd,
+                        run_dir, name, {"prompt_expansion_mode": "quality", "seed": rng.randrange(2**31)},
+                        soundtrack["path"] if soundtrack else None)
+            steps.append({"id": name, "name": "render", "model": t["endpoint"],
+                          "inputs": {"scene": scene["frame"], **t["inputs"]}, "prompt": concept["prompt"],
+                          "tool_calls": [{"tool": "fal.submit", "arguments": t["arguments"], "result": t["output"]}],
+                          "outputs": {"video": f"{name}.mp4", "est_cost_usd": t["est_cost_usd"]},
+                          "duration_ms": int(t["seconds"] * 1000)})
+            log(f"{name} rendered in {t['seconds']}s (~${t['est_cost_usd']})")
+            insp = inspect(Path(t["video_path"]))
+            verdict = judge(insp, refs[0], concept, steps, name)
+            takes.append({"take": name, "path": t["video_path"], "overall": verdict["overall"], "verdict": verdict,
+                          "prompt": concept["prompt"]})
+            log(f"{name} judged {verdict['overall']}/10: {'; '.join(verdict.get('issues', [])[:2])}")
+            save()
+            if verdict["overall"] >= PASS_SCORE or n == a.max_takes:
+                break
+            concept = {**concept, "prompt": revise(concept, verdict, steps)}
+            save()
+
+        best = max(takes, key=lambda t: t["overall"])
+        final = run_dir / "final.mp4"
+        shutil.copy(best["path"], final)
+        traces.update(output_video=str(final.relative_to(ROOT)), chosen_take=best["take"],
+                      takes=[{k: t[k] for k in ("take", "overall")} for t in takes])
+        traces["finished_at"] = now()
+        log(f"done: {final.relative_to(ROOT)} ({best['take']}, {best['overall']}/10, ~${traces['est_total_cost_usd']})")
+    except Exception as e:
+        traces["error"] = repr(e)
+        raise
+    finally:
+        traces["llm_calls"] = len(llm.CALLS)
+        save()
+        if traces["output_video"]:  # latest finished run also lives at outputs/<brief>/ for the submission
+            shutil.copy(run_dir / "final.mp4", run_dir.parent / "final.mp4")
+            shutil.copy(run_dir / "traces.json", run_dir.parent / "traces.json")
+
+
+if __name__ == "__main__":
+    main()

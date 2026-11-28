@@ -53,3 +53,29 @@ One entry per decision: what we chose, why, and what we passed on. Newest at the
 - **Rule:** must-pass only if noticeable in one watch, breaks the ad or looks like slop, fixable by a retry, and seen in our own clips.
 - **Promote later if they keep appearing:** F8 style break; F3/F14 if we rely on model audio; F21 once we stitch clips.
 - **Passed on:** making anatomy (F10) or small consistency glitches blocking: too common, would burn every retry.
+
+### D10. Video generation runs on fal
+- **Chosen:** all video (and product image) generation goes through fal, using `FAL_API_KEY` in `.env`.
+
+### D11. Render at the lowest resolution possible to save credits
+- **Chosen:** generate at each model's lowest resolution, and pick the image-to-video model on quality per credit. After researching the options, we went with MiniMax H3 at 480P (about $0.05/s; `--hd` gives 768P).
+- **Why:** fal credits are limited.
+- **Passed on:** Seedance 2.5 as the default (about $0.22/s even at 480p).
+
+### D12. What a good video looks like
+- **Chosen:** the clip looks like a real scene from the movie, with the brief's product placed into it in a fun way. It runs 10 to 20 s and has a little storyline (currently 10 to 15 s in one render).
+- **Starting frames are never face close-ups:** they don't make good scenes. Scene 2 (the Spock close-up) was removed from the library.
+- **Evaluated on the starter briefs** in `briefs/`, while spending few credits.
+
+### D13. The harness has a built-in LLM (Groq)
+- **Chosen:** an LLM inside the pipeline, using `GROQ_API_KEY`, makes the creative decisions: it picks the scene, writes the concept and prompt, and judges the result. Nothing is picked by hand or hardcoded per brief.
+- **Passed on:** hand-written concept files (`run_concept.py`, removed).
+- **How:** `uv run pipeline/run_brief.py <brief>`.
+
+### D14. Briefs can include a photo and/or audio
+- **Chosen:** a user can add product photos and audio to a brief, either as files in a brief folder, as links in the markdown, or with `--image` / `--audio`.
+- **How:** photos become the product reference. Audio is transcribed, written into the scene and used as the soundtrack.
+
+### D15. Runs on the same brief must differ
+- **Chosen:** running the pipeline twice on the same brief gives different videos.
+- **How:** a random run seed picks the creative angles, the scene subset and order, and the video seed; the planner runs at temperature 1.0. Each run is saved in its own folder under `outputs/<brief>/`.

@@ -1,51 +1,279 @@
 {
   "brief": "briefs/02-nike.md",
-  "output_video": "outputs/02-nike/final.mp4",
-  "started_at": "2026-11-28T11:48:12Z",
-  "finished_at": "2026-11-28T11:50:43Z",
+  "run_id": "20261128-123601-s3508",
+  "run_seed": 3508,
+  "output_video": "outputs/02-nike/20261128-123601-s3508/final.mp4",
+  "started_at": "2026-11-28T12:36:01Z",
+  "finished_at": "2026-11-28T12:37:32Z",
   "steps": [
     {
+      "id": "product_reference-1",
+      "name": "product_reference",
+      "model": "google/gemini-3-flash-preview",
+      "inputs": {
+        "images": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/site-candidates.jpg"
+        ],
+        "temperature": 0.2,
+        "note": "1 site images",
+        "candidates": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/site/image.png"
+        ]
+      },
+      "prompt": {
+        "system": "You prepare product references for a video ad. Reply as JSON.",
+        "user": "Brief:\n# Nike\n\nURL: https://www.nike.com\n\nA global sportswear brand known for performance footwear, apparel and athlete-led storytelling. Its products span running, football, basketball and everyday lifestyle, bringing together sport, culture and personal ambition.\n\n\nThese numbered images come from the brand's website. Pick the ONE that best shows the actual product large and clearly from its recognisable side, the way a customer sees it in use (the front with its controls/label, the shoe from the side, the app open on a screen). Hands or people are fine if the product dominates. Logos, back/underside views, packaging-only, banners, text and lifestyle shots where the product is small do NOT count; answer -1 if none qualifies.\nAlso describe the product's real look in one or two sentences, and write a prompt for an image model to create a clean studio reference shot of the product on a plain light background (used only if you answer -1; for software show the app open on a laptop or phone screen).\nJSON: {\"best_index\": n, \"why\": \"...\", \"description\": \"...\", \"product_shot_prompt\": \"...\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "best_index": -1,
+        "why": "The only image provided is a graphic logo (the Nike Swoosh) on a black background, not a physical product shot.",
+        "description": "Nike products typically feature the iconic Swoosh logo on performance-oriented athletic footwear and apparel, often characterized by sleek silhouettes and technical fabrics.",
+        "product_shot_prompt": "A professional studio product photograph of a classic Nike Air Force 1 Low sneaker in all-white, shown from a crisp side profile view on a clean, light grey background with soft natural lighting."
+      },
+      "duration_ms": 3120
+    },
+    {
+      "id": "product_image",
+      "name": "product_image",
+      "model": "fal-ai/nano-banana-2/edit",
+      "prompt": "A professional studio product photograph of a classic Nike Air Force 1 Low sneaker in all-white, shown from a crisp side profile view on a clean, light grey background with soft natural lighting.",
+      "inputs": {
+        "refs": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/site/image.png"
+        ]
+      },
+      "tool_calls": [
+        {
+          "tool": "fal.subscribe",
+          "arguments": {
+            "prompt": "A professional studio product photograph of a classic Nike Air Force 1 Low sneaker in all-white, shown from a crisp side profile view on a clean, light grey background with soft natural lighting.",
+            "resolution": "1K",
+            "aspect_ratio": "1:1",
+            "enable_web_search": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44778/4Q8U5mihr4GdNgEstzqmC_image.png"
+            ]
+          },
+          "result": {
+            "image_url": "https://v3b.fal.media/files/b/0ab44778/pxbet6aoaStBAcCpgDSsh_85wv4zBT.png",
+            "path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/product.png"
+          }
+        }
+      ],
+      "outputs": {
+        "image": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/product.png",
+        "est_cost_usd": 0.095
+      }
+    },
+    {
+      "id": "plan_concepts-2",
+      "name": "plan_concepts",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 1.0,
+        "angles": [
+          "the product as a plot device that solves the scene's original problem",
+          "reverse expectation: the most sceptical character becomes the biggest fan"
+        ]
+      },
+      "prompt": {
+        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- The product is a physical object in the scene that characters touch and use. Software runs on a device a character\n  holds or uses (a tablet, a monitor, a phone) styled for the era; never floating holograms or overlays.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nSkip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product\nsliding, rolling or dropping into frame).\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
+        "user": "BRIEF\n# Nike\n\nURL: https://www.nike.com\n\nA global sportswear brand known for performance footwear, apparel and athlete-led storytelling. Its products span running, football, basketball and everyday lifestyle, bringing together sport, culture and personal ambition.\n\n\nPRODUCT LOOK\nNike products typically feature the iconic Swoosh logo on performance-oriented athletic footwear and apparel, often characterized by sleek silhouettes and technical fabrics.\n\nAVAILABLE MOVIE FRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- the product as a plot device that solves the scene's original problem\n- reverse expectation: the most sceptical character becomes the biggest fan\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "concepts": [
+          {
+            "scene_id": "startrek/1",
+            "title": "Boots on the Bridge",
+            "logline": "When the starship shudders, a pair of Nike performance sneakers give the crew the grip they need to save the day.",
+            "why_it_works": "The sleek, anti\u2011slip Nike shoe instantly solves the chaotic slip\u2011hazard, turning a slapstick stumble into a heroic stand while the skeptical gold\u2011shirted officer becomes the unexpected champion of footwear.",
+            "duration": 12,
+            "script": "0-4s: The bridge trembles; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings. Sound: frantic bridge alarms, hull creaks, retro console beeps. 4-8s: A crew member darts to a storage locker, pulls out a glossy black Nike Air Zoom sneaker with the iconic swoosh, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole. 8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies, he leaps up, re\u2011engages the console and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Now that's a solid footing.\" Sound: bridge settles, a triumphant synth chord.",
+            "product_look": "Sleek black sneaker with a white swoosh and high\u2011traction sole, shown in close\u2011up."
+          },
+          {
+            "scene_id": "startrek/4",
+            "title": "Swoosh of Confidence",
+            "logline": "A skeptical doctor discovers that a Nike performance polo can turn awkward office chatter into a breakthrough in morale and coffee\u2011making.",
+            "why_it_works": "The product\u2019s athletic aesthetic clashes with the mundane office, and the unexpected boost of confidence it gives the doctor flips the scene from awkwardness to swagger, making the shirt the comedic catalyst.",
+            "duration": 13,
+            "script": "0-4s: In the wood\u2011paneled office, the doctor in a brown suede jacket frowns at a coffee maker that sputters, while the engineer stands with hands behind his back. Sound: low hum of fluorescent lights, distant ship engine. 4-8s: The engineer slides a crisp white Nike polo with a blue swoosh across the desk; a close\u2011up shows the breathable fabric and logo. 8-12s: The doctor slips the polo over his shoulders, straightens, and with sudden gusto fixes the coffee maker, pouring a perfect cup. He looks at the polo and deadpans, \"Guess I needed a better fit.\" Sound: coffee drips, upbeat 80s synth flourish.",
+            "product_look": "White performance polo with a blue swoosh, lightweight, breathable material, highlighted in a close\u2011up."
+          },
+          {
+            "scene_id": "startrek/1",
+            "title": "Sock it to the Stars",
+            "logline": "When the bridge\u2019s power flickers, a pair of Nike compression socks give the crew the grip and strength to keep the ship together.",
+            "why_it_works": "Compression socks are an unexpected tech gadget; their exaggerated \u201csuper\u2011strength\u201d effect transforms a routine power\u2011sag into a visual gag, and the most logical character becomes the biggest fan.",
+            "duration": 11,
+            "script": "0-4s: The bridge shudders; red\u2011shirted crew struggle to hold onto flickering rails, the blue\u2011shirted officer looks dismayed. Sound: alarm klaxons, low thruster rumble. 4-8s: The gold\u2011shirted officer pulls a pair of neon\u2011green Nike compression socks from a locker, showing the swoosh on the cuff; a close\u2011up of the snug fabric. 8-11s: He slips the socks on, his posture straightens, and he easily pulls the wavering rail back into place, stabilizing the bridge. He glances at the socks and mutters, \"Who knew socks could save a ship?\" Sound: rail clamps, triumphant chime.",
+            "product_look": "Neon\u2011green compression socks with a white swoosh on the cuff, displayed in a close\u2011up."
+          }
+        ]
+      },
+      "duration_ms": 3859
+    },
+    {
+      "id": "plan_director-3",
+      "name": "plan_director",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.7
+      },
+      "prompt": {
+        "system": "You are the creative director. Pick the concept that will make the best video and polish it\ninto the final prompt for the video model. Judge on: (1) fun and surprise, (2) product clearly shown and true to the\nbrief, (3) feasibility for an image-to-video model (simple clear actions that start from the given frame,\nno crowds doing complex choreography, no readable text required), (4) a clean story with a punchline.\nScore every concept 1-10 on those, pick the best, then make its joke sharper: cut anything that sounds like\nadvertising copy and keep the product clearly shown. Brainstorm 5 alternative final lines (in character, specific to\nwhat just happened on screen, surprising, short) and use the funniest one; a line that could appear in any ad for\nany product is a failure.\nKeep the timed-beat format, quoted dialogue and the closing \"Sound:\" line. People are described by appearance only\n(no actor or character names) and there is no voice-over.",
+        "user": "BRIEF\n# Nike\n\nURL: https://www.nike.com\n\nA global sportswear brand known for performance footwear, apparel and athlete-led storytelling. Its products span running, football, basketball and everyday lifestyle, bringing together sport, culture and personal ambition.\n\n\nPRODUCT LOOK\nNike products typically feature the iconic Swoosh logo on performance-oriented athletic footwear and apparel, often characterized by sleek silhouettes and technical fabrics.\n\nFRAMES\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n\nCONCEPTS\n[0] Boots on the Bridge (startrek/1, 12s)\nWhen the starship shudders, a pair of Nike performance sneakers give the crew the grip they need to save the day.\n0-4s: The bridge trembles; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings. Sound: frantic bridge alarms, hull creaks, retro console beeps. 4-8s: A crew member darts to a storage locker, pulls out a glossy black Nike Air Zoom sneaker with the iconic swoosh, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole. 8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies, he leaps up, re\u2011engages the console and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Now that's a solid footing.\" Sound: bridge settles, a triumphant synth chord.\n\n[1] Swoosh of Confidence (startrek/4, 13s)\nA skeptical doctor discovers that a Nike performance polo can turn awkward office chatter into a breakthrough in morale and coffee\u2011making.\n0-4s: In the wood\u2011paneled office, the doctor in a brown suede jacket frowns at a coffee maker that sputters, while the engineer stands with hands behind his back. Sound: low hum of fluorescent lights, distant ship engine. 4-8s: The engineer slides a crisp white Nike polo with a blue swoosh across the desk; a close\u2011up shows the breathable fabric and logo. 8-12s: The doctor slips the polo over his shoulders, straightens, and with sudden gusto fixes the coffee maker, pouring a perfect cup. He looks at the polo and deadpans, \"Guess I needed a better fit.\" Sound: coffee drips, upbeat 80s synth flourish.\n\n[2] Sock it to the Stars (startrek/1, 11s)\nWhen the bridge\u2019s power flickers, a pair of Nike compression socks give the crew the grip and strength to keep the ship together.\n0-4s: The bridge shudders; red\u2011shirted crew struggle to hold onto flickering rails, the blue\u2011shirted officer looks dismayed. Sound: alarm klaxons, low thruster rumble. 4-8s: The gold\u2011shirted officer pulls a pair of neon\u2011green Nike compression socks from a locker, showing the swoosh on the cuff; a close\u2011up of the snug fabric. 8-11s: He slips the socks on, his posture straightens, and he easily pulls the wavering rail back into place, stabilizing the bridge. He glances at the socks and mutters, \"Who knew socks could save a ship?\" Sound: rail clamps, triumphant chime.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "scores": [
+          8,
+          7,
+          7
+        ],
+        "chosen": 0,
+        "reason": "Concept 0 blends the most surprise (a sneaker on a star\u2011ship bridge), showcases the Nike Air Zoom with a clear close\u2011up, uses simple feasible actions (grab shoe, slip on, steady the bridge), and ends with a concise, witty line. It scores highest on fun, product focus, feasibility, and story clarity.",
+        "punchline_options": [
+          "Talk about a solid sole.",
+          "Now that's a firm step forward.",
+          "Who knew a sneaker could steady a starship?",
+          "Looks like the bridge finally got some traction.",
+          "That\u2019s the kind of grip I signed up for."
+        ],
+        "duration": 12,
+        "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord."
+      },
+      "duration_ms": 19033
+    },
+    {
+      "id": "qa-4",
+      "name": "qa",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.1
+      },
+      "prompt": {
+        "system": "You check prompts for a video model against rules and fix violations with minimal edits, keeping everything else word for word. Reply as JSON.",
+        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; at most two short quoted lines, spoken by on-screen characters.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings. Sound: frantic bridge alarms, hull creaks, retro console beeps.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh. Sound: locker clang, subtle synth.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\" Sound: bridge settles, triumphant synth chord.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "violations": [
+          "Sound cues placed within timed beats instead of a final Sound line"
+        ],
+        "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord."
+      },
+      "duration_ms": 10100
+    },
+    {
       "id": "take-01",
-      "name": "animate",
+      "name": "render",
       "model": "minimax/h3-max/reference-to-video",
       "inputs": {
-        "concept_file": "pipeline/concepts/02-nike.json",
-        "concept": "Mid-crisis on a 1960s starship bridge, the knocked-down captain gets a pair of Nikes, laces up and leaps back into action: Just do it.",
         "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
-        "product": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/assets/products/nike.png",
-        "prompt": "A scene from a 1960s sci-fi TV series on a starship bridge during red alert. 0-3s: the ship lurches, red lights flash, sparks burst from a console; the captain in the gold shirt lies sprawled on the floor and the crew in red shirts cling to the railings. 3-7s: the pair of Nike sneakers from Image 1 slides across the floor and stops right by the captain's hand; close-up as he grabs them and laces them up fast, the black swoosh clearly visible. 7-12s: he springs to his feet and sprints across the bridge, vaulting over the red railing in heroic slow motion while the Vulcan officer in blue and the crew stare in disbelief. 12-15s: he lands beside the captain's chair, plants a sneaker on the step, looks into the camera and says firmly: \"Just do it.\" Sound: alarm klaxons, rumbling explosions, then a triumphant brassy 1960s orchestral sci-fi fanfare.",
-        "duration": 15,
+        "products": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/product.png"
+        ],
+        "audio": null,
+        "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.",
+        "duration": 12,
         "resolution": "480P"
       },
-      "prompt": "A scene from a 1960s sci-fi TV series on a starship bridge during red alert. 0-3s: the ship lurches, red lights flash, sparks burst from a console; the captain in the gold shirt lies sprawled on the floor and the crew in red shirts cling to the railings. 3-7s: the pair of Nike sneakers from Image 1 slides across the floor and stops right by the captain's hand; close-up as he grabs them and laces them up fast, the black swoosh clearly visible. 7-12s: he springs to his feet and sprints across the bridge, vaulting over the red railing in heroic slow motion while the Vulcan officer in blue and the crew stare in disbelief. 12-15s: he lands beside the captain's chair, plants a sneaker on the step, looks into the camera and says firmly: \"Just do it.\" Sound: alarm klaxons, rumbling explosions, then a triumphant brassy 1960s orchestral sci-fi fanfare.",
+      "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.",
       "tool_calls": [
         {
           "tool": "fal.submit",
           "arguments": {
-            "image_url": "https://v3b.fal.media/files/b/0ab44659/1UnO9HGxG3C2KJE8Rx5eF_1.png",
+            "image_url": "https://v3b.fal.media/files/b/0ab4477d/BlavW66flJIRhY9bPe3yL_1.png",
             "reference_image_urls": [
-              "https://v3b.fal.media/files/b/0ab4465a/P1b3RfR1ocJuINSNPURln_nike.png"
+              "https://v3b.fal.media/files/b/0ab4477d/p5acqWRZqtSf0ZoQxW0lh_product.png"
             ],
-            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks in Image 1. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. A scene from a 1960s sci-fi TV series on a starship bridge during red alert. 0-3s: the ship lurches, red lights flash, sparks burst from a console; the captain in the gold shirt lies sprawled on the floor and the crew in red shirts cling to the railings. 3-7s: the pair of Nike sneakers from Image 1 slides across the floor and stops right by the captain's hand; close-up as he grabs them and laces them up fast, the black swoosh clearly visible. 7-12s: he springs to his feet and sprints across the bridge, vaulting over the red railing in heroic slow motion while the Vulcan officer in blue and the crew stare in disbelief. 12-15s: he lands beside the captain's chair, plants a sneaker on the step, looks into the camera and says firmly: \"Just do it.\" Sound: alarm klaxons, rumbling explosions, then a triumphant brassy 1960s orchestral sci-fi fanfare.",
-            "duration": 15,
+            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.",
+            "duration": 12,
             "resolution": "480P",
-            "prompt_expansion_mode": "quality"
+            "prompt_expansion_mode": "quality",
+            "seed": 1236111388
           },
           "result": {
-            "video_url": "https://v3b.fal.media/files/b/0ab4465c/Rot9XlRL5S5JdWLKngYLc_minimax-h3.mp4",
-            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/take-01.mp4",
-            "seed": 278174980,
-            "expanded_prompt": "subject_definitions:\n<Subject 1> is the pair of white athletic sneakers in <Picture 1>, featuring red trim along the midsole, white mesh, and a prominent black side swoosh.\n<Subject 2> is the starship captain seen in the opening frame, wearing a gold uniform tunic and black trousers.\n\nsummary:\n[keyframe completion + reference generation] The video begins on the opening frame's starship bridge in red alert, showing the crew rocked by explosions as <Subject 1> slides to <Subject 2>, who laces them on, heroically vaults the railing, and addresses the camera.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2], [Shot 3], [Shot 4]): fully_preserved - Visual design, colors, and branding details of the sneakers are preserved.\n<Subject 1> (appears in [Shot 2], [Shot 3], [Shot 4]): fully_preserved - Preserved as the athletic footwear worn and emphasized by the captain.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3], [Shot 4]): fully_preserved - Captain's uniform, face, and role preserved from the opening frame.\n\ndetailed_description:\nRendered in a 1960s sci-fi television style with vibrant technicolor saturation, high-contrast studio key lights, and authentic 35mm film grain.\n[Shot 1] Starting from the opening frame, the bridge violently violently trembles under pulsating red klaxons and console sparks. Crew members in red tunics grip railings while <Subject 2> lies sprawled on the floor. The camera executes a fast Shake Strongly before a fast Push In toward <Subject 2>.\n[Shot 2] At 00:03.000, the shot cuts to a low-angle view. <Subject 1> from <Picture 1> skids across the floor grating and halts right at <Subject 2>'s hand. The camera tilts down with small amplitude at normal speed as <Subject 2> quickly grabs and laces up <Subject 1>, clearly displaying the black swoosh.\n[Shot 3] At 00:07.000, the shot cuts to a wide side profile. <Subject 2> springs to his feet and sprints across the bridge, leaping over the red railing in stylized slow motion. The blue-shirted officer and console crew gawk in astonishment while the camera pans right at slow speed.\n[Shot 4] At 00:12.000, the shot cuts to a medium shot. <Subject 2> (S1) lands decisively beside the command chair, planting one sneaker of <Subject 1> on the riser. The camera holds a Static Shot as <Subject 2> turns directly toward the audience and delivers firmly: <d>[English] Just do it.</d>\n\noverall_soundscape:\nPiercing red-alert sirens, console electrical arcs, metallic rumbles, and the sharp squeak of rubber sneaker soles on deck plating.\n\nnon_diegetic_music:\nA brassy, triumphant 1960s orchestral sci-fi fanfare with driving timpani and vibrant horn swells."
+            "video_url": "https://v3b.fal.media/files/b/0ab44780/vClJRPjPZkex1XWvGiFdY_minimax-h3.mp4",
+            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/take-01.mp4",
+            "seed": 1236111388,
+            "expanded_prompt": "subject_definitions:\n<Subject 1> is the white Nike sneaker from <Picture 1>, featuring an all-white leather upper, tonal Swoosh, perforated toe box, and textured rubber sole.\n\nsummary:\n[keyframe completion + reference generation] Starting from the opening frame, a chaotic starship bridge tremor throws the crew around until an officer retrieves <Subject 1> from <Picture 1>, allowing the fallen captain to regain traction and restore ship systems.\n\nretention_analysis:\n<Picture 1>: fully_preserved - The design and branding of the sneaker serve as <Subject 1> in [Shot 2] and [Shot 3].\n<Subject 1> (appears in [Shot 2], [Shot 3]): fully_preserved - Appears exactly as the white athletic shoe shown in <Picture 1>.\n\ndetailed_description:\nThe scene is rendered in a 1960s retro sci-fi television aesthetic, featuring vibrant Technicolor tones, practical set lighting, and authentic vintage film grain.\n\n[Shot 1]\nThe bridge violently shudders amidst flashing red emergency alerts. The gold-shirted captain (S1) lies sprawled across the lower deck, while the blue-shirted officer grips the central captain's chair and red-shirted crew members hold onto perimeter handrails. The camera executes a Shake Strongly with medium amplitude at fast speed, framing the tumbling crew.\n\n[Shot 2]\nAt 00:04.000, the shot cuts to a crew member dashing to a bulkhead locker and pulling out <Subject 1> from <Picture 1>. The camera executes a fast Push In with small amplitude into a tight close-up of <Subject 1>, highlighting its textured rubber tread and leather Swoosh under the bridge lights.\n\n[Shot 3]\nAt 00:08.000, the shot cuts back to the lower deck. The captain (S1) rapidly slips <Subject 1> onto his foot, immediately gaining steady traction against the shuddering floor. He leaps to his feet, strikes the controls on the main console, and stabilizes the ship as the red alert lighting shifts back to warm, steady illumination. Looking down at his foot, he smirks and delivers his line: <d>[English] Talk about a solid sole.</d> The camera maintains a Static Shot with small amplitude at slow speed.\n\noverall_soundscape:\nFrantic wailing bridge klaxons, groaning hull stress, and vintage console beeps give way to a metallic locker latch clang, a rubber shoe squeak, and a calm, low ambient warp hum.\n\nnon_diegetic_music:\nA tense, pulsating analog synthesizer sequence builds through the tremor, resolving into a bright, triumphant vintage synth fanfare as the bridge stabilizes."
           }
         }
       ],
       "outputs": {
         "video": "take-01.mp4",
-        "est_cost_usd": 0.75
+        "est_cost_usd": 0.6
       },
-      "duration_ms": 34600
+      "duration_ms": 36200
+    },
+    {
+      "id": "judge-5",
+      "name": "judge",
+      "model": "google/gemini-3-flash-preview",
+      "inputs": {
+        "images": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/take-01.sheet.jpg",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/02-nike/20261128-123601-s3508/inputs/product.png"
+        ],
+        "temperature": 0.2,
+        "take": "take-01",
+        "transcript": "Talk about a solid soul."
+      },
+      "prompt": {
+        "system": "You review a generated ad clip from a frame contact sheet and the transcript of its audio. The\nsheet's frames are sampled evenly and are ALWAYS in correct chronological order (left to right, then top to bottom),\nso judge what happens, never the ordering. Cuts between wide shots and close-ups are intended. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
+        "user": "Intended script:\n0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.\n\nTranscript:\n[0, 12.1]: Talk about a solid soul.\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "scores": {
+          "story": 8,
+          "product": 9,
+          "fidelity": 7,
+          "fun": 8,
+          "dialogue": 9
+        },
+        "overall": 8.2,
+        "what_works": "The narrative arc is clear: chaos on the bridge, the retrieval of the shoe, and the captain regaining his footing. The product close-up is excellent and matches the reference perfectly. The dialogue is timed well with the final shot.",
+        "issues": [
+          "The script called for a black Nike Air Zoom, but the video features a white Air Force 1 (matching the reference image provided, but contradicting the text script).",
+          "There is some character flickering/teleportation in the background shots.",
+          "The captain's footwear changes inconsistently in the final frames (one white shoe, one black shoe)."
+        ],
+        "fix": "Update the script to specify 'white Nike Air Force 1' to match the visual assets. Use a character lock or consistent seed for the captain to ensure he is wearing both shoes in the final wide shot. Add a specific prompt for 'matching white sneakers on both feet' in the final sequence."
+      },
+      "duration_ms": 4000
     }
   ],
-  "est_total_cost_usd": 0.75,
-  "chosen_take": "take-01.mp4"
+  "brief_media": {
+    "images": [],
+    "audio": []
+  },
+  "est_total_cost_usd": 0.695,
+  "scenes_offered": [
+    "startrek/1",
+    "startrek/4"
+  ],
+  "concept": {
+    "scene_id": "startrek/1",
+    "title": "Boots on the Bridge",
+    "logline": "When the starship shudders, a pair of Nike performance sneakers give the crew the grip they need to save the day.",
+    "duration": 12,
+    "prompt": "0-4s: The bridge shudders; the gold\u2011shirted officer lies sprawled, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings.\n4-8s: A crew member darts to a locker, pulls out a glossy black Nike Air Zoom sneaker, holds it up. CLOSE\u2011UP of the shoe\u2019s textured sole and swoosh.\n8-12s: The gold\u2011shirted officer slips the sneaker on, his footing steadies; he leaps up, re\u2011engages the console, and the bridge lights normalize. He looks at the sneaker, smirks and says, \"Talk about a solid sole.\"\nSound: frantic bridge alarms, hull creaks, retro console beeps, locker clang, subtle synth, bridge settles, triumphant synth chord.",
+    "reason": "Concept 0 blends the most surprise (a sneaker on a star\u2011ship bridge), showcases the Nike Air Zoom with a clear close\u2011up, uses simple feasible actions (grab shoe, slip on, steady the bridge), and ends with a concise, witty line. It scores highest on fun, product focus, feasibility, and story clarity."
+  },
+  "chosen_take": "take-01",
+  "takes": [
+    {
+      "take": "take-01",
+      "overall": 8.2
+    }
+  ],
+  "llm_calls": 5
 }

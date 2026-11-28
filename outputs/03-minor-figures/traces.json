@@ -1,51 +1,247 @@
 {
   "brief": "briefs/03-minor-figures.md",
-  "output_video": "outputs/03-minor-figures/final.mp4",
-  "started_at": "2026-11-28T11:48:12Z",
-  "finished_at": "2026-11-28T11:50:44Z",
+  "run_id": "20261128-122653-s787719",
+  "run_seed": 787719,
+  "output_video": "outputs/03-minor-figures/20261128-122653-s787719/final.mp4",
+  "started_at": "2026-11-28T12:26:53Z",
+  "finished_at": "2026-11-28T12:28:46Z",
   "steps": [
     {
+      "id": "product_reference-1",
+      "name": "product_reference",
+      "model": "qwen/qwen3.8-27b",
+      "inputs": {
+        "images": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site-candidates.jpg"
+        ],
+        "temperature": 0.2,
+        "note": "12 site images",
+        "candidates": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/MINOR_FIGRUES.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/GLOBAL_DTC_WACKFRIDAY_1080X1920_MOBILE_BANNER_1024x.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/GLOBAL_DTC_WACKFRIDAY_WEB_BANNER_2026_10_7680x3240_af00010f-4f20-4159-985d-f4aa1463e3e5_2048x.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png"
+        ]
+      },
+      "prompt": {
+        "system": "You prepare product references for a video ad. Reply as JSON.",
+        "user": "Brief:\n# Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nThese numbered images come from the brand's website. Pick the ONE that best shows the actual product large and clearly from its recognisable side, the way a customer sees it in use (the front with its controls/label, the shoe from the side, the app open on a screen). Hands or people are fine if the product dominates. Logos, back/underside views, packaging-only, banners, text and lifestyle shots where the product is small do NOT count; answer -1 if none qualifies.\nAlso describe the product's real look in one or two sentences, and write a prompt for an image model to create a clean studio reference shot of the product on a plain light background (used only if you answer -1; for software show the app open on a laptop or phone screen).\nJSON: {\"best_index\": n, \"why\": \"...\", \"description\": \"...\", \"product_shot_prompt\": \"...\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "best_index": 3,
+        "why": "Image 3 shows the full front of the product clearly and centrally against a black background. It displays the brand name, product type, and the distinctive illustration without being cropped or cut off like the other similar shots.",
+        "description": "A tall, white 1-litre carton with a white screw cap. The front features the text 'MINOR FIGURES BARISTA OAT' in teal at the top and a quirky teal line-drawing of a person with sunglasses holding a large bird.",
+        "product_shot_prompt": "A clean studio product shot of a white 1-liter carton of Minor Figures Barista Oat milk standing upright on a plain light grey background. The carton has a white screw cap on top. The front label features the text 'MINOR FIGURES BARISTA OAT' in teal sans-serif font at the top, and a whimsical teal line-art illustration of a person wearing sunglasses holding a large bird in the center. Soft, even lighting with a subtle shadow at the base."
+      },
+      "duration_ms": 913
+    },
+    {
+      "id": "plan_concepts-2",
+      "name": "plan_concepts",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 1.0,
+        "angles": [
+          "meta wink: a character briefly acknowledges the camera at the punchline",
+          "calm in the storm: everything goes wrong except the person with the product"
+        ]
+      },
+      "prompt": {
+        "system": "You are the creative team for a video ad series that hijacks scenes from classic movies.\nA real movie frame is the exact FIRST FRAME of the video; an image-to-video model continues it into a short fake\nscene in which the brief's product appears naturally and memorably. It must look like a genuine clip from that film.\n\nWrite for the video model (MiniMax H3 reference-to-video):\n- Beat 1 starts from the frame exactly as described: same characters, positions, set and era.\n- The product is supplied as reference image(s) \"Image 1\" (and more). Call it by name and describe its look.\n- 10 to 15 seconds as 3 or 4 timed beats: \"0-4s: ... 4-8s: ... 8-12s: ...\". Setup -> product enters -> payoff.\n  Include at least one shot where the product is clearly visible (close-up or insert) and end on a punchline.\n- Refer to people ONLY by appearance (e.g. \"the man in the gold shirt\", \"the officer in blue\"). Never use actor\n  or character names, even when the frame descriptions use them.\n- At most two short spoken lines, each in double quotes, said by characters in the scene. No voice-over, no narrator.\n- Keep it filmable: one location, few characters, clear physical actions, no on-screen text needed to get the joke.\n- End with a \"Sound:\" line (ambience, effects, score) matching the film's era.\n\nSkip the obvious first idea: the 3 concepts must use 3 clearly different gags (not variations of the product\nsliding, rolling or dropping into frame).\n\nWhat makes it good (this is a comedy sketch, not an ad):\n- The product must CHANGE the situation of the scene in a specific, surprising, visual way that shows what the\n  product actually does (from the brief). The gag only works with this product.\n- Play the original scene's mood straight (crisis stays a crisis, bickering stays bickering) and let the product\n  collide with it.\n- The ending is a reaction or an in-character line that is a joke or a twist. Never a slogan, never a tagline,\n  never a character explaining the product's benefits. Bad: \"Nike. Logic in every stride.\" Good: a deadpan one-liner\n  that only makes sense because of what just happened on screen.",
+        "user": "BRIEF\n# Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nPRODUCT LOOK\nA tall, white 1-litre carton with a white screw cap. The front features the text 'MINOR FIGURES BARISTA OAT' in teal at the top and a quirky teal line-drawing of a person with sunglasses holding a large bird.\n\nAVAILABLE MOVIE FRAMES\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites.\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n\nCREATIVE ANGLES TO EXPLORE THIS TIME\n- meta wink: a character briefly acknowledges the camera at the punchline\n- calm in the storm: everything goes wrong except the person with the product\n\nWrite 3 distinct concepts, using different frames where possible. JSON: {\"concepts\": [{\"scene_id\": \"...\", \"title\": \"...\", \"logline\": \"...\", \"why_it_works\": \"...\", \"duration\": 10-15, \"script\": \"0-4s: ... Sound: ...\"}]}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "concepts": [
+          {
+            "scene_id": "startrek/4",
+            "title": "Office Oat Peace",
+            "logline": "In a cluttered 80s office, an awkward coffee break is smoothed over when Minor Figures Barista Oat appears.",
+            "why_it_works": "The product becomes a visual peace offering that instantly diffuses tension, turning a mundane scene into a memorable moment without any slap\u2011slide gag.",
+            "duration": 12,
+            "script": "0-4s: The man in a beige sweater (back to camera) gestures while the man in a brown suede jacket looks uneasy; the coffee maker gurgles and the room feels stiff. 4-8s: The beige\u2011sweater man reaches for the tall white 1\u2011liter carton with white screw cap, teal text and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird; he unscrews it and pours a smooth stream of oat milk into the coffee maker (close\u2011up of label). 8-12s: The brown\u2011suede\u2011jacketed man smiles, takes a sip, the beige\u2011sweater man looks directly at the camera and deadpans \"Thanks for the upgrade.\" Sound: low office hum, coffee machine bubbling, a soft chime as the pour finishes, then a light laugh track."
+          },
+          {
+            "scene_id": "startrek/3",
+            "title": "Cool Logic",
+            "logline": "A flickering console threatens the bridge, but a splash of Minor Figures Barista Oat restores order.",
+            "why_it_works": "By using the oat milk as an improvised coolant, the gag shows the product\u2019s calming effect in a high\u2011tech crisis, surprising the logical character and delivering a visual punch.",
+            "duration": 12,
+            "script": "0-4s: The person in a blue uniform watches the bridge console stutter; the person in a green jacket crosses arms and sighs. 4-8s: The blue\u2011uniformed figure pulls the tall white carton (teal label, white screw cap) from a panel, unscrews it, and pours oat milk onto a blinking module (insert close\u2011up of the teal design). 8-12s: The lights steady, the green\u2011jacketed figure nods and says \"I guess it's... logical.\" The blue\u2011uniformed figure raises an eyebrow at the camera. Sound: ship hum, rapid beeps, a soft whoosh as milk hits, then a steady tone as the console stabilizes."
+          },
+          {
+            "scene_id": "startrek/1",
+            "title": "Leak Plug",
+            "logline": "During a bridge crisis, a red\u2011shirted crew member plugs a coolant leak with a Minor Figures Barista Oat carton.",
+            "why_it_works": "The product serves as an unexpected, physical solution to a chaotic leak, turning disaster into calm and delivering a meta wink that rewards the audience\u2019s surprise.",
+            "duration": 12,
+            "script": "0-4s: The bridge shakes; the red\u2011shirted crew member clutches a gushing coolant pipe while the person in a gold shirt lies on the floor and crew scramble. 4-8s: The red\u2011shirted crew member grabs the tall white 1\u2011liter carton (white screw cap, teal label) from a console drawer, unscrews it, and slams the full carton into the pipe, sealing the leak (close\u2011up of the product). 8-12s: Water stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks at the camera and deadpans \"Just another day at work.\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, followed by the bridge's steady hum returning."
+          }
+        ]
+      },
+      "duration_ms": 5693
+    },
+    {
+      "id": "plan_director-3",
+      "name": "plan_director",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.7
+      },
+      "prompt": {
+        "system": "You are the creative director. Pick the concept that will make the best video and polish it\ninto the final prompt for the video model. Judge on: (1) fun and surprise, (2) product clearly shown and true to the\nbrief, (3) feasibility for an image-to-video model (simple clear actions that start from the given frame,\nno crowds doing complex choreography, no readable text required), (4) a clean story with a punchline.\nScore every concept 1-10 on those, pick the best, then make its joke sharper: cut anything that sounds like\nadvertising copy and keep the product clearly shown. Brainstorm 5 alternative final lines (in character, specific to\nwhat just happened on screen, surprising, short) and use the funniest one; a line that could appear in any ad for\nany product is a failure.\nKeep the timed-beat format, quoted dialogue and the closing \"Sound:\" line. People are described by appearance only\n(no actor or character names) and there is no voice-over.",
+        "user": "BRIEF\n# Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nPRODUCT LOOK\nA tall, white 1-litre carton with a white screw cap. The front features the text 'MINOR FIGURES BARISTA OAT' in teal at the top and a quirky teal line-drawing of a person with sunglasses holding a large bird.\n\nFRAMES\n- startrek/4: Widescreen shot from the later films in a cluttered 1980s Earth office with wood panelling, venetian blinds, a coffee maker, a water cooler and a Coke can on the shelf. McCoy sits on a desk in a brown suede jacket and Scotty stands with his hands behind his back while a man in a beige sweater (back to camera) talks to them. Mood: fish out of water, mundane and a little awkward.\n- startrek/3: Medium two-shot of McCoy (left, arms crossed, sceptical) and Spock (right, looking down at something off-frame) standing by a bridge console with blinking lights. Mood: quiet bickering and judgement between two opposites.\n- startrek/1: Wide shot of the starship bridge mid-crisis. The ship has just been jolted: Kirk (gold shirt) lies sprawled on the floor in the foreground, Spock (blue) braces himself against the captain's chair, and red-shirted crew grab the railings behind them. The set is full of bright retro colours, with red rails, an orange turbolift door and blinking consoles. Mood: chaotic, slapstick action.\n\nCONCEPTS\n[0] Office Oat Peace (startrek/4, 12s)\nIn a cluttered 80s office, an awkward coffee break is smoothed over when Minor Figures Barista Oat appears.\n0-4s: The man in a beige sweater (back to camera) gestures while the man in a brown suede jacket looks uneasy; the coffee maker gurgles and the room feels stiff. 4-8s: The beige\u2011sweater man reaches for the tall white 1\u2011liter carton with white screw cap, teal text and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird; he unscrews it and pours a smooth stream of oat milk into the coffee maker (close\u2011up of label). 8-12s: The brown\u2011suede\u2011jacketed man smiles, takes a sip, the beige\u2011sweater man looks directly at the camera and deadpans \"Thanks for the upgrade.\" Sound: low office hum, coffee machine bubbling, a soft chime as the pour finishes, then a light laugh track.\n\n[1] Cool Logic (startrek/3, 12s)\nA flickering console threatens the bridge, but a splash of Minor Figures Barista Oat restores order.\n0-4s: The person in a blue uniform watches the bridge console stutter; the person in a green jacket crosses arms and sighs. 4-8s: The blue\u2011uniformed figure pulls the tall white carton (teal label, white screw cap) from a panel, unscrews it, and pours oat milk onto a blinking module (insert close\u2011up of the teal design). 8-12s: The lights steady, the green\u2011jacketed figure nods and says \"I guess it's... logical.\" The blue\u2011uniformed figure raises an eyebrow at the camera. Sound: ship hum, rapid beeps, a soft whoosh as milk hits, then a steady tone as the console stabilizes.\n\n[2] Leak Plug (startrek/1, 12s)\nDuring a bridge crisis, a red\u2011shirted crew member plugs a coolant leak with a Minor Figures Barista Oat carton.\n0-4s: The bridge shakes; the red\u2011shirted crew member clutches a gushing coolant pipe while the person in a gold shirt lies on the floor and crew scramble. 4-8s: The red\u2011shirted crew member grabs the tall white 1\u2011liter carton (white screw cap, teal label) from a console drawer, unscrews it, and slams the full carton into the pipe, sealing the leak (close\u2011up of the product). 8-12s: Water stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks at the camera and deadpans \"Just another day at work.\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, followed by the bridge's steady hum returning.\n\nJSON: {\"scores\": [<1-10 per concept>], \"chosen\": <index>, \"reason\": \"...\", \"punchline_options\": [\"...\"], \"duration\": 10-15, \"prompt\": \"the final timed-beat prompt for the video model\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "scores": [
+          6,
+          7,
+          9
+        ],
+        "chosen": 2,
+        "reason": "Concept 2 delivers the biggest surprise and slapstick humor, clearly showcases the Minor Figures Barista Oat carton, is simple enough for an image\u2011to\u2011video model, and ends with a punchy, character\u2011specific line.",
+        "punchline_options": [
+          "Well, that\u2019s one way to seal the deal.",
+          "Guess I\u2019m the pipe\u2011whisperer.",
+          "Who needs a wrench when you\u2019ve got oat milk?",
+          "Leak? Fixed. Now where\u2019s my coffee?",
+          "Just another splash of brilliance."
+        ],
+        "duration": 12,
+        "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning."
+      },
+      "duration_ms": 51276
+    },
+    {
+      "id": "qa-4",
+      "name": "qa",
+      "model": "openai/gpt-oss-120b",
+      "inputs": {
+        "images": [],
+        "temperature": 0.1
+      },
+      "prompt": {
+        "system": "You check prompts for a video model against rules and fix violations with minimal edits, keeping everything else word for word. Reply as JSON.",
+        "user": "RULES\n1. People are described only by appearance or role; no proper names of people (actor or character names) anywhere.\n2. No voice-over or narrator; at most two short quoted lines, spoken by on-screen characters.\n3. Timed beats like '0-4s: ...' covering the whole clip, then a final 'Sound: ...' line.\n4. The product is named and clearly visible in at least one beat.\n\nPROMPT\n0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning.\n\nJSON: {\"violations\": [\"...\"], \"prompt\": \"the fixed prompt, or the original if no violations\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "violations": [],
+        "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning."
+      },
+      "duration_ms": 19246
+    },
+    {
       "id": "take-01",
-      "name": "animate",
+      "name": "render",
       "model": "minimax/h3-max/reference-to-video",
       "inputs": {
-        "concept_file": "pipeline/concepts/03-minor-figures.json",
-        "concept": "Time travellers stuck in a 1980s office suffer burnt office coffee until the engineer produces Minor Figures oat milk.",
-        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/4.png",
-        "product": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/assets/products/minor-figures.png",
-        "prompt": "A scene from a 1980s sci-fi comedy film in a wood-panelled office with venetian blinds. 0-4s: the man in the beige sweater pours thick burnt black coffee from the glass carafe and hands a mug to the man in the brown jacket sitting on the desk; he sniffs it and grimaces in disgust. 4-9s: the moustached man in the red jacket brings his hands out from behind his back holding the Minor Figures Barista Oat M*lk carton from Image 1, and pours it into the mug; close-up of creamy oat milk swirling into the coffee, the carton's line-drawn logo clearly visible. 9-15s: the man on the desk takes a sip, his eyes widen, a slow smile spreads and he says: \"Now that is a proper cup of coffee.\" The three men clink mugs. Sound: office hum, coffee pouring, a warm jazzy 1980s comedy score.",
-        "duration": 15,
+        "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+        "products": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png"
+        ],
+        "audio": null,
+        "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning.",
+        "duration": 12,
         "resolution": "480P"
       },
-      "prompt": "A scene from a 1980s sci-fi comedy film in a wood-panelled office with venetian blinds. 0-4s: the man in the beige sweater pours thick burnt black coffee from the glass carafe and hands a mug to the man in the brown jacket sitting on the desk; he sniffs it and grimaces in disgust. 4-9s: the moustached man in the red jacket brings his hands out from behind his back holding the Minor Figures Barista Oat M*lk carton from Image 1, and pours it into the mug; close-up of creamy oat milk swirling into the coffee, the carton's line-drawn logo clearly visible. 9-15s: the man on the desk takes a sip, his eyes widen, a slow smile spreads and he says: \"Now that is a proper cup of coffee.\" The three men clink mugs. Sound: office hum, coffee pouring, a warm jazzy 1980s comedy score.",
+      "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning.",
       "tool_calls": [
         {
           "tool": "fal.submit",
           "arguments": {
-            "image_url": "https://v3b.fal.media/files/b/0ab44659/HoJ9tZEsRhPn_P4mZslLp_4.png",
+            "image_url": "https://v3b.fal.media/files/b/0ab44749/TfKM7vmYCQYbzcM5KTq0w_1.png",
             "reference_image_urls": [
-              "https://v3b.fal.media/files/b/0ab44659/n3KgYdXajob2tUed7NN39_minor-figures.png"
+              "https://v3b.fal.media/files/b/0ab44749/sgH8yBYJDJmH4SQuKWV0F_Barista_Oat_Minor_Figures.png"
             ],
-            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks in Image 1. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. A scene from a 1980s sci-fi comedy film in a wood-panelled office with venetian blinds. 0-4s: the man in the beige sweater pours thick burnt black coffee from the glass carafe and hands a mug to the man in the brown jacket sitting on the desk; he sniffs it and grimaces in disgust. 4-9s: the moustached man in the red jacket brings his hands out from behind his back holding the Minor Figures Barista Oat M*lk carton from Image 1, and pours it into the mug; close-up of creamy oat milk swirling into the coffee, the carton's line-drawn logo clearly visible. 9-15s: the man on the desk takes a sip, his eyes widen, a slow smile spreads and he says: \"Now that is a proper cup of coffee.\" The three men clink mugs. Sound: office hum, coffee pouring, a warm jazzy 1980s comedy score.",
-            "duration": 15,
+            "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning.",
+            "duration": 12,
             "resolution": "480P",
-            "prompt_expansion_mode": "quality"
+            "prompt_expansion_mode": "quality",
+            "seed": 1357348684
           },
           "result": {
-            "video_url": "https://v3b.fal.media/files/b/0ab4465b/1HcWIXh5mhH4XtqtEBpAH_minimax-h3.mp4",
-            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/take-01.mp4",
-            "seed": 1068832032,
-            "expanded_prompt": "subject_definitions:\n<Subject 1> is the 1-litre Minor Figures Barista Oat M*lk carton from <Picture 1>, featuring a minimalist cream carton with black sans-serif text and a line-art illustration of a figure with sunglasses and shoulder-length hair.\n<Subject 2> is the man in the brown jacket seated on the desk from the opening frame.\n<Subject 3> is the moustached man in the red jacket standing near the window from the opening frame.\n<Subject 4> is the man in the beige sweater standing by the coffee station from the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video begins on the provided first frame in a 1980s wood-panelled office, following three colleagues as <Subject 4> serves burnt coffee until <Subject 3> adds <Subject 1> from <Picture 1>, redeeming the drink.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2]): attribute_transfer - packaging design, typography, and line-drawn character are transferred to the carton in the scene.\n<Subject 1> (appears in [Shot 2]): fully_preserved - the 1L carton matches the design and branding of <Picture 1>.\n<Subject 2> (appears in [Shot 1], [Shot 3]): fully_preserved - costume, actor likeness, and desk posture are maintained from the opening frame.\n<Subject 3> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - appearance, red retro jacket, and moustache match the opening frame.\n<Subject 4> (appears in [Shot 1], [Shot 3]): fully_preserved - beige sweater, glasses, and positioning at the coffee station match the opening frame.\n\ndetailed_description:\nThe aesthetic features 1980s anamorphic film rendering, warm muted tones, subtle film grain, and soft horizontal light filtering through venetian blinds.\n\n[Shot 1] The scene opens precisely on the first frame. <Subject 4> lifts the glass carafe and pours thick, dark coffee into a ceramic mug, then steps forward and hands it to <Subject 2> sitting on the desk. Camera performs a slow Push In with small amplitude at slow speed. <Subject 2> raises the mug, takes a cautious sniff, and grimaces in exaggerated disgust while <Subject 3> looks on from the side.\n\n[Shot 2] At 00:04.000, the shot cuts to a medium view as <Subject 3> reveals <Subject 1> from behind his back. The camera cuts to a close-up with a slight Tilt Down at slow speed as <Subject 3> tilts <Subject 1>, clearly displaying the black line-art logo and \"Minor Figures\" typography from <Picture 1>. Thick, pale oat milk pours smoothly into the mug, swirling in rich contrasting ribbons against the dark coffee.\n\n[Shot 3] At 00:09.000, the shot cuts back to a medium Static Shot of <Subject 2> holding the mug. He raises it to his lips, takes a deliberate sip, and lowers the cup as his eyes widen in surprise. A broad smile spreads across his face as <Subject 2> (S1) speaks: <d>[English] Now that is a proper cup of coffee.</d> <Subject 3> and <Subject 4> smile in agreement, stepping closer to raise their own mugs and clink them together in toast.\n\noverall_soundscape:\nAmbient room tone with an 80s office air conditioner hum, the gurgling stream of hot coffee pouring, smooth splashing of oat milk into liquid, and a sharp ceramic clink of mugs.\n\nnon_diegetic_music:\nA warm, mid-tempo 1980s comedy jazz score driven by electric piano, upright bass, and light hi-hat percussion, resolving on an upbeat brass chime."
+            "video_url": "https://v3b.fal.media/files/b/0ab4474b/Ez191YBE0qR1H4Q9Z1rK6_minimax-h3.mp4",
+            "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/take-01.mp4",
+            "seed": 1357348684,
+            "expanded_prompt": "subject_definitions:\n<Subject 1> is the beverage carton from <Picture 1>, featuring a tall white rectangular shape, top white screw cap, teal text reading \"MINOR FIGURES BARISTA OAT\", and a teal line illustration of a duck-costumed figure.\n<Subject 2> is the crew member wearing a red retro sci-fi uniform seen in the background of the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video begins on the provided first frame inside a vintage retro sci-fi starship bridge during a crisis, where <Subject 2> uses <Subject 1> to plug a leaking coolant pipe before delivering a comedic line directly to the camera.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2], [Shot 3]): fully_preserved - the branding, typography, illustrations, and carton structure match <Subject 1> precisely.\n<Subject 1> (appears in [Shot 2], [Shot 3]): fully_preserved - maintained accurately as the physical prop used to plug the conduit.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - uniform, hairstyle, and appearance remain consistent from the opening frame.\n\ndetailed_description:\nThe video maintains the distinctive 1960s retro sci-fi television aesthetic, featuring vibrant primary colors, stage lighting, and authentic vintage 35mm film grain.\n\n[Shot 1] Starting directly from the attached opening frame, the bridge violently shakes. Crew members struggle against the railing while sparks fly and water sprays vigorously from an overhead burst conduit. <Subject 2> struggles to hold back the high-pressure water spray near an auxiliary console. Camera shakes strongly with the ship's turbulence.\n\n[Shot 2] At 00:04.000, the camera cuts to a medium shot pushing in fast toward <Subject 2>. <Subject 2> reaches into an open console drawer, grabs <Subject 1>, swiftly twists off its white screw cap, and forcefully jams the base of the carton directly into the pipe rupture. The camera zooms in with small amplitude to a crisp close-up of <Subject 1> lodged tightly into the fixture, instantly halting the pressurized spray.\n\n[Shot 3] At 00:08.000, the shot cuts to a medium close-up of <Subject 2> (S1), wiping water from their brow as the background crew recovers. The camera performs a static shot as <Subject 2> (S1) turns to face the lens directly with a confident grin and delivers the line: <d>[English] Who needs a wrench when you\u2019ve got oat milk?</d>\n\noverall_soundscape:\nUrgent klaxons blare alongside the violent rushing hiss of escaping steam and high-pressure water. A dull, firm metallic thud echoes when the carton wedges into place, after which the bridge's low ambient engine hum smoothly resumes.\n\nnon_diegetic_music:\nA dramatic, brass-heavy vintage orchestral action cue builds rapidly before resolving into a lighthearted comedic stinger on the final line."
           }
         }
       ],
       "outputs": {
         "video": "take-01.mp4",
-        "est_cost_usd": 0.75
+        "est_cost_usd": 0.6
       },
-      "duration_ms": 32600
+      "duration_ms": 27500
+    },
+    {
+      "id": "judge-5",
+      "name": "judge",
+      "model": "qwen/qwen3.8-27b",
+      "inputs": {
+        "images": [
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/take-01.sheet.jpg",
+          "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png"
+        ],
+        "temperature": 0.2,
+        "take": "take-01",
+        "transcript": "Who needs a wrench when you've got oat milk?"
+      },
+      "prompt": {
+        "system": "You review a generated ad clip from a frame contact sheet (frames in time order, left to right,\ntop to bottom) and the transcript of its audio. The second image is the product reference. Score 1-10 each:\nstory (beats happen in order and read clearly), product (visible, recognisable, matches the reference),\nfidelity (looks like the original film: consistent characters, set, era, no artefacts or melting),\nfun (would people share it), dialogue (lines present, audible, correct). Be strict: 8+ only if genuinely good.",
+        "user": "Intended script:\n0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning.\n\nTranscript:\n[0, 11.9]: Who needs a wrench when you've got oat milk?\n\nJSON: {\"scores\": {\"story\": n, \"product\": n, \"fidelity\": n, \"fun\": n, \"dialogue\": n}, \"overall\": n, \"what_works\": \"...\", \"issues\": [\"...\"], \"fix\": \"concrete prompt changes\"}"
+      },
+      "tool_calls": [],
+      "outputs": {
+        "scores": {
+          "story": 7,
+          "product": 8,
+          "fidelity": 8,
+          "fun": 9,
+          "dialogue": 9
+        },
+        "overall": 8,
+        "what_works": "The video successfully recreates the Star Trek TOS aesthetic with high fidelity, using recognizable actors and set designs. The product integration is clever and visually clear, with the 'Minor Figures' carton prominently displayed as the 'hero' item that saves the day. The punchline is delivered effectively, and the comedic timing of the 'red shirt' trope works well.",
+        "issues": [
+          "The product carton appears to be floating or held in a way that lacks physical interaction with the pipe (it doesn't look like it's being 'slammed' in).",
+          "The transition from the wide shot to the close-up of the product is a bit abrupt."
+        ],
+        "fix": "Add a specific instruction for the product interaction: 'The red-shirted crew member forcefully inserts the carton into the pipe, with a visible impact and spray stopping.' Ensure the product is held firmly in the hand during the close-up to ground it in the scene."
+      },
+      "duration_ms": 1433
     }
   ],
-  "est_total_cost_usd": 0.75,
-  "chosen_take": "take-01.mp4"
+  "brief_media": {
+    "images": [],
+    "audio": []
+  },
+  "est_total_cost_usd": 0.6,
+  "concept": {
+    "scene_id": "startrek/1",
+    "title": "Leak Plug",
+    "logline": "During a bridge crisis, a red\u2011shirted crew member plugs a coolant leak with a Minor Figures Barista Oat carton.",
+    "duration": 12,
+    "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning.",
+    "reason": "Concept 2 delivers the biggest surprise and slapstick humor, clearly showcases the Minor Figures Barista Oat carton, is simple enough for an image\u2011to\u2011video model, and ends with a punchy, character\u2011specific line."
+  },
+  "chosen_take": "take-01",
+  "takes": [
+    {
+      "take": "take-01",
+      "overall": 8
+    }
+  ],
+  "llm_calls": 5
 }

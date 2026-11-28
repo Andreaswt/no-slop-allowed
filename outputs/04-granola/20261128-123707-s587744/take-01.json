@@ -1,0 +1,35 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a22229-4b40-7451-9d8c-b100819c4caa",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/3.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-123707-s587744/inputs/product.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: A skeptical man in a white coat crosses his arms, eyeing a small futuristic monitor. Beside him, a logical officer in blue taps a bullet point on Granola\u2019s clean split\u2011pane UI: \"Why does the captain keep spilling coffee?\" The monitor glows with the minimalist interface, bullets on the left, transcription pane on the right.\n4-8s: The AI instantly fills the right pane with a concise answer: \"Captain's cup is upside\u2011down due to low\u2011gravity turbulence.\" Both characters stare, the tension dissolving as the text appears.\n8-12s: The skeptical man looks directly at the camera, raises an eyebrow and says, \"Coffee spill solved. Thanks, AI.\"\n12-13s: The screen fades to the Granola logo.\nSound: Low hum of the bridge, soft keystroke clicks, then a brief upbeat synth flourish as the answer pops up.",
+    "duration": 13,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab44781/eR0rN5u_YseYs9Pe3WhYb_3.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab44782/mwWxu6tJXb_l0KnxdHPZX_product.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: A skeptical man in a white coat crosses his arms, eyeing a small futuristic monitor. Beside him, a logical officer in blue taps a bullet point on Granola\u2019s clean split\u2011pane UI: \"Why does the captain keep spilling coffee?\" The monitor glows with the minimalist interface, bullets on the left, transcription pane on the right.\n4-8s: The AI instantly fills the right pane with a concise answer: \"Captain's cup is upside\u2011down due to low\u2011gravity turbulence.\" Both characters stare, the tension dissolving as the text appears.\n8-12s: The skeptical man looks directly at the camera, raises an eyebrow and says, \"Coffee spill solved. Thanks, AI.\"\n12-13s: The screen fades to the Granola logo.\nSound: Low hum of the bridge, soft keystroke clicks, then a brief upbeat synth flourish as the answer pops up.",
+    "duration": 13,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "seed": 1891254438
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab44784/ILi42IRKWaV5HluBTWTd__minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/04-granola/20261128-123707-s587744/take-01.mp4",
+    "seed": 1891254438,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the skeptical officer on the left in the opening frame, wearing a blue long-sleeved tunic with arms crossed.\n<Subject 2> is the logical officer on the right in the opening frame, with arched eyebrows and a blue uniform.\n<Subject 3> is the split-pane notepad interface displayed on the bridge console screen, adopting the minimalist layout, typography, and styling of <Picture 1>.\n\nsummary:\n[keyframe completion + reference generation] The video opens on the vintage sci-fi bridge from the opening frame as <Subject 1> and <Subject 2> inspect a futuristic console running <Subject 3>, derived from <Picture 1>, which quickly answers a query before <Subject 1> addresses the camera.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 1], [Shot 2], [Shot 4]): attribute_transfer - Split-pane UI structure, monochrome palette, and brand logo styling transferred onto the bridge monitor and end card.\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Uniform, hair, posture, and 1960s film aesthetics retained from the opening frame.\n<Subject 2> (appears in [Shot 1], [Shot 2]): fully_preserved - Facial features, blue tunic, and character likeness maintained from the opening frame.\n\ndetailed_description:\nThe scene maintains the 1960s retro sci-fi television aesthetic, warm studio lighting, and vintage 35mm film grain of the opening frame throughout.\n\n[Shot 1] Starting precisely on the opening frame, <Subject 1> stands with arms folded beside <Subject 2> at the starship bridge station. <Subject 2> reaches forward and taps a tactile button beneath a compact display showing <Subject 3>, styled after <Picture 1>. On the left pane, bulleted text reads \"Why does the captain keep spilling coffee?\". The camera executes a slow Push In with small amplitude toward the two officers and the glowing monitor. Ambient console hums accompany soft electronic clicks as <Subject 2> inputs the query.\n\n[Shot 2] At 00:04.000, the shot cuts to an over-the-shoulder medium shot focusing on the monitor. Instantly, the right pane of <Subject 3> fills with clean black text: \"Captain's cup is upside-down due to low-gravity turbulence.\" Both <Subject 1> and <Subject 2> fix their gaze on the screen, their expressions shifting from doubt to quiet realization. The camera remains a Static Shot. A crisp chime sounds as the text materializes.\n\n[Shot 3] At 00:08.000, the shot cuts to a close-up of <Subject 1> (S1). He turns his head directly toward the camera, lifts one eyebrow in dry amusement, and delivers his line: <d>[English] Coffee spill solved. Thanks, AI.</d>. The camera performs a subtle Zoom In at slow speed, framing his deadpan expression.\n\n[Shot 4] At 00:12.000, the scene smoothly cuts to a clean white screen displaying the minimalist black \"Granola\" logo and notepad emblem referencing <Picture 1>. The shot is static until the video ends.\n\noverall_soundscape:\nContinuous low ambient hum of an interior starship bridge, punctuated by subtle tactile button clicks and console beeps.\n\nnon_diegetic_music:\nA brief, cheerful two-note analog synth chime plays at 00:04.000 when the answer populates the screen."
+  },
+  "est_cost_usd": 0.65,
+  "seconds": 31.4
+}

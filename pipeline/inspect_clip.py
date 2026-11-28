@@ -1,43 +1,38 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["fal-client>=0.7", "python-dotenv>=1.0"]
+# dependencies = ["httpx>=0.27", "python-dotenv>=1.0", "pillow>=10.3", "fal-client>=0.7"]
 # ///
 """Make a clip reviewable without watching it: a frame contact sheet + a timestamped transcript of its audio.
 
-    uv run pipeline/inspect_clip.py outputs/02-nike/take-01.mp4 [--frames 12]
+    uv run pipeline/inspect_clip.py outputs/02-nike/final.mp4 [--frames 12] [--no-audio]
 
-Writes <clip>.sheet.jpg next to the clip and prints the transcript as JSON. Needs ffmpeg on PATH.
+Writes <clip>.sheet.jpg next to the clip and prints JSON. Needs ffmpeg on PATH and GROQ_API_KEY for the transcript.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
-import fal_client
-from dotenv import load_dotenv
-
-ROOT = Path(__file__).resolve().parent.parent
-load_dotenv(ROOT / ".env")
-if "FAL_KEY" not in os.environ and os.environ.get("FAL_API_KEY"):
-    os.environ["FAL_KEY"] = os.environ["FAL_API_KEY"]
+sys.path.insert(0, str(Path(__file__).parent))
+from llm import transcribe  # noqa: E402
 
 
-def _duration(clip: Path) -> float:
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)],
+def duration(media: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(media)],
                          capture_output=True, text=True, check=True).stdout
     return float(out.strip())
 
 
-def contact_sheet(clip: Path, frames: int = 12, cols: int = 4) -> Path:
+def contact_sheet(clip: Path, frames: int = 12, cols: int = 4, width: int = 480) -> Path:
     rows = -(-frames // cols)
     out = clip.with_suffix(".sheet.jpg")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-vf",
-                    f"fps={frames}/{_duration(clip)},scale=400:-2,tile={cols}x{rows}", "-frames:v", "1", str(out)],
+                    f"fps={frames}/{duration(clip)},scale={width}:-2,tile={cols}x{rows}", "-frames:v", "1", str(out)],
                    check=True)
     return out
 
@@ -47,10 +42,14 @@ def transcript(clip: Path) -> dict:
         audio = Path(d) / "audio.mp3"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-vn", "-ac", "1", "-b:a", "64k", str(audio)],
                        check=True)
-        url = fal_client.upload_file(audio)
-    r = fal_client.subscribe("fal-ai/whisper", arguments={"audio_url": url, "task": "transcribe", "chunk_level": "segment"})
-    return {"text": r.get("text", "").strip(),
-            "segments": [{"t": c.get("timestamp"), "text": c.get("text", "").strip()} for c in r.get("chunks", [])]}
+        return transcribe(audio)
+
+
+def inspect(clip: Path, frames: int = 12, audio: bool = True) -> dict:
+    info = {"clip": str(clip), "duration": duration(clip), "sheet": str(contact_sheet(clip, frames))}
+    if audio:
+        info["transcript"] = transcript(clip)
+    return info
 
 
 if __name__ == "__main__":
@@ -59,8 +58,4 @@ if __name__ == "__main__":
     p.add_argument("--frames", type=int, default=12)
     p.add_argument("--no-audio", action="store_true")
     a = p.parse_args()
-    clip = Path(a.clip)
-    info = {"clip": str(clip), "duration": _duration(clip), "sheet": str(contact_sheet(clip, a.frames))}
-    if not a.no_audio:
-        info["transcript"] = transcript(clip)
-    print(json.dumps(info, indent=2))
+    print(json.dumps(inspect(Path(a.clip), a.frames, not a.no_audio), indent=2))

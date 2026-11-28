@@ -1,0 +1,35 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a22220-bc73-71f3-89fc-5d7b1bbd05ec",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/inputs/site/Barista_Oat_Minor_Figures.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning.",
+    "duration": 12,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab44749/TfKM7vmYCQYbzcM5KTq0w_1.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab44749/sgH8yBYJDJmH4SQuKWV0F_Barista_Oat_Minor_Figures.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: Wide shot of the starship bridge mid\u2011crisis. The ship jolts; a red\u2011shirted crew member clutches a gushing coolant pipe, the gold\u2011shirted captain lies on the floor, and other crew scramble on the railings. 4-8s: The red\u2011shirted crew member reaches into a console drawer, pulls out the tall white 1\u2011liter carton with white screw cap and teal label (teal text \"MINOR FIGURES BARISTA OAT\" and a teal line\u2011drawing of a sunglasses\u2011wearing person holding a bird), unscrews it, and slams the full carton into the pipe, sealing the leak. Close\u2011up of the product as it impacts. 8-12s: The water rush stops, the crew exhales in relief; the red\u2011shirted crew member turns, looks directly at the camera and says \"Who needs a wrench when you\u2019ve got oat milk?\" Sound: alarm klaxons, rushing water, a muffled thud as the carton hits, then the bridge\u2019s steady hum returning.",
+    "duration": 12,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "seed": 1357348684
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab4474b/Ez191YBE0qR1H4Q9Z1rK6_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/03-minor-figures/20261128-122653-s787719/take-01.mp4",
+    "seed": 1357348684,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the beverage carton from <Picture 1>, featuring a tall white rectangular shape, top white screw cap, teal text reading \"MINOR FIGURES BARISTA OAT\", and a teal line illustration of a duck-costumed figure.\n<Subject 2> is the crew member wearing a red retro sci-fi uniform seen in the background of the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video begins on the provided first frame inside a vintage retro sci-fi starship bridge during a crisis, where <Subject 2> uses <Subject 1> to plug a leaking coolant pipe before delivering a comedic line directly to the camera.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2], [Shot 3]): fully_preserved - the branding, typography, illustrations, and carton structure match <Subject 1> precisely.\n<Subject 1> (appears in [Shot 2], [Shot 3]): fully_preserved - maintained accurately as the physical prop used to plug the conduit.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - uniform, hairstyle, and appearance remain consistent from the opening frame.\n\ndetailed_description:\nThe video maintains the distinctive 1960s retro sci-fi television aesthetic, featuring vibrant primary colors, stage lighting, and authentic vintage 35mm film grain.\n\n[Shot 1] Starting directly from the attached opening frame, the bridge violently shakes. Crew members struggle against the railing while sparks fly and water sprays vigorously from an overhead burst conduit. <Subject 2> struggles to hold back the high-pressure water spray near an auxiliary console. Camera shakes strongly with the ship's turbulence.\n\n[Shot 2] At 00:04.000, the camera cuts to a medium shot pushing in fast toward <Subject 2>. <Subject 2> reaches into an open console drawer, grabs <Subject 1>, swiftly twists off its white screw cap, and forcefully jams the base of the carton directly into the pipe rupture. The camera zooms in with small amplitude to a crisp close-up of <Subject 1> lodged tightly into the fixture, instantly halting the pressurized spray.\n\n[Shot 3] At 00:08.000, the shot cuts to a medium close-up of <Subject 2> (S1), wiping water from their brow as the background crew recovers. The camera performs a static shot as <Subject 2> (S1) turns to face the lens directly with a confident grin and delivers the line: <d>[English] Who needs a wrench when you\u2019ve got oat milk?</d>\n\noverall_soundscape:\nUrgent klaxons blare alongside the violent rushing hiss of escaping steam and high-pressure water. A dull, firm metallic thud echoes when the carton wedges into place, after which the bridge's low ambient engine hum smoothly resumes.\n\nnon_diegetic_music:\nA dramatic, brass-heavy vintage orchestral action cue builds rapidly before resolving into a lighthearted comedic stinger on the final line."
+  },
+  "est_cost_usd": 0.6,
+  "seconds": 27.5
+}

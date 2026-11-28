@@ -1,0 +1,35 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a2221b-910b-7460-9f19-3b9bbddf6854",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/minor-figures-with-photo/product.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: The bridge rattles, red rails wobble, Kirk (gold shirt) lies on the floor, Spock (blue) braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain.\n4-8s: The carton stops inches from Kirk; he reaches, lifts it, and takes a slow sip of his coffee. The surrounding chaos pauses for a beat as the oat milk steadies him.\n8-12s: He looks up, dead\u2011pan, and says, \"Finally, something that doesn't wobble.\" The crew erupts back into panic, but the carton remains unmoved on the console.\nSound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord.",
+    "duration": 12,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab44727/RDeERMFfbkYRYPAAg_cxp_1.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab44728/xfUHyNRDOu56wLNDQ3EYF_product.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: The bridge rattles, red rails wobble, Kirk (gold shirt) lies on the floor, Spock (blue) braces the captain's chair. A lone 1\u2011litre off\u2011white carton with a white screw cap slides silently across the metal floor toward the fallen captain.\n4-8s: The carton stops inches from Kirk; he reaches, lifts it, and takes a slow sip of his coffee. The surrounding chaos pauses for a beat as the oat milk steadies him.\n8-12s: He looks up, dead\u2011pan, and says, \"Finally, something that doesn't wobble.\" The crew erupts back into panic, but the carton remains unmoved on the console.\nSound: Classic 60s sci\u2011fi thrusters, alarm klaxons, then a soft hiss of a coffee machine followed by a subtle, warm synth chord.",
+    "duration": 12,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "seed": 116476750
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab44729/9OrSwPHJiOKtmKwib9Tw9_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/minor-figures-with-photo/20261128-122231-s963137/take-01.mp4",
+    "seed": 116476750,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the 1-litre off-white Minor Figures Barista Oat M*lk carton with a white screw cap and black line-art illustration from <Picture 1>.\n<Subject 2> is the captain in the gold tunic lying on the bridge floor from the opening frame.\n<Subject 3> is the science officer in the blue tunic bracing the command chair from the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video continues from the opening frame of a retro sci-fi bridge in crisis, where <Subject 1> slides across the deck to <Subject 2>, who takes a sip and delivers a deadpan remark amidst the renewed chaos.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - <Subject 1> maintains its exact packaging, typography, and illustration.\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Identical branding, cap, and proportions as seen in <Picture 1>.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Retains appearance, hair, and gold tunic from the opening frame.\n<Subject 3> (appears in [Shot 1], [Shot 3]): fully_preserved - Retains appearance, blue tunic, and position from the opening frame.\n\ndetailed_description:\nThe video features 1960s technicolor television aesthetics with vintage film grain, high saturation, and theatrical lighting.\n\n[Shot 1] The video opens on the exact first frame. The starship bridge shakes violently, causing red railings to vibrate as <Subject 3> braces against the command chair. On the metal floor, <Subject 1> glides smoothly across the deck toward the fallen <Subject 2>, stopping inches from his hand. The camera performs a slow Push In with small amplitude.\n\n[Shot 2] At 00:04.000, the shot cuts to a medium angle of <Subject 2> (S1) on the floor. The bridge tremors briefly subside. <Subject 2> reaches over, picks up <Subject 1>, and takes a deliberate, tranquil sip. The camera maintains a Static Shot.\n\n[Shot 3] At 00:08.000, the shot cuts to a wider view of the bridge. <Subject 2> sets <Subject 1> onto the central console, stares ahead deadpan, and delivers his line: <d>[English] Finally, something that doesn't wobble.</d> The set immediately erupts back into violent shaking with crew members tumbling, while <Subject 1> rests perfectly still on the console. The camera executes a slow Zoom Out with small amplitude.\n\noverall_soundscape:\nDeep rumble of vintage sci-fi engines, pulsing red alert klaxons, and bridge metal groaning, punctuated by a gentle hiss of escaping steam during the calm moment.\n\nnon_diegetic_music:\nA brief, warm analog synthesizer chord enters softly around four seconds and fades as the klaxons resume."
+  },
+  "est_cost_usd": 0.6,
+  "seconds": 29.2
+}

@@ -1,0 +1,36 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a22219-9c53-7e80-a9d4-d4a37e32eef5",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/product.png"
+    ],
+    "audio": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/granola-with-voiceover/voiceover.mp3",
+    "prompt": "0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the blue\u2011shirt officer braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides across the trembling deck, stopping on the empty helm console; the Granola UI is visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
+    "duration": 8,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab4471b/E9t3f1Yscd_hT-uh_KQ60_1.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab4471b/moeKeDN9i9DkAQavvV6RR_product.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the blue\u2011shirt officer braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides across the trembling deck, stopping on the empty helm console; the Granola UI is visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
+    "duration": 8,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "target_audio_url": "https://v3b.fal.media/files/b/0ab4471b/ygqpgmxLsUeJ2B3awgxhb_voiceover.mp3",
+    "seed": 1921428521
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab4471d/aFNB_Q18tWAap_ZPtOSvn_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/take-01.mp4",
+    "seed": 1921428521,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the officer in the blue shirt and black trousers from the opening frame.\n<Subject 2> is the captain in the gold shirt lying on the deck from the opening frame.\n<Subject 3> is the sleek white tablet displaying the Granola UI from <Picture 1>, featuring the spiral logo, \"Granola - the AI notepad\" header, text notes, and dark audio recorder pill with a green waveform.\n\nsummary:\n[keyframe completion + reference generation] The video opens on a trembling 1960s starship bridge where crew members brace against a hull shudder, followed by <Subject 3> sliding onto the console; <Subject 1> picks it up, triggers a note summary, delivers a deadpan line, and the ship steadies.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 2], [Shot 3], [Shot 4]): attribute_transfer - UI layout, branding, typography, and waveform widgets transfer to the tablet screen of <Subject 3>.\n<Subject 1> (appears in [Shot 1], [Shot 3]): fully_preserved - Kept consistent with the blue-uniformed officer in the opening frame.\n<Subject 2> (appears in [Shot 1]): fully_preserved - Kept consistent with the gold-uniformed captain on the floor in the opening frame.\n<Subject 3> (appears in [Shot 2], [Shot 3], [Shot 4]): attribute_transfer - Visual UI elements originate from <Picture 1>.\n\ndetailed_description:\nThe video maintains a 1960s retro sci-fi television aesthetic, featuring visible 35mm film grain, warm set lighting, and vibrant primary-color uniforms.\n\n[Shot 1] The shot begins on the opening frame. Shake Strongly with small amplitude. The bridge shudders violently under red alert lighting. Background crew in red tunics desperately grip the perimeter handrails. On the lower deck, <Subject 2> lies dazed on the gray carpet, while <Subject 1> firmly grips the helm console to stay upright amid camera shakes and sparks.\n\n[Shot 2] At 00:02.000, Push In at medium speed to the central console. The bridge rattles violently as <Subject 3> slides rapidly across the metal deck surface, coming to rest squarely on the helm station. The screen clearly displays the clean white UI from <Picture 1>, showcasing the spiral logo, \"Granola - the AI notepad\" header, and a dark pill-shaped recorder with a thin green audio waveform.\n\n[Shot 3] At 00:04.000, medium close-up of <Subject 1> (S1). Tilt Down slightly at fast speed as <Subject 1> (S1) reaches down, picks up <Subject 3>, and taps the recorder icon. A clean meeting summary swiftly formats onto the display. <Subject 1> (S1) looks forward with a flat, stoic expression and states: <d>[English] Three meetings, zero notes\u2014Granola filed them.</d>\n\n[Shot 4] At 00:05.500, Static Shot lingering on <Subject 3> held steadily in frame. The bridge tremors cease, red emergency alerts switch back to calm standard bridge illumination, and the screen UI rests crisp and centered.\n\noverall_soundscape:\nDeep spaceship rumble, heavy metallic hull creaks, rattling deck hardware, and low ambient bridge alarms that smoothly fade into quiet console hums.\n\nnon_diegetic_music:\nA brief, dramatic orchestral television sting that cuts cleanly at 00:05.600 to a soft, modern electronic chime."
+  },
+  "est_cost_usd": 0.4,
+  "seconds": 25.0
+}

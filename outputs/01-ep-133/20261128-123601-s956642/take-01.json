@@ -1,0 +1,35 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a22228-22a7-7cf2-aaac-e1887b0d06d7",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-123601-s956642/inputs/site/6978e1aefc9c2472dcdaf6ff_4096.png"
+    ],
+    "audio": null,
+    "prompt": "0-4s: The bridge is in chaos; the gold\u2011shirted captain lies on the floor, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings as alarms flash. The camera pans to a console where the EP\u2011133 K.O. II rests, orange accent buttons glowing.\n4-8s: The captain crawls over, grabs the EP\u2011133, and taps a pressure\u2011sensitive pad. A crisp synth loop bursts from its built\u2011in speaker, the segmented display flashes a pattern, and the alarms sync to the beat, then dim.\n8-12s: Close\u2011up of the EP\u2011133 as the officer presses another pad, layering a calm chord. Ship lights steady, crew relaxes, and the captain sits up, deadpan: \"Red alerts? More like red beats.\"\nSound: Classic Star Trek bridge ambience with flashing console beeps, transitioning to a pulsing synth rhythm that fades into the ship\u2019s steady hum.",
+    "duration": 12,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab4477a/BZ9fyOgyA-xH8DkggWpUB_1.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab4477a/1ExbAdsQk98OePx0Qpq5P_6978e1aefc9c2472dcdaf6ff_4096.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-4s: The bridge is in chaos; the gold\u2011shirted captain lies on the floor, the blue\u2011shirted officer braces the captain's chair, red\u2011shirted crew cling to railings as alarms flash. The camera pans to a console where the EP\u2011133 K.O. II rests, orange accent buttons glowing.\n4-8s: The captain crawls over, grabs the EP\u2011133, and taps a pressure\u2011sensitive pad. A crisp synth loop bursts from its built\u2011in speaker, the segmented display flashes a pattern, and the alarms sync to the beat, then dim.\n8-12s: Close\u2011up of the EP\u2011133 as the officer presses another pad, layering a calm chord. Ship lights steady, crew relaxes, and the captain sits up, deadpan: \"Red alerts? More like red beats.\"\nSound: Classic Star Trek bridge ambience with flashing console beeps, transitioning to a pulsing synth rhythm that fades into the ship\u2019s steady hum.",
+    "duration": 12,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "seed": 1233485222
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab4477d/T1XI2UCqpdt2b5eHuxlx0_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/01-ep-133/20261128-123601-s956642/take-01.mp4",
+    "seed": 1233485222,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the EP-133 K.O. II sampler shown in <Picture 1>, featuring a matte grey chassis, orange rotary dials, calculator-style buttons, and an LCD segmented screen.\n<Subject 2> is the gold-shirted starship captain shown on the deck in the opening frame.\n<Subject 3> is the blue-shirted officer shown bracing near the command chair in the opening frame.\n\nsummary:\n[keyframe completion + reference generation] Opening directly on the starship bridge from the opening frame, the crew endures red-alert chaos until <Subject 2> activates <Subject 1> from <Picture 1>, replacing alarms with a rhythmic electronic groove.\n\nretention_analysis:\n<Picture 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - features the exact hardware layout, labeling, and orange accent buttons of <Subject 1>.\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - maintains the physical form, controls, and interface of the sampler device.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - preserves the captain's uniform, appearance, and physical placement from the opening frame.\n<Subject 3> (appears in [Shot 1], [Shot 3]): fully_preserved - maintains the officer's uniform, look, and position from the opening frame.\n\ndetailed_description:\nThe video maintains a 1960s vintage sci-fi television aesthetic with visible film grain, saturated technicolor palette, and theatrical studio lighting.\n[Shot 1] Starting precisely from the opening frame, red alert lights flash across the chaotic bridge. <Subject 2> is sprawled on the floor while <Subject 3> grips the command chair. The camera executes a Pan Right with small amplitude at medium speed toward the primary navigation console, where <Subject 1> rests with its orange controls subtly illuminated by flashing emergency lights.\n[Shot 2] At 00:04.000, the shot cuts to a medium angle with a low Push In at slow speed. <Subject 2> crawls toward the console, reaches up, grabs <Subject 1>, and presses a front pad. A punchy synth loop bursts from the integrated speaker of <Subject 1>, its segmented LCD pulses with numeric animations, and the flashing red alert klaxons visually synchronize to the beat before softening.\n[Shot 3] At 00:08.000, the shot cuts to a tight close-up of <Subject 1> as <Subject 3> reaches in and taps a grey key, layering a smooth chord progression over the loop. The bridge lighting stabilizes to normal illumination. The camera performs a Tilt Up with small amplitude at slow speed to frame <Subject 2> (S1) sitting up on the deck, delivering deadpan: <d>[English] Red alerts? More like red beats.</d>\n\noverall_soundscape:\nPiercing klaxon sirens and retro console beeping transition smoothly into a rhythmic synthesizer pattern, complemented by mechanical button clicks and a steady starship engine hum.\n\nnon_diegetic_music:\nN/A"
+  },
+  "est_cost_usd": 0.6,
+  "seconds": 38.5
+}

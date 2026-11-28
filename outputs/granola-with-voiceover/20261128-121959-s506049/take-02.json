@@ -1,0 +1,36 @@
+{
+  "step": "animate",
+  "model": "h3-ref",
+  "endpoint": "minimax/h3-max/reference-to-video",
+  "request_id": "01a2221a-2864-7782-b6cb-ecf50ad5a8fa",
+  "inputs": {
+    "scene": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/movies/startrek/1.png",
+    "products": [
+      "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/inputs/product.png"
+    ],
+    "audio": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/briefs/examples/granola-with-voiceover/voiceover.mp3",
+    "prompt": "0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the officer in blue braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides smoothly across the trembling deck, gliding past the console and stopping on the empty helm console; the Granola UI is clearly visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer in blue reaches down, picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies, the green waveform pulsing gently. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
+    "duration": 8,
+    "resolution": "480P"
+  },
+  "arguments": {
+    "image_url": "https://v3b.fal.media/files/b/0ab4471e/H4AsfJgM31GuhOzP7bwIz_1.png",
+    "reference_image_urls": [
+      "https://v3b.fal.media/files/b/0ab4471e/zkMSEbb-fWbSJn8Qzyp15_product.png"
+    ],
+    "prompt": "Feature the product/brand shown in Image 1 exactly as it looks there. Keep the original set, characters, costumes, lighting and vintage film grain of the opening frame. 0-2s: Red\u2011shirt crew clutch railings as the bridge shudders; the captain in a gold shirt lies on the floor, the officer in blue braces against the captain\u2019s chair. 2-4s: A sleek white tablet slides smoothly across the trembling deck, gliding past the console and stopping on the empty helm console; the Granola UI is clearly visible \u2013 black spiral logo, serif title, dark recorder with a thin green waveform. 4-5.5s: The officer in blue reaches down, picks up the tablet, taps the start button; a concise meeting summary flashes. He looks straight ahead and says, \"Three meetings, zero notes\u2014Granola filed them.\" 5.5-6s: Camera lingers on the tablet as the ship steadies, the green waveform pulsing gently. Sound: the provided 5.6\u2011second track plays, ending with a soft electronic chime.",
+    "duration": 8,
+    "resolution": "480P",
+    "prompt_expansion_mode": "quality",
+    "target_audio_url": "https://v3b.fal.media/files/b/0ab4471e/uomTQbbgu5ZzjAFsLmhZa_voiceover.mp3",
+    "seed": 56592404
+  },
+  "output": {
+    "video_url": "https://v3b.fal.media/files/b/0ab44721/D6B8UmOOEacZLaCjJOEfj_minimax-h3.mp4",
+    "video_path": "/Users/andreastrolle/Documents/Repositories/no-slop-allowed/outputs/granola-with-voiceover/20261128-121959-s506049/take-02.mp4",
+    "seed": 56592404,
+    "expanded_prompt": "subject_definitions:\n<Subject 1> is the tablet displaying the software interface from <Picture 1>, featuring a minimalist white layout, black spiral logo, the text \"Granola - the AI notepad\", bulleted notes, and an oval recorder icon with a green waveform.\n<Subject 2> is the science officer in the blue uniform (S1) from the opening frame.\n\nsummary:\n[keyframe completion + reference generation] The video opens on the shuddering starship bridge from the opening frame, where a tablet displaying <Subject 1> slides across the deck to <Subject 2>, who picks it up and speaks as the ship stabilizes.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 2], [Shot 3], [Shot 4]): fully_preserved - maintains UI layout, typography, and recorder icon from <Picture 1>.\n<Subject 2> (appears in [Shot 1], [Shot 3]): fully_preserved - preserves character appearance and blue uniform from the opening frame.\n<Picture 1> (appears in [Shot 2], [Shot 3], [Shot 4]): attribute_transfer - software layout applied to a portable tablet screen.\n\ndetailed_description:\nVintage 1960s sci-fi television aesthetic with saturated primary colors and film grain.\n[Shot 1] Static Shot with small amplitude camera shake. Crew members in red uniforms clutch bridge railings as the deck shudders. The captain in gold lies on the floor while <Subject 2> braces against the command chair.\n[Shot 2] At 00:02.000, Tracking Shot at moderate speed. A sleek white tablet showing <Subject 1> slides smoothly across the trembling deck floor and stops against the helm console, showing the spiral logo, serif title, and green waveform.\n[Shot 3] At 00:04.000, Medium Shot tilting down slightly at slow speed. <Subject 2> (S1) crouches, picks up the tablet displaying <Subject 1>, and taps the screen to display summary notes. Looking straight ahead, he delivers the line, <d>[English] \"Three meetings, zero notes\u2014Granola filed them.\"</d>\n[Shot 4] At 00:05.500, Push In at slow speed. The frame centers on the tablet as bridge tremors cease, highlighting the pulsing green waveform on <Subject 1>.\n\noverall_soundscape:\nDeep mechanical bridge vibrations, sliding plastic on metal, screen tap click, and a concluding soft electronic chime.\n\nnon_diegetic_music:\nN/A"
+  },
+  "est_cost_usd": 0.4,
+  "seconds": 38.1
+}

@@ -24,18 +24,23 @@ load_dotenv(ROOT / ".env")
 if "FAL_KEY" not in os.environ and os.environ.get("FAL_API_KEY"):
     os.environ["FAL_KEY"] = os.environ["FAL_API_KEY"]
 
-ENDPOINT = "fal-ai/nano-banana-2/edit"  # $0.08/image at 1K, x0.75 at 0.5K
+ENDPOINT = "fal-ai/nano-banana-2/edit"  # $0.08/image at 1K
+TEXT_ENDPOINT = "fal-ai/nano-banana-2"  # same price, no reference images
 
 
-def product_image(prompt: str, refs: list[str], out: str | Path, web_search: bool = False) -> dict:
-    urls = [r if r.startswith("http") else fal_client.upload_file(Path(r)) for r in refs]
-    arguments = {"prompt": prompt, "image_urls": urls, "resolution": "1K", "aspect_ratio": "1:1",
-                 "enable_web_search": web_search}
-    result = fal_client.subscribe(ENDPOINT, arguments=arguments)
+def product_image(prompt: str, refs: list, out: str | Path, web_search: bool = False) -> dict:
+    urls = [str(r) if str(r).startswith("http") else fal_client.upload_file(Path(r)) for r in refs]
+    arguments = {"prompt": prompt, "resolution": "1K", "aspect_ratio": "1:1", "enable_web_search": web_search}
+    endpoint = ENDPOINT
+    if urls:
+        arguments["image_urls"] = urls
+    else:
+        endpoint = TEXT_ENDPOINT  # nothing to edit from: generate the product shot from the description alone
+    result = fal_client.subscribe(endpoint, arguments=arguments)
     url = result["images"][0]["url"]
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_bytes(httpx.get(url, timeout=120).content)
-    return {"step": "product_image", "endpoint": ENDPOINT, "arguments": arguments,
+    return {"step": "product_image", "endpoint": endpoint, "arguments": arguments,
             "output": {"image_url": url, "path": str(out)},
             "est_cost_usd": 0.08 + (0.015 if web_search else 0)}
 

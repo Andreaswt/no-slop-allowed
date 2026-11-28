@@ -11,3 +11,26 @@ dist/
 build/
 *.log
 *.tmp
+
+# Media (generated, downloaded or presentation files): not pushed
+*.mp4
+*.mov
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg
+*.flac
+# ...except the movie frame library the pipeline needs
+!movies/**/*.png
+!movies/**/*.jpg
+!movies/**/*.jpeg
+!movies/**/*.webp
+# ...and the final video per brief (submission)
+!outputs/*/final.mp4
