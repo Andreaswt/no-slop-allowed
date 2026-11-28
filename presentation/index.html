@@ -98,7 +98,7 @@
   .agent .ds { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
   .agent.judge { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,181,71,.08); }
   .agent-arrow { color: var(--muted); font-size: 18px; }
-  .loop { position: absolute; right: -6px; top: -34px; font-size: 12px; color: var(--accent); white-space: nowrap; }
+  .loop { position: absolute; right: 0; top: calc(100% + 32px); font-size: 12px; color: var(--accent); white-space: nowrap; }
   .loop svg { vertical-align: middle; }
 
   .final { z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -198,6 +198,11 @@
   .bcard li { font-size: 15px; line-height: 1.4; color: #d8d0c4; padding-left: 17px; position: relative; opacity: 0; transform: translateX(-6px); transition: opacity .5s, transform .5s; }
   .bcard li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   .bcard .cap { font-size: 14px; line-height: 1.45; color: var(--muted); }
+  #why { grid-template-columns: repeat(4, 1fr); }
+  #why .cap { font-size: 16px; }
+  #s-why.in .bcard { opacity: 1; transform: none; }
+  #s-why.in .bcard:nth-child(2) { transition-delay: .15s; } #s-why.in .bcard:nth-child(3) { transition-delay: .3s; }
+  #s-why.in .bcard:nth-child(4) { transition-delay: .45s; }
   .loopd { width: 100%; max-width: 330px; height: auto; overflow: visible; align-self: center; }
   @media (max-height: 820px) {
     #s-build { gap: 2vh !important; }
@@ -275,6 +280,13 @@
   <div class="build" id="build"></div>
 </section>
 
+<!-- 0c · WHY IT'S BUILT THIS WAY -->
+<section id="s-why" style="gap:3.2vh">
+  <div class="kicker">Why it's built this way</div>
+  <h2>Four decisions.</h2>
+  <div class="build" id="why"></div>
+</section>
+
 <!-- 1 · TITLE -->
 <section id="s-title">
   <div class="kicker">No Slop Allowed · 36 Labs × fal</div>
@@ -301,10 +313,7 @@
       <div class="agent"><div class="ico">🎞️</div><div class="nm">Render</div><div class="ds">Seedance 2.5 · fal · 30s</div></div>
       <div class="agent-arrow">→</div>
       <div class="agent judge"><div class="ico">👁️</div><div class="nm">Judge</div><div class="ds">vision critic</div></div>
-      <div class="loop">
-        <svg width="150" height="28" viewBox="0 0 150 28"><path d="M140 26 C140 4, 10 4, 10 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M5 16 L10 24 L15 16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        fix &amp; retry on a must-pass fail
-      </div>
+      <div class="loop">fix &amp; retry on a must-pass fail</div>
     </div>
     </div>
     <div class="final" id="final"></div>
@@ -436,6 +445,13 @@ const BUILD = [
       "Up to 4 takes per brief; if none pass, the take that passed the most checks ships",
   ] },
 ];
+/* "Why it's built this way" slide: the big decisions, one short line each (the presenter explains the rest). */
+const WHY = [
+  ["Pass / fail, not a score", "An average hides a fatal flaw"],
+  ["6 must-pass checks", "The rest are logged, never block"],
+  ["Every fail routes back", "Rewrite the prompt, or re-shoot with a new seed"],
+  ["traces.json logs everything", "Every prompt, check, retry and cost, so each run teaches the next"],
+];
 /* The judge's checks, from pipeline/judge.py: a free ffmpeg gate, must-pass checks that trigger a re-shoot, and logged ones.
    Each chip: [label, the question the judge answers, what happens when it fails]. */
 const REWRITE = "fail → rewrite the prompt and re-shoot", RESEED = "fail → re-shoot with a new seed", LOGGED = "logged in traces.json, doesn't block";
@@ -472,7 +488,7 @@ const LOOP_SVG = `<svg class="loopd" viewBox="0 0 340 168">
   <rect x="91" y="22" width="66" height="38" rx="10"/><text x="124" y="41">Shoot</text>
   <rect class="judge" x="182" y="22" width="66" height="38" rx="10"/><text x="215" y="41">Judge</text>
   <rect class="ship" x="274" y="22" width="66" height="38" rx="10"/><text x="307" y="41">Ship ✓</text>
-  <rect x="137" y="118" width="66" height="38" rx="10"/><text x="170" y="137">Rewrite</text>
+  <rect x="137" y="118" width="66" height="38" rx="10"/><text x="170" y="137">Fix</text>
   <path class="arrow" d="M66 41 L89 41" marker-end="url(#ah)"/>
   <path class="arrow" d="M157 41 L180 41" marker-end="url(#ah)"/>
   <path class="arrow pass" d="M248 41 L272 41" marker-end="url(#ahg)"/>
@@ -565,7 +581,10 @@ function drawWires() {
   const agents = $("#agents").getBoundingClientRect(), finalF = $("#final .frame").getBoundingClientRect();
   const rel = r => ({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height });
   const A = rel(agents), F = rel(finalF);
-  const tx = A.x + A.w / 2, ty = A.y;
+  // every input (brief, product image, movie frame) feeds Plan, the first agent
+  const nodes = [...$("#agents").querySelectorAll(".agent")].map(n => rel(n.getBoundingClientRect()));
+  const P = nodes[0], R = nodes[2], J = nodes[3];
+  const tx = P.x + P.w / 2, ty = P.y;
   let d = "";
   [...$("#inputs").children].forEach(n => {
     const r = rel(n.firstElementChild.getBoundingClientRect());
@@ -577,6 +596,10 @@ function drawWires() {
   const sx = A.x + A.w + 8, sy = A.y + A.h / 2, ex = F.x - 4, ey = F.y + F.h / 2, mx = (sx + ex) / 2;
   d += `<path class="wire flow-anim" d="M${sx} ${sy} C${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}" style="stroke-width:2.4"/>`;
   d += `<path d="M${ex - 10} ${ey - 7} L${ex} ${ey} L${ex - 10} ${ey + 7}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+  // retry loop: Judge back to Render, drawn under the boxes so it never crosses the input wires
+  const jx = J.x + J.w / 2, rx = R.x + R.w / 2, bot = J.y + J.h + 4, dip = bot + 22;
+  d += `<path d="M${jx} ${bot} C${jx} ${dip}, ${rx} ${dip}, ${rx} ${bot}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  d += `<path d="M${rx - 5} ${bot + 7} L${rx} ${bot} L${rx + 5} ${bot + 7}" fill="none" stroke="var(--accent)" stroke-width="1.5"/>`;
   svg.innerHTML = d;
 }
 addEventListener("resize", drawWires);
@@ -712,6 +735,8 @@ BUILD.forEach((b, i) => {
   const body = b.diagram ? `${list}${LOOP_SVG}${crit}` : list;
   $("#build").append(el("div", { className: "bcard" }, `<div class="num">0${i + 1}</div><h3>${b.title}</h3>${body}`));
 });
+WHY.forEach(([title, line], i) =>
+  $("#why").append(el("div", { className: "bcard" }, `<div class="num">0${i + 1}</div><h3>${title}</h3><p class="cap">${line}</p>`)));
 // hover a criterion: a small bubble with the judge's question, kept inside the card
 document.querySelectorAll("#build .cc").forEach(c => {
   const card = c.closest(".bcard"), tip = card.querySelector(".tip");
@@ -737,7 +762,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) { if (e.target.id === "s-fix") fixTok = null; return; }   // leaving the slide stops its animation
   current = sections.indexOf(e.target);
   activeSlide = e.target.id; applySound();
-  if (e.target.id === "s-build") e.target.classList.add("in");
+  if (e.target.id === "s-build" || e.target.id === "s-why") e.target.classList.add("in");
   [...$("#dots").children].forEach((d, j) => d.classList.toggle("on", j === current));
   if (e.target.id === "s-fix") renderFix(fixIdx);
   if (e.target.id === "s-flow") drawWires();
