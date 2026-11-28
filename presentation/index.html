@@ -303,7 +303,7 @@
       <div class="agent judge"><div class="ico">👁️</div><div class="nm">Judge</div><div class="ds">vision critic</div></div>
       <div class="loop">
         <svg width="150" height="28" viewBox="0 0 150 28"><path d="M140 26 C140 4, 10 4, 10 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M5 16 L10 24 L15 16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        fix &amp; retry if &lt; 7.5
+        fix &amp; retry on a must-pass fail
       </div>
     </div>
     </div>
@@ -337,7 +337,7 @@
 
 <!-- 5 · CLOSE -->
 <section id="s-close">
-  <h1 style="font-size:clamp(40px,6vw,96px)">No slop.<br><span style="color:var(--accent)">Only takes that pass the critic.</span></h1>
+  <h1 style="font-size:clamp(40px,6vw,96px)">No slop.<br><span style="color:var(--accent)">Every take judged. The best one ships.</span></h1>
   <div class="stats" id="stats"></div>
 </section>
 
@@ -391,20 +391,20 @@ const BRIEFS = [
 
 /* Self-correction cases (one tab each).
    t = seconds into Take 1 · x,y = where to circle it on the video (%) · via = which check caught it: frames | audio | product
-   attempts = what the agent tried, in order; the last one should be ok: true. demo: true shows a "placeholder footage" badge. */
-const PASS = 7.5;
+   attempts = what the agent tried, in order; the last one should be ok: true. demo: true shows a "placeholder footage" badge.
+   verdict = the judge's pass/fail (no scores: a take ships only when every must-pass check passes). */
 const FIXES = [
   {
     tab: "Granola · voiceover", demo: false,
-    before: { src: M + "fix-vo-before.mp4", overall: 6.8 },
-    after:  { src: M + "fix-vo-after.mp4",  overall: 7.8 },
+    before: { src: M + "fix-vo-before.mp4", verdict: "FAIL" },
+    after:  { src: M + "fix-vo-after.mp4",  verdict: "PASS" },
     findings: [
       { text: "Voiceover starts before anyone speaks on screen", t: 1.0, x: 50, y: 30, via: "audio" },
       { text: "Notes on the screen are AI gibberish",            t: 2.6, x: 50, y: 50, via: "product" },
       { text: "Captain still on the floor when he should talk",  t: 5.0, x: 20, y: 62, via: "frames" },
     ],
     attempts: [
-      { text: "Rewrite prompt: captain stands and says the line on camera, real laptop on the console", score: 7.8, ok: true },
+      { text: "Rewrite prompt: captain stands and says the line on camera, real laptop on the console", verdict: "PASS", ok: true },
     ],
   },
 ];
@@ -483,8 +483,8 @@ const LOOP_SVG = `<svg class="loopd" viewBox="0 0 340 168">
 </svg>`;
 
 const STATS = [
-  { v: "~$0.70", l: "per video" },
-  { v: "< 2 min", l: "brief → final" },
+  { v: "~$0.65", l: "per take" },
+  { v: "~5 min", l: "brief → final, 12 min cap" },
   { v: "0",      l: "human edits" },
   { v: "9:16",   l: "ready for TikTok & Reels" },
 ];
@@ -584,15 +584,15 @@ renderBrief(0);
 
 /* ---------- self-correction: pipeline strip + timeline ---------- */
 const FSTAGES = [
-  { k: "render",  ico: "🎞️", nm: "Render",     tool: "MiniMax H3 · fal",    does: "turns the plan + movie frame into a take" },
-  { k: "frames",  ico: "🖼️", nm: "Frames",     tool: "ffmpeg · 12 fr",      does: "catches AI hands, melting, continuity" },
-  { k: "audio",   ico: "🎙️", nm: "Transcript", tool: "Whisper v3 turbo",    does: "catches wrong or missing lines" },
-  { k: "product", ico: "🏷️", nm: "Reference",  tool: "vs. the brief's image", does: "catches a subject that drifts from the photo" },
-  { k: "judge",   ico: "👁️", nm: "Judge",      tool: "Qwen 3.8 vision",     does: "scores story, product, fidelity, fun, dialogue" },
-  { k: "gate",    ico: "🚦", nm: "Gate",       tool: `overall ≥ ${PASS}`,   does: "ships it, or sends it back" },
-  { k: "revise",  ico: "✍️", nm: "Revise",     tool: "GPT-OSS 120B",        does: "rewrites the prompt from the critique" },
+  { k: "render",  ico: "🎞️", nm: "Render",     tool: "MiniMax H3 · fal",    does: "turns the plan + movie frame into a take; ffmpeg rejects broken or frozen clips" },
+  { k: "frames",  ico: "👁️", nm: "Watch",      tool: "Gemini Flash-Lite",   does: "watches the whole clip: faces, hands, motion, text" },
+  { k: "audio",   ico: "🎙️", nm: "Listen",     tool: "same Gemini call",    does: "catches wrong or missing lines" },
+  { k: "product", ico: "🏷️", nm: "Reference",  tool: "vs. the brief's image", does: "catches a product that drifts from the photo" },
+  { k: "judge",   ico: "📋", nm: "Checks",     tool: "18 pass/fail",        does: "names each failure, when it happens and how to fix it" },
+  { k: "gate",    ico: "🚦", nm: "Gate",       tool: "6 must-pass checks",  does: "all pass → ship it; any fail → send it back" },
+  { k: "revise",  ico: "✍️", nm: "Revise",     tool: "GPT-OSS 120B",        does: "rewrites the prompt, or keeps it and changes the seed" },
 ];
-const VIA = { frames: "🖼️ frames", audio: "🎙️ transcript", product: "🏷️ reference check" };
+const VIA = { frames: "👁️ watching", audio: "🎙️ listening", product: "🏷️ reference check" };
 const mk = (tag, cls = "", html = "") => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
 let fixIdx = 0, fixTok = null;
 
@@ -608,7 +608,7 @@ function buildStrip() {
     const r0 = strip.getBoundingClientRect(), a = strip.querySelector('[data-k="revise"]').getBoundingClientRect(), b = strip.querySelector('[data-k="render"]').getBoundingClientRect();
     const y1 = a.top - r0.top + a.height / 2, y2 = b.top - r0.top + b.height / 2, mid = (y1 + y2) / 2;
     $("#fLoop").setAttribute("viewBox", `0 0 38 ${r0.height}`);
-    $("#fLoop").innerHTML = `<path d="M38 ${y1} C6 ${y1}, 6 ${y2}, 36 ${y2}"/><path d="M29 ${y2 - 5} L37 ${y2} L29 ${y2 + 5}" style="stroke-dasharray:none;animation:none"/><text transform="translate(9 ${mid}) rotate(-90)" text-anchor="middle">retry with the new prompt</text>`;
+    $("#fLoop").innerHTML = `<path d="M38 ${y1} C6 ${y1}, 6 ${y2}, 36 ${y2}"/><path d="M29 ${y2 - 5} L37 ${y2} L29 ${y2 + 5}" style="stroke-dasharray:none;animation:none"/><text transform="translate(9 ${mid}) rotate(-90)" text-anchor="middle">retry: new prompt or new seed</text>`;
   });
 }
 
@@ -659,9 +659,9 @@ async function runFix(C) {
 
   // 2 · judge + gate
   await live("judge", 600);
-  badge("gate", "hit", C.before.overall);
-  status(`scored <b class="bad">${C.before.overall}</b> · below ${PASS}, go again`);
-  frame.append(Object.assign(mk("div", "b-score pop bad"), { textContent: C.before.overall }));
+  badge("gate", "hit", C.before.verdict);
+  status(`<b class="bad">${C.before.verdict}</b> · a must-pass check failed, go again`);
+  frame.append(Object.assign(mk("div", "b-score pop bad"), { textContent: C.before.verdict }));
   await live("gate", 900);
 
   // 3 · retry loop
@@ -671,8 +671,8 @@ async function runFix(C) {
     await live("revise", 1300);
     await live("render", 500);
     for (const k of ["frames", "audio", "product", "judge"]) await live(k, 180);
-    badge("gate", a.ok ? "ok" : "hit", a.score);
-    status(a.ok ? `scored <b class="good">${a.score}</b> ✓ ship it` : `scored <b class="bad">${a.score}</b> · ${a.note}`);
+    badge("gate", a.ok ? "ok" : "hit", a.verdict);
+    status(a.ok ? `<b class="good">${a.verdict}</b> ✓ every must-pass check, ship it` : `<b class="bad">${a.verdict}</b> · ${a.note}`);
     await live("gate", a.ok ? 400 : 1300);
   }
   $("#fLoop").classList.remove("on");
@@ -686,7 +686,7 @@ async function runFix(C) {
   frame.style.borderColor = "var(--good)"; prog.style.background = "var(--good)"; prog.style.width = 0;
   v = await load(C.after.src);
   await playTo(v, v.duration);
-  frame.append(Object.assign(mk("div", "b-score pop good"), { textContent: C.after.overall }));
+  frame.append(Object.assign(mk("div", "b-score pop good"), { textContent: C.after.verdict }));
 }
 FIXES.forEach((f, i) => { const t = el("button", {}, f.tab); t.onclick = () => renderFix(i); $("#fixTabs").append(t); });
 $("#replay").onclick = () => renderFix(fixIdx);
