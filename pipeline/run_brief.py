@@ -56,6 +56,8 @@ VERTICAL_NOTE = ("\n\nFORMAT: the video is vertical 9:16 for TikTok/Reels. The o
                  "of a taller canvas with extra set above and below, so open on the wide view and push the camera "
                  "in toward the action; favour medium shots and close-ups that fill a phone screen.")
 PASS_SCORE = 7.5
+# Hidden briefs must finish inside a 20-minute window: no new take starts if it would end past this.
+TIME_BUDGET_S = 12 * 60
 
 # Variance driver: each run pushes the planner toward a different comedic/creative direction.
 CREATIVE_ANGLES = [
@@ -448,7 +450,14 @@ def judge_take(clip: Path, product_ref: str, concept: dict, brief: dict, steps: 
         v = judge_clip(clip, product_ref, concept["prompt"], concept["duration"], brief["text"], backend="gemini")
     except Exception as e:
         log(f"Gemini judge failed ({e!r}); falling back to Qwen on frames")
-        v = judge_clip(clip, product_ref, concept["prompt"], concept["duration"], brief["text"], backend="qwen")
+        try:
+            v = judge_clip(clip, product_ref, concept["prompt"], concept["duration"], brief["text"], backend="qwen")
+        except Exception as e2:
+            # Never lose a rendered take because the inspector is down: keep it, ranked below any judged take.
+            log(f"Qwen judge failed too ({e2!r}); keeping {take} unjudged")
+            v = {"judge": "none", "model": None, "gate": {}, "checks": {}, "passed": False, "must_pass_failed": [],
+                 "fix_type": None, "fix": "", "issues": [f"no judge available: {e!r}; {e2!r}"],
+                 "rank": (False, -1, 0), "prompt": None, "duration_ms": 0}
     steps.append({"id": f"judge-{take}", "name": "judge", "model": v["model"],
                   "inputs": {"take": take, "clip": str(clip), "product_ref": product_ref, "backend": v["judge"]},
                   "prompt": v.pop("prompt"), "tool_calls": [],
@@ -486,7 +495,7 @@ def main() -> None:
     run_id = f"{datetime.now():%Y%m%d-%H%M%S}-s{seed}"
     run_dir = ROOT / "outputs" / slug / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-    started = now()
+    started, run_t0 = now(), time.time()
     steps: list[dict] = []
     traces = {"brief": str(src.relative_to(ROOT)) if src.is_relative_to(ROOT) else str(src), "run_id": run_id,
               "run_seed": seed, "output_video": None, "started_at": started, "finished_at": None, "steps": steps}
@@ -532,7 +541,7 @@ def main() -> None:
         log(f"vertical frame: {frame.relative_to(ROOT)}")
         takes = []
         for n in range(1, a.max_takes + 1):
-            name = f"take-{n:02d}"
+            name, take_t0 = f"take-{n:02d}", time.time()
             t = animate(frame, concept["prompt"], refs, VIDEO_MODEL, concept["duration"], a.hd, run_dir, name,
                         {"prompt_expansion_mode": "quality", "aspect_ratio": "9:16", "seed": rng.randrange(2**31)},
                         soundtrack["path"] if soundtrack else None)
@@ -548,7 +557,10 @@ def main() -> None:
             log(f"{name} judged {'PASS' if verdict['passed'] else 'FAIL'} ({verdict['judge']}): "
                 f"{'; '.join(verdict.get('issues', [])[:2])}")
             save()
-            if verdict["passed"] or n == a.max_takes:
+            if verdict["passed"] or n == a.max_takes or verdict["judge"] == "none":
+                break
+            if time.time() - run_t0 + (time.time() - take_t0) > TIME_BUDGET_S:
+                log(f"time budget: another take would end past {TIME_BUDGET_S // 60} min; keeping the best take so far")
                 break
             if verdict["fix_type"] == "prompt":  # seed-only failures re-render the same prompt with a new seed
                 concept = {**concept, "prompt": revise(concept, verdict, steps)}

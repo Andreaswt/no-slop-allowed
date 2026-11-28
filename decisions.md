@@ -96,3 +96,11 @@ One entry per decision: what we chose, why, and what we passed on. Newest at the
 - **Tested 2026-11-28:** `gemini-3.8-flash` was overloaded (503) and `gemini-2.5-flash` is closed to new keys; the three above accepted video. On the existing Nike clip Gemini agreed with a manual frame-by-frame check on 17 of 18 checks; it missed a style break (F8, info only). Judging took ~115 s per clip.
 - **Not yet tested:** the Qwen fallback, and a full `run_brief.py` run with the new judge.
 - **Passed on:** OpenAI Decisions API (pass/fail with probabilities and cheap, but images only, no video); the old 1 to 10 score judge as fallback (an average can hide a fatal flaw).
+
+### D19. Judge hardening after the first end-to-end runs
+- **What broke (first full run):** a 120 s Gemini timeout caused a 504 on take-02, the Qwen fallback exceeded Groq's free 7000 input tokens/min, and with both judges down the run crashed with no `final.mp4`.
+- **Fixes:** Gemini timeout 240 s and step down to the next model on 429/500/503/504; thinking level LOW (judging ~130 s → ~30-80 s); lite models first (`gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, then `gemini-3.5-flash`); Qwen fallback sends one 24-frame sheet and only the must-pass checks; if both judges fail the take is kept as "unjudged" (ranked last) and the run still finishes; a 12-minute time budget stops new takes so hidden briefs fit the 20-minute window.
+- **Explainability:** the judge gives a reason for every must-pass check, passes included, and per-check fix guidance that works around model weaknesses (F6: remove readable text instead of asking for correct words).
+- **Verified 2026-11-28:** full Granola run finished in 5.4 min for ~$1.40. Take-01 failed F6 (garbled tablet text), the prompt was rewritten, take-02 passed all must-pass checks and became `final.mp4`. Qwen fallback answered in ~2 s on a real clip.
+- **Known limit:** the judge misses subtle identity changes (take-02 swapped the officer in blue from a man to a woman and still passed F7). A narrow frame-comparison check for F7 is the next improvement.
+- **Run hidden briefs in parallel** (one terminal per brief); back to back they will not fit 20 minutes.
